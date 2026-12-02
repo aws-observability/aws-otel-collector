@@ -10,7 +10,6 @@ import (
 	"time"
 
 	"github.com/cenkalti/backoff"
-	docker "github.com/docker/docker/client"
 	"github.com/google/go-containerregistry/pkg/crane"
 )
 
@@ -51,12 +50,11 @@ type RepositoryTag struct {
 }
 
 type mirror struct {
-	ctx          context.Context
-	dockerClient *docker.Client  // docker client used to pull, tag and push images
-	ecrManager   *ecrManager     // ECR manager, used to ensure the ECR repository exist
-	sourceRepo   Repository      // source repo to mirror from
-	targetRepo   Repository      // target repo to mirror to
-	remoteTags   []RepositoryTag // list of remote repository tags (post filtering)
+	ctx        context.Context
+	ecrManager *ecrManager     // ECR manager, used to ensure the ECR repository exist
+	sourceRepo Repository      // source repo to mirror from
+	targetRepo Repository      // target repo to mirror to
+	remoteTags []RepositoryTag // list of remote repository tags (post filtering)
 }
 
 func (m *mirror) setup(repos []Repository) error {
