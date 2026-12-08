@@ -44,10 +44,12 @@ func Clean(ctx context.Context, cfg aws.Config, expirationDate time.Time) error 
 
 	paginator := ecs.NewListClustersPaginator(client, &ecs.ListClustersInput{})
 
+	var errs []error
 	for paginator.HasMorePages() {
 		lco, err := paginator.NextPage(ctx)
 		if err != nil {
-			return err
+			errs = append(errs, err)
+			break
 		}
 
 		if len(lco.ClusterArns) == 0 {
@@ -56,43 +58,57 @@ func Clean(ctx context.Context, cfg aws.Config, expirationDate time.Time) error 
 
 		dco, err := client.DescribeClusters(ctx, &ecs.DescribeClustersInput{Clusters: lco.ClusterArns})
 		if err != nil {
-			return err
+			errs = append(errs, err)
+			continue
 		}
 		for _, cluster := range dco.Clusters {
-			if shouldConsiderCluster(cluster) {
-				/**
-				I would prefer to use multi errors here instead of exiting immediately. This would allow us to
-				build a list of errors and still iterate through the clusters rather than failing fast.
-				This should be a follow-on fix.
-				As of now: failing fast gives us better insight into edge cases where the resource cleaner may be
-				failing rather than having to log dive a successful run.
-				TODO: use mutli errs and don't fail fast
-				*/
-				if cluster.ActiveServicesCount > 0 {
-					err := deleteServices(ctx, client, expirationDate, cluster.ClusterArn)
-					if err != nil && errors.Is(err, errServiceTooNewError) {
-						logger.Printf("skipping %s deletion: cluster service not past expiration date",
-							*cluster.ClusterName)
-						continue
-					} else if err != nil {
-						return fmt.Errorf("unable to remove all services in cluster %s due to %w", *cluster.ClusterName, err)
-					}
-				}
-				logger.Printf("Trying to delete cluster %s", *cluster.ClusterName)
-				_, err = client.DeleteCluster(ctx, &ecs.DeleteClusterInput{Cluster: cluster.ClusterArn})
-				if err != nil {
-					return fmt.Errorf("unable to delete cluster %s due to %w", *cluster.ClusterName, err)
-				} else {
-					logger.Printf("Deleted cluster %s successfully", *cluster.ClusterName)
-				}
+			if !shouldConsiderCluster(cluster) {
+				continue
+			}
+			if err := cleanCluster(ctx, client, expirationDate, cluster); err != nil {
+				errs = append(errs, err)
 			}
 		}
 	}
+	return errors.Join(errs...)
+}
+
+// cleanCluster deletes a single expired cluster. Clusters that are not yet
+// deletable (services not past expiration, or tasks/container instances still
+// active or draining) are logged and skipped so the next run retries them.
+func cleanCluster(ctx context.Context, client *ecs.Client, expirationDate time.Time, cluster types.Cluster) error {
+	if cluster.ActiveServicesCount > 0 {
+		err := deleteServices(ctx, client, expirationDate, cluster.ClusterArn)
+		if errors.Is(err, errServiceTooNewError) {
+			logger.Printf("skipping %s deletion: cluster service not past expiration date", *cluster.ClusterName)
+			return nil
+		} else if err != nil {
+			return fmt.Errorf("unable to remove all services in cluster %s due to %w", *cluster.ClusterName, err)
+		}
+	}
+	logger.Printf("Trying to delete cluster %s", *cluster.ClusterName)
+	if _, err := client.DeleteCluster(ctx, &ecs.DeleteClusterInput{Cluster: cluster.ClusterArn}); err != nil {
+		if isClusterNotYetDeletable(err) {
+			logger.Printf("skipping %s deletion: cluster still has active or draining tasks or container instances", *cluster.ClusterName)
+			return nil
+		}
+		return fmt.Errorf("unable to delete cluster %s due to %w", *cluster.ClusterName, err)
+	}
+	logger.Printf("Deleted cluster %s successfully", *cluster.ClusterName)
 	return nil
+}
+
+// isClusterNotYetDeletable reports whether err indicates the cluster still has
+// active or draining tasks or container instances.
+func isClusterNotYetDeletable(err error) bool {
+	var tasksErr *types.ClusterContainsTasksException
+	var instancesErr *types.ClusterContainsContainerInstancesException
+	return errors.As(err, &tasksErr) || errors.As(err, &instancesErr)
 }
 
 func deleteServices(ctx context.Context, client *ecs.Client, expirationDate time.Time, clusterArn *string) error {
 	var remainingServices int
+	var errs []error
 	paginator := ecs.NewListServicesPaginator(client, &ecs.ListServicesInput{Cluster: clusterArn})
 
 	for paginator.HasMorePages() {
@@ -111,24 +127,26 @@ func deleteServices(ctx context.Context, client *ecs.Client, expirationDate time
 		}
 		remainingServices += len(dso.Services)
 		for _, service := range dso.Services {
-			if shouldDeleteService(service, expirationDate) {
-				logger.Printf("Trying to delete service %s created on %v", *service.ServiceName, *service.CreatedAt)
-				if service.TaskDefinition != nil {
-					if err = deleteTaskDefinition(ctx, client, expirationDate, service.TaskDefinition); err != nil {
-						return err
-					}
-				}
-				_, err = client.DeleteService(ctx, &ecs.DeleteServiceInput{Cluster: clusterArn, Service: service.ServiceName, Force: aws.Bool(true)})
-				if err != nil {
-					return err
-				}
-				logger.Printf("Deleted service %s successfully", *service.ServiceName)
-				remainingServices--
-			} else {
+			if !shouldDeleteService(service, expirationDate) {
 				return errServiceTooNewError
 			}
-
+			logger.Printf("Trying to delete service %s created on %v", *service.ServiceName, *service.CreatedAt)
+			if service.TaskDefinition != nil {
+				if err = deleteTaskDefinition(ctx, client, expirationDate, service.TaskDefinition); err != nil {
+					errs = append(errs, fmt.Errorf("unable to deregister task definition for service %s due to %w", *service.ServiceName, err))
+					continue
+				}
+			}
+			if _, err = client.DeleteService(ctx, &ecs.DeleteServiceInput{Cluster: clusterArn, Service: service.ServiceName, Force: aws.Bool(true)}); err != nil {
+				errs = append(errs, fmt.Errorf("unable to delete service %s due to %w", *service.ServiceName, err))
+				continue
+			}
+			logger.Printf("Deleted service %s successfully", *service.ServiceName)
+			remainingServices--
 		}
+	}
+	if len(errs) > 0 {
+		return errors.Join(errs...)
 	}
 	if remainingServices > 0 {
 		return fmt.Errorf("failed to delete all services")
