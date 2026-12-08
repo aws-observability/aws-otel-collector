@@ -4,9 +4,10 @@ package ecs
 
 import (
 	"context"
+	"github.com/aws/aws-sdk-go-v2/service/ecs/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/ecs/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Registers a new task definition from the supplied family and
@@ -94,8 +95,6 @@ type RegisterTaskDefinitionInput struct {
 	// platforms:
 	//
 	//   - Linux platform version 1.4.0 or later.
-	//
-	//   - Windows platform version 1.0.0 or later.
 	//
 	// [Using data volumes in tasks]: https://docs.aws.amazon.com/AmazonECS/latest/developerguide/using_data_volumes.html
 	EphemeralStorage *types.EphemeralStorage
@@ -304,11 +303,91 @@ type RegisterTaskDefinitionInput struct {
 	// [IAM Roles for Tasks]: https://docs.aws.amazon.com/AmazonECS/latest/developerguide/task-iam-roles.html
 	TaskRoleArn *string
 
+	// The trusted execution configuration for tasks that use this task definition,
+	// including the isolation mode and, if configured, an attestation policy.
+	//
+	// Trusted execution is supported only for Amazon ECS Managed Instances.
+	TrustedExecutionConfiguration *types.TrustedExecutionConfiguration
+
 	// A list of volume definitions in JSON format that containers in your task might
 	// use.
 	Volumes []types.Volume
 
 	noSmithyDocumentSerde
+}
+
+func (v *RegisterTaskDefinitionInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RegisterTaskDefinitionRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *RegisterTaskDefinitionInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ContainerDefinitions != nil {
+		serializeContainerDefinitions(s, schemas.RegisterTaskDefinitionRequest_containerDefinitions, v.ContainerDefinitions)
+	}
+	if v.Cpu != nil {
+		s.WriteString(schemas.RegisterTaskDefinitionRequest_cpu, *v.Cpu)
+	}
+	if v.EnableFaultInjection != nil {
+		s.WriteBool(schemas.RegisterTaskDefinitionRequest_enableFaultInjection, *v.EnableFaultInjection)
+	}
+	if v.EphemeralStorage != nil {
+		s.WriteStruct(schemas.RegisterTaskDefinitionRequest_ephemeralStorage)
+		v.EphemeralStorage.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.ExecutionRoleArn != nil {
+		s.WriteString(schemas.RegisterTaskDefinitionRequest_executionRoleArn, *v.ExecutionRoleArn)
+	}
+	if v.Family != nil {
+		s.WriteString(schemas.RegisterTaskDefinitionRequest_family, *v.Family)
+	}
+	if v.InferenceAccelerators != nil {
+		serializeInferenceAccelerators(s, schemas.RegisterTaskDefinitionRequest_inferenceAccelerators, v.InferenceAccelerators)
+	}
+	if v.IpcMode != "" {
+		s.WriteString(schemas.RegisterTaskDefinitionRequest_ipcMode, string(v.IpcMode))
+	}
+	if v.Memory != nil {
+		s.WriteString(schemas.RegisterTaskDefinitionRequest_memory, *v.Memory)
+	}
+	if v.NetworkMode != "" {
+		s.WriteString(schemas.RegisterTaskDefinitionRequest_networkMode, string(v.NetworkMode))
+	}
+	if v.PidMode != "" {
+		s.WriteString(schemas.RegisterTaskDefinitionRequest_pidMode, string(v.PidMode))
+	}
+	if v.PlacementConstraints != nil {
+		serializeTaskDefinitionPlacementConstraints(s, schemas.RegisterTaskDefinitionRequest_placementConstraints, v.PlacementConstraints)
+	}
+	if v.ProxyConfiguration != nil {
+		s.WriteStruct(schemas.RegisterTaskDefinitionRequest_proxyConfiguration)
+		v.ProxyConfiguration.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.RequiresCompatibilities != nil {
+		serializeCompatibilityList(s, schemas.RegisterTaskDefinitionRequest_requiresCompatibilities, v.RequiresCompatibilities)
+	}
+	if v.RuntimePlatform != nil {
+		s.WriteStruct(schemas.RegisterTaskDefinitionRequest_runtimePlatform)
+		v.RuntimePlatform.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Tags != nil {
+		serializeTags(s, schemas.RegisterTaskDefinitionRequest_tags, v.Tags)
+	}
+	if v.TaskRoleArn != nil {
+		s.WriteString(schemas.RegisterTaskDefinitionRequest_taskRoleArn, *v.TaskRoleArn)
+	}
+	if v.TrustedExecutionConfiguration != nil {
+		s.WriteStruct(schemas.RegisterTaskDefinitionRequest_trustedExecutionConfiguration)
+		v.TrustedExecutionConfiguration.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Volumes != nil {
+		serializeVolumeList(s, schemas.RegisterTaskDefinitionRequest_volumes, v.Volumes)
+	}
 }
 
 type RegisterTaskDefinitionOutput struct {
@@ -325,22 +404,42 @@ type RegisterTaskDefinitionOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *RegisterTaskDefinitionOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RegisterTaskDefinitionResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *RegisterTaskDefinitionOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Tags != nil {
+		serializeTags(s, schemas.RegisterTaskDefinitionResponse_tags, v.Tags)
+	}
+	if v.TaskDefinition != nil {
+		s.WriteStruct(schemas.RegisterTaskDefinitionResponse_taskDefinition)
+		v.TaskDefinition.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *RegisterTaskDefinitionOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.RegisterTaskDefinitionResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.RegisterTaskDefinitionResponse_tags:
+			return deserializeTags(d, schemas.RegisterTaskDefinitionResponse_tags, &v.Tags)
+		case schemas.RegisterTaskDefinitionResponse_taskDefinition:
+			v.TaskDefinition = &types.TaskDefinition{}
+			return v.TaskDefinition.Deserialize(d)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationRegisterTaskDefinitionMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	err = stack.Serialize.Add(&awsAwsjson11_serializeOpRegisterTaskDefinition{}, middleware.After)
-	if err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.RegisterTaskDefinition, schemas.RegisterTaskDefinitionRequest, schemas.RegisterTaskDefinitionResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Deserialize.Add(&awsAwsjson11_deserializeOpRegisterTaskDefinition{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.RegisterTaskDefinition, schemas.RegisterTaskDefinitionRequest, schemas.RegisterTaskDefinitionResponse), output: &RegisterTaskDefinitionOutput{}}, middleware.After); err != nil {
 		return err
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
@@ -350,19 +449,10 @@ func (c *Client) addOperationRegisterTaskDefinitionMiddlewares(stack *middleware
 	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpRegisterTaskDefinitionValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware(options.Region, "RegisterTaskDefinition"), middleware.Before); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {

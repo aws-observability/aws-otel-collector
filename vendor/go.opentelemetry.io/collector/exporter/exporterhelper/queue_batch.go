@@ -9,7 +9,6 @@ import (
 	"go.opentelemetry.io/collector/config/configoptional"
 	"go.opentelemetry.io/collector/exporter/exporterhelper/internal"
 	"go.opentelemetry.io/collector/exporter/exporterhelper/internal/queue"
-	"go.opentelemetry.io/collector/exporter/exporterhelper/internal/queuebatch"
 )
 
 // WithQueue overrides the default QueueBatchConfig for an exporter.
@@ -18,12 +17,6 @@ import (
 func WithQueue(config configoptional.Optional[QueueBatchConfig]) Option {
 	return internal.WithQueue(config)
 }
-
-// QueueBatchConfig defines configuration for queueing and batching for the exporter.
-type QueueBatchConfig = queuebatch.Config
-
-// BatchConfig defines a configuration for batching requests based on a timeout and a minimum number of items.
-type BatchConfig = queuebatch.BatchConfig
 
 // QueueBatchEncoding defines the encoding to be used if persistent queue is configured.
 // Duplicate definition with queuebatch.Encoding since aliasing generics is not supported by default.

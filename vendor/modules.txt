@@ -1,5 +1,5 @@
-# cloud.google.com/go/auth v0.20.0
-## explicit; go 1.25.0
+# cloud.google.com/go/auth v0.24.1-0.20261001053825-dbc26066f70a
+## explicit; go 1.26.0
 cloud.google.com/go/auth
 cloud.google.com/go/auth/credentials
 cloud.google.com/go/auth/credentials/internal/externalaccount
@@ -11,23 +11,23 @@ cloud.google.com/go/auth/httptransport
 cloud.google.com/go/auth/internal
 cloud.google.com/go/auth/internal/credsfile
 cloud.google.com/go/auth/internal/jwt
+cloud.google.com/go/auth/internal/regionalaccessboundary
 cloud.google.com/go/auth/internal/retry
 cloud.google.com/go/auth/internal/transport
 cloud.google.com/go/auth/internal/transport/cert
 cloud.google.com/go/auth/internal/transport/headers
-cloud.google.com/go/auth/internal/trustboundary
-# cloud.google.com/go/auth/oauth2adapt v0.2.8
-## explicit; go 1.23.0
+# cloud.google.com/go/auth/oauth2adapt v0.3.0
+## explicit; go 1.26.0
 cloud.google.com/go/auth/oauth2adapt
-# cloud.google.com/go/compute v1.61.0
-## explicit; go 1.25.0
+# cloud.google.com/go/compute v1.75.0
+## explicit; go 1.26.0
 cloud.google.com/go/compute/apiv1
 cloud.google.com/go/compute/apiv1/computepb
 cloud.google.com/go/compute/internal
-# cloud.google.com/go/compute/metadata v0.9.0
-## explicit; go 1.24.0
+# cloud.google.com/go/compute/metadata v0.10.0
+## explicit; go 1.26.0
 cloud.google.com/go/compute/metadata
-# github.com/Azure/azure-sdk-for-go/sdk/azcore v1.22.0
+# github.com/Azure/azure-sdk-for-go/sdk/azcore v1.23.3
 ## explicit; go 1.25.0
 github.com/Azure/azure-sdk-for-go/sdk/azcore
 github.com/Azure/azure-sdk-for-go/sdk/azcore/arm
@@ -47,30 +47,32 @@ github.com/Azure/azure-sdk-for-go/sdk/azcore/internal/shared
 github.com/Azure/azure-sdk-for-go/sdk/azcore/log
 github.com/Azure/azure-sdk-for-go/sdk/azcore/policy
 github.com/Azure/azure-sdk-for-go/sdk/azcore/runtime
+github.com/Azure/azure-sdk-for-go/sdk/azcore/runtime/datetime
 github.com/Azure/azure-sdk-for-go/sdk/azcore/streaming
 github.com/Azure/azure-sdk-for-go/sdk/azcore/to
 github.com/Azure/azure-sdk-for-go/sdk/azcore/tracing
-# github.com/Azure/azure-sdk-for-go/sdk/azidentity v1.14.0
+# github.com/Azure/azure-sdk-for-go/sdk/azidentity v1.15.0
 ## explicit; go 1.25.0
 github.com/Azure/azure-sdk-for-go/sdk/azidentity
 github.com/Azure/azure-sdk-for-go/sdk/azidentity/internal
 github.com/Azure/azure-sdk-for-go/sdk/azidentity/internal/customtokenproxy
-# github.com/Azure/azure-sdk-for-go/sdk/internal v1.12.0
-## explicit; go 1.24.0
+# github.com/Azure/azure-sdk-for-go/sdk/internal v1.13.0
+## explicit; go 1.25.0
 github.com/Azure/azure-sdk-for-go/sdk/internal/diag
 github.com/Azure/azure-sdk-for-go/sdk/internal/errorinfo
 github.com/Azure/azure-sdk-for-go/sdk/internal/exported
 github.com/Azure/azure-sdk-for-go/sdk/internal/log
 github.com/Azure/azure-sdk-for-go/sdk/internal/poller
 github.com/Azure/azure-sdk-for-go/sdk/internal/temporal
+github.com/Azure/azure-sdk-for-go/sdk/internal/transport
 github.com/Azure/azure-sdk-for-go/sdk/internal/uuid
-# github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/compute/armcompute/v5 v5.7.0
-## explicit; go 1.18
-github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/compute/armcompute/v5
-# github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/network/armnetwork/v4 v4.3.0
-## explicit; go 1.18
-github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/network/armnetwork/v4
-# github.com/AzureAD/microsoft-authentication-library-for-go v1.7.2
+# github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/compute/armcompute/v8 v8.4.0
+## explicit; go 1.25.0
+github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/compute/armcompute/v8
+# github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/network/armnetwork/v8 v8.0.0
+## explicit; go 1.24.0
+github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/network/armnetwork/v8
+# github.com/AzureAD/microsoft-authentication-library-for-go v1.10.1
 ## explicit; go 1.18
 github.com/AzureAD/microsoft-authentication-library-for-go/apps/cache
 github.com/AzureAD/microsoft-authentication-library-for-go/apps/confidential
@@ -104,70 +106,75 @@ github.com/Code-Hex/go-generics-cache/policy/lfu
 github.com/Code-Hex/go-generics-cache/policy/lru
 github.com/Code-Hex/go-generics-cache/policy/mru
 github.com/Code-Hex/go-generics-cache/policy/simple
-# github.com/DataDog/agent-payload/v5 v5.0.205
-## explicit; go 1.24.0
+# github.com/DataDog/agent-payload/v5 v5.0.215
+## explicit; go 1.26.0
 github.com/DataDog/agent-payload/v5/gogen
 github.com/DataDog/agent-payload/v5/pb
 github.com/DataDog/agent-payload/v5/process
-# github.com/DataDog/datadog-agent/comp/api/api/def v0.80.2
-## explicit; go 1.25.0
+# github.com/DataDog/datadog-agent/comp/api/api/def v0.84.0-devel.0.20261030015547-4fcf7d423463
+## explicit; go 1.26.0
 github.com/DataDog/datadog-agent/comp/api/api/def
-# github.com/DataDog/datadog-agent/comp/core/config v0.82.0-devel.0.20260624113434-509b872045c2
-## explicit; go 1.25.0
+# github.com/DataDog/datadog-agent/comp/core/config v0.84.0-devel.0.20261030015547-4fcf7d423463
+## explicit; go 1.26.0
 github.com/DataDog/datadog-agent/comp/core/config
-# github.com/DataDog/datadog-agent/comp/core/delegatedauth v0.80.2
-## explicit; go 1.25.0
+# github.com/DataDog/datadog-agent/comp/core/configstreamconsumer/def v0.85.0
+## explicit; go 1.26.0
+github.com/DataDog/datadog-agent/comp/core/configstreamconsumer/def
+# github.com/DataDog/datadog-agent/comp/core/delegatedauth v0.84.0-devel.0.20261030015547-4fcf7d423463
+## explicit; go 1.26.0
 github.com/DataDog/datadog-agent/comp/core/delegatedauth/api/cloudauth/config
 github.com/DataDog/datadog-agent/comp/core/delegatedauth/common
 github.com/DataDog/datadog-agent/comp/core/delegatedauth/def
 github.com/DataDog/datadog-agent/comp/core/delegatedauth/fx-noop
 github.com/DataDog/datadog-agent/comp/core/delegatedauth/noop-impl
 github.com/DataDog/datadog-agent/comp/core/delegatedauth/noop-impl/types
-# github.com/DataDog/datadog-agent/comp/core/flare/builder v0.80.2
-## explicit; go 1.25.0
+# github.com/DataDog/datadog-agent/comp/core/flare/builder v0.85.0
+## explicit; go 1.26.0
 github.com/DataDog/datadog-agent/comp/core/flare/builder
-# github.com/DataDog/datadog-agent/comp/core/flare/types v0.80.2
-## explicit; go 1.25.0
+# github.com/DataDog/datadog-agent/comp/core/flare/types v0.85.0
+## explicit; go 1.26.0
 github.com/DataDog/datadog-agent/comp/core/flare/types
-# github.com/DataDog/datadog-agent/comp/core/hostname/hostnameinterface v0.80.2
-## explicit; go 1.25.0
-github.com/DataDog/datadog-agent/comp/core/hostname/hostnameinterface
-# github.com/DataDog/datadog-agent/comp/core/log/def v0.80.2
-## explicit; go 1.25.0
+# github.com/DataDog/datadog-agent/comp/core/hostname/hostnameinterface/def v0.85.0
+## explicit; go 1.26.0
+github.com/DataDog/datadog-agent/comp/core/hostname/hostnameinterface/def
+# github.com/DataDog/datadog-agent/comp/core/log/def v0.85.0
+## explicit; go 1.26.0
 github.com/DataDog/datadog-agent/comp/core/log/def
-# github.com/DataDog/datadog-agent/comp/core/secrets/def v0.80.2
-## explicit; go 1.25.0
+# github.com/DataDog/datadog-agent/comp/core/secrets/def v0.85.0
+## explicit; go 1.26.0
 github.com/DataDog/datadog-agent/comp/core/secrets/def
-# github.com/DataDog/datadog-agent/comp/core/secrets/noop-impl v0.80.2
-## explicit; go 1.25.0
+# github.com/DataDog/datadog-agent/comp/core/secrets/noop-impl v0.84.0-devel.0.20261030015547-4fcf7d423463
+## explicit; go 1.26.0
 github.com/DataDog/datadog-agent/comp/core/secrets/noop-impl
 github.com/DataDog/datadog-agent/comp/core/secrets/noop-impl/types
-# github.com/DataDog/datadog-agent/comp/core/status v0.80.2
-## explicit; go 1.25.0
+# github.com/DataDog/datadog-agent/comp/core/status v0.85.0
+## explicit; go 1.26.0
 github.com/DataDog/datadog-agent/comp/core/status
-# github.com/DataDog/datadog-agent/comp/core/tagger/def v0.80.2
-## explicit; go 1.25.0
+# github.com/DataDog/datadog-agent/comp/core/tagger/def v0.84.0-devel.0.20261030015547-4fcf7d423463
+## explicit; go 1.26.0
 github.com/DataDog/datadog-agent/comp/core/tagger/def
-# github.com/DataDog/datadog-agent/comp/core/tagger/origindetection v0.80.2
-## explicit; go 1.25.0
+# github.com/DataDog/datadog-agent/comp/core/tagger/origindetection v0.85.0
+## explicit; go 1.26.0
 github.com/DataDog/datadog-agent/comp/core/tagger/origindetection
-# github.com/DataDog/datadog-agent/comp/core/tagger/types v0.80.2
-## explicit; go 1.25.0
+# github.com/DataDog/datadog-agent/comp/core/tagger/tags v0.85.0
+## explicit; go 1.26.0
+github.com/DataDog/datadog-agent/comp/core/tagger/tags
+# github.com/DataDog/datadog-agent/comp/core/tagger/types v0.85.0
+## explicit; go 1.26.0
 github.com/DataDog/datadog-agent/comp/core/tagger/types
-# github.com/DataDog/datadog-agent/comp/core/tagger/utils v0.80.2
-## explicit; go 1.25.0
+# github.com/DataDog/datadog-agent/comp/core/tagger/utils v0.85.0
+## explicit; go 1.26.0
 github.com/DataDog/datadog-agent/comp/core/tagger/utils
-# github.com/DataDog/datadog-agent/comp/core/telemetry v0.80.2
-## explicit; go 1.25.0
+# github.com/DataDog/datadog-agent/comp/core/telemetry v0.84.0-devel.0.20261030015547-4fcf7d423463
+## explicit; go 1.26.0
 github.com/DataDog/datadog-agent/comp/core/telemetry/def
 github.com/DataDog/datadog-agent/comp/core/telemetry/impl
 github.com/DataDog/datadog-agent/comp/core/telemetry/impl/noops
-# github.com/DataDog/datadog-agent/comp/def v0.80.2
-## explicit; go 1.25.0
+# github.com/DataDog/datadog-agent/comp/def v0.85.0
+## explicit; go 1.26.0
 github.com/DataDog/datadog-agent/comp/def
-# github.com/DataDog/datadog-agent/comp/forwarder/defaultforwarder v0.82.0-devel.0.20260708210941-b0d9b5a19458
-## explicit; go 1.25.0
-github.com/DataDog/datadog-agent/comp/forwarder/defaultforwarder
+# github.com/DataDog/datadog-agent/comp/forwarder/defaultforwarder v0.84.0-devel.0.20261030015547-4fcf7d423463
+## explicit; go 1.26.0
 github.com/DataDog/datadog-agent/comp/forwarder/defaultforwarder/def
 github.com/DataDog/datadog-agent/comp/forwarder/defaultforwarder/endpoints
 github.com/DataDog/datadog-agent/comp/forwarder/defaultforwarder/fx
@@ -175,200 +182,201 @@ github.com/DataDog/datadog-agent/comp/forwarder/defaultforwarder/impl
 github.com/DataDog/datadog-agent/comp/forwarder/defaultforwarder/internal/retry
 github.com/DataDog/datadog-agent/comp/forwarder/defaultforwarder/resolver
 github.com/DataDog/datadog-agent/comp/forwarder/defaultforwarder/transaction
-# github.com/DataDog/datadog-agent/comp/forwarder/orchestrator/orchestratorinterface v0.80.2
-## explicit; go 1.25.0
+# github.com/DataDog/datadog-agent/comp/forwarder/orchestrator/orchestratorinterface v0.84.0-devel.0.20261030015547-4fcf7d423463
+## explicit; go 1.26.0
 github.com/DataDog/datadog-agent/comp/forwarder/orchestrator/orchestratorinterface
-# github.com/DataDog/datadog-agent/comp/logs-library v0.80.2
-## explicit; go 1.25.0
+# github.com/DataDog/datadog-agent/comp/logs-library v0.84.0-devel.0.20261030015547-4fcf7d423463
+## explicit; go 1.26.0
+github.com/DataDog/datadog-agent/comp/logs-library/client
+github.com/DataDog/datadog-agent/comp/logs-library/client/http
+github.com/DataDog/datadog-agent/comp/logs-library/client/tcp
+github.com/DataDog/datadog-agent/comp/logs-library/diagnostic
 github.com/DataDog/datadog-agent/comp/logs-library/metrics
 github.com/DataDog/datadog-agent/comp/logs-library/pipeline
 github.com/DataDog/datadog-agent/comp/logs-library/processor
 github.com/DataDog/datadog-agent/comp/logs-library/sender
 github.com/DataDog/datadog-agent/comp/logs-library/sender/http
 github.com/DataDog/datadog-agent/comp/logs-library/sender/tcp
+github.com/DataDog/datadog-agent/comp/logs-library/tagfilter
 github.com/DataDog/datadog-agent/comp/logs-library/utils/tls
 github.com/DataDog/datadog-agent/comp/logs-library/utils/tls/certreloader
-# github.com/DataDog/datadog-agent/comp/logs/agent/config v0.80.2
-## explicit; go 1.25.0
+# github.com/DataDog/datadog-agent/comp/logs/agent/config v0.84.0-devel.0.20261030015547-4fcf7d423463
+## explicit; go 1.26.0
 github.com/DataDog/datadog-agent/comp/logs/agent/config
-# github.com/DataDog/datadog-agent/comp/otelcol/logsagentpipeline v0.80.2
-## explicit; go 1.25.0
+# github.com/DataDog/datadog-agent/comp/otelcol/logsagentpipeline v0.84.0-devel.0.20261030015547-4fcf7d423463
+## explicit; go 1.26.0
 github.com/DataDog/datadog-agent/comp/otelcol/logsagentpipeline
 github.com/DataDog/datadog-agent/comp/otelcol/logsagentpipeline/def
 github.com/DataDog/datadog-agent/comp/otelcol/logsagentpipeline/fx
 github.com/DataDog/datadog-agent/comp/otelcol/logsagentpipeline/impl
-# github.com/DataDog/datadog-agent/comp/otelcol/logsagentpipeline/logsagentpipelineimpl v0.80.2
-## explicit; go 1.25.0
+# github.com/DataDog/datadog-agent/comp/otelcol/logsagentpipeline/logsagentpipelineimpl v0.84.0-devel.0.20261030015547-4fcf7d423463
+## explicit; go 1.26.0
 github.com/DataDog/datadog-agent/comp/otelcol/logsagentpipeline/logsagentpipelineimpl
-# github.com/DataDog/datadog-agent/comp/otelcol/otlp/components/exporter/logsagentexporter v0.80.2
-## explicit; go 1.25.0
+# github.com/DataDog/datadog-agent/comp/otelcol/otlp/components/datadogconfig v0.84.0-devel.0.20261030015547-4fcf7d423463
+## explicit; go 1.26.0
+github.com/DataDog/datadog-agent/comp/otelcol/otlp/components/datadogconfig
+# github.com/DataDog/datadog-agent/comp/otelcol/otlp/components/exporter/logsagentexporter v0.84.0-devel.0.20261030015547-4fcf7d423463
+## explicit; go 1.26.0
 github.com/DataDog/datadog-agent/comp/otelcol/otlp/components/exporter/logsagentexporter
-# github.com/DataDog/datadog-agent/comp/otelcol/otlp/components/exporter/serializerexporter v0.83.0-devel.0.20260723174943-dbdf7e37527d
-## explicit; go 1.25.0
+# github.com/DataDog/datadog-agent/comp/otelcol/otlp/components/exporter/serializerexporter v0.84.0-devel.0.20261030015547-4fcf7d423463
+## explicit; go 1.26.0
 github.com/DataDog/datadog-agent/comp/otelcol/otlp/components/exporter/serializerexporter
-# github.com/DataDog/datadog-agent/comp/otelcol/otlp/components/metricsclient v0.80.2
-## explicit; go 1.25.0
+# github.com/DataDog/datadog-agent/comp/otelcol/otlp/components/metricsclient v0.84.0-devel.0.20261030015547-4fcf7d423463
+## explicit; go 1.26.0
 github.com/DataDog/datadog-agent/comp/otelcol/otlp/components/metricsclient
-# github.com/DataDog/datadog-agent/comp/serializer/logscompression v0.80.2
-## explicit; go 1.25.0
+# github.com/DataDog/datadog-agent/comp/serializer/logscompression v0.84.0-devel.0.20261030015547-4fcf7d423463
+## explicit; go 1.26.0
 github.com/DataDog/datadog-agent/comp/serializer/logscompression/def
 github.com/DataDog/datadog-agent/comp/serializer/logscompression/impl
-# github.com/DataDog/datadog-agent/comp/serializer/metricscompression v0.80.2
-## explicit; go 1.25.0
+# github.com/DataDog/datadog-agent/comp/serializer/metricscompression v0.84.0-devel.0.20261030015547-4fcf7d423463
+## explicit; go 1.26.0
 github.com/DataDog/datadog-agent/comp/serializer/metricscompression/def
 github.com/DataDog/datadog-agent/comp/serializer/metricscompression/fx-otel
 github.com/DataDog/datadog-agent/comp/serializer/metricscompression/impl
-# github.com/DataDog/datadog-agent/comp/trace/compression/def v0.80.2
-## explicit; go 1.25.0
+# github.com/DataDog/datadog-agent/comp/trace/compression/def v0.85.0
+## explicit; go 1.26.0
 github.com/DataDog/datadog-agent/comp/trace/compression/def
-# github.com/DataDog/datadog-agent/comp/trace/compression/impl-gzip v0.80.2
-## explicit; go 1.25.0
+# github.com/DataDog/datadog-agent/comp/trace/compression/impl-gzip v0.85.0
+## explicit; go 1.26.0
 github.com/DataDog/datadog-agent/comp/trace/compression/impl-gzip
-# github.com/DataDog/datadog-agent/pkg/aggregator/ckey v0.80.2
-## explicit; go 1.25.0
+# github.com/DataDog/datadog-agent/pkg/aggregator/ckey v0.85.0
+## explicit; go 1.26.0
 github.com/DataDog/datadog-agent/pkg/aggregator/ckey
-# github.com/DataDog/datadog-agent/pkg/api v0.80.2
-## explicit; go 1.25.0
+# github.com/DataDog/datadog-agent/pkg/api v0.84.0-devel.0.20261030015547-4fcf7d423463
+## explicit; go 1.26.0
 github.com/DataDog/datadog-agent/pkg/api/coverage
 github.com/DataDog/datadog-agent/pkg/api/security
-# github.com/DataDog/datadog-agent/pkg/collector/check/defaults v0.80.2
-## explicit; go 1.25.0
-github.com/DataDog/datadog-agent/pkg/collector/check/defaults
-# github.com/DataDog/datadog-agent/pkg/config/basic v0.80.2
-## explicit; go 1.25.0
+# github.com/DataDog/datadog-agent/pkg/config/basic v0.85.0
+## explicit; go 1.26.0
 github.com/DataDog/datadog-agent/pkg/config/basic
-# github.com/DataDog/datadog-agent/pkg/config/buildschema v0.80.2
-## explicit; go 1.25.0
-github.com/DataDog/datadog-agent/pkg/config/buildschema
-# github.com/DataDog/datadog-agent/pkg/config/create v0.82.0-devel.0.20260624113434-509b872045c2
-## explicit; go 1.25.0
+# github.com/DataDog/datadog-agent/pkg/config/create v0.84.0-devel.0.20261030015547-4fcf7d423463
+## explicit; go 1.26.0
 github.com/DataDog/datadog-agent/pkg/config/create
-# github.com/DataDog/datadog-agent/pkg/config/env v0.80.2
-## explicit; go 1.25.0
+# github.com/DataDog/datadog-agent/pkg/config/env v0.84.0-devel.0.20261030015547-4fcf7d423463
+## explicit; go 1.26.0
 github.com/DataDog/datadog-agent/pkg/config/env
-# github.com/DataDog/datadog-agent/pkg/config/helper v0.80.2
-## explicit; go 1.25.0
+# github.com/DataDog/datadog-agent/pkg/config/helper v0.84.0-devel.0.20261030015547-4fcf7d423463
+## explicit; go 1.26.0
 github.com/DataDog/datadog-agent/pkg/config/helper
-# github.com/DataDog/datadog-agent/pkg/config/mock v0.82.0-devel.0.20260624113434-509b872045c2
-## explicit; go 1.25.0
+# github.com/DataDog/datadog-agent/pkg/config/mock v0.84.0-devel.0.20261030015547-4fcf7d423463
+## explicit; go 1.26.0
 github.com/DataDog/datadog-agent/pkg/config/mock
-# github.com/DataDog/datadog-agent/pkg/config/model v0.80.2
-## explicit; go 1.25.0
+# github.com/DataDog/datadog-agent/pkg/config/model v0.84.0-devel.0.20261030015547-4fcf7d423463
+## explicit; go 1.26.0
 github.com/DataDog/datadog-agent/pkg/config/model
-# github.com/DataDog/datadog-agent/pkg/config/nodetreemodel v0.80.2
-## explicit; go 1.25.0
+# github.com/DataDog/datadog-agent/pkg/config/nodetreemodel v0.84.0-devel.0.20261030015547-4fcf7d423463
+## explicit; go 1.26.0
 github.com/DataDog/datadog-agent/pkg/config/nodetreemodel
-# github.com/DataDog/datadog-agent/pkg/config/setup v0.82.0-devel.0.20260624113434-509b872045c2
-## explicit; go 1.25.0
+# github.com/DataDog/datadog-agent/pkg/config/setup v0.84.0-devel.0.20261030015547-4fcf7d423463
+## explicit; go 1.26.0
 github.com/DataDog/datadog-agent/pkg/config/setup
+# github.com/DataDog/datadog-agent/pkg/config/setup/constants v0.84.0-devel.0.20261030015547-4fcf7d423463
+## explicit; go 1.26.0
 github.com/DataDog/datadog-agent/pkg/config/setup/constants
-# github.com/DataDog/datadog-agent/pkg/config/structure v0.80.2
-## explicit; go 1.25.0
+# github.com/DataDog/datadog-agent/pkg/config/setup/generatedsettings v0.0.0-20261028224924-1c255663adbd
+## explicit; go 1.26.0
+github.com/DataDog/datadog-agent/pkg/config/setup/generatedsettings
+# github.com/DataDog/datadog-agent/pkg/config/structure v0.84.0-devel.0.20261030015547-4fcf7d423463
+## explicit; go 1.26.0
 github.com/DataDog/datadog-agent/pkg/config/structure
-# github.com/DataDog/datadog-agent/pkg/config/utils v0.82.0-devel.0.20260708210941-b0d9b5a19458
-## explicit; go 1.25.0
+# github.com/DataDog/datadog-agent/pkg/config/utils v0.84.0-devel.0.20261030015547-4fcf7d423463
+## explicit; go 1.26.0
 github.com/DataDog/datadog-agent/pkg/config/utils
-# github.com/DataDog/datadog-agent/pkg/fips v0.80.2
-## explicit; go 1.25.0
+# github.com/DataDog/datadog-agent/pkg/fips v0.85.0
+## explicit; go 1.26.0
 github.com/DataDog/datadog-agent/pkg/fips
-# github.com/DataDog/datadog-agent/pkg/logs/client v0.80.2
-## explicit; go 1.25.0
-github.com/DataDog/datadog-agent/pkg/logs/client
-github.com/DataDog/datadog-agent/pkg/logs/client/http
-github.com/DataDog/datadog-agent/pkg/logs/client/tcp
-# github.com/DataDog/datadog-agent/pkg/logs/diagnostic v0.80.2
-## explicit; go 1.25.0
-github.com/DataDog/datadog-agent/pkg/logs/diagnostic
-# github.com/DataDog/datadog-agent/pkg/logs/message v0.80.2
-## explicit; go 1.25.0
+# github.com/DataDog/datadog-agent/pkg/logs/message v0.84.0-devel.0.20261030015547-4fcf7d423463
+## explicit; go 1.26.0
 github.com/DataDog/datadog-agent/pkg/logs/message
-# github.com/DataDog/datadog-agent/pkg/logs/sources v0.80.2
-## explicit; go 1.25.0
+# github.com/DataDog/datadog-agent/pkg/logs/sources v0.84.0-devel.0.20261030015547-4fcf7d423463
+## explicit; go 1.26.0
 github.com/DataDog/datadog-agent/pkg/logs/sources
-# github.com/DataDog/datadog-agent/pkg/logs/status/statusinterface v0.80.2
-## explicit; go 1.25.0
+# github.com/DataDog/datadog-agent/pkg/logs/status/statusinterface v0.85.0
+## explicit; go 1.26.0
 github.com/DataDog/datadog-agent/pkg/logs/status/statusinterface
-# github.com/DataDog/datadog-agent/pkg/logs/status/utils v0.80.2
-## explicit; go 1.25.0
+# github.com/DataDog/datadog-agent/pkg/logs/status/utils v0.84.0-devel.0.20261030015547-4fcf7d423463
+## explicit; go 1.26.0
 github.com/DataDog/datadog-agent/pkg/logs/status/utils
-# github.com/DataDog/datadog-agent/pkg/logs/types v0.80.2
-## explicit; go 1.25.0
+# github.com/DataDog/datadog-agent/pkg/logs/types v0.85.0
+## explicit; go 1.26.0
 github.com/DataDog/datadog-agent/pkg/logs/types
-# github.com/DataDog/datadog-agent/pkg/metrics v0.82.0-devel.0.20260708210941-b0d9b5a19458
+# github.com/DataDog/datadog-agent/pkg/logs/util/testutils v0.80.2
 ## explicit; go 1.25.0
+# github.com/DataDog/datadog-agent/pkg/metrics v0.84.0-devel.0.20261030015547-4fcf7d423463
+## explicit; go 1.26.0
 github.com/DataDog/datadog-agent/pkg/metrics
 github.com/DataDog/datadog-agent/pkg/metrics/event
 github.com/DataDog/datadog-agent/pkg/metrics/servicecheck
-# github.com/DataDog/datadog-agent/pkg/obfuscate v0.80.2
-## explicit; go 1.25.0
+# github.com/DataDog/datadog-agent/pkg/obfuscate v0.85.0
+## explicit; go 1.26.0
 github.com/DataDog/datadog-agent/pkg/obfuscate
-# github.com/DataDog/datadog-agent/pkg/opentelemetry-mapping-go/inframetadata v0.83.0-devel.0.20260714134811-fee4bbf7ff73
-## explicit; go 1.25.0
+# github.com/DataDog/datadog-agent/pkg/opentelemetry-mapping-go/inframetadata v0.84.0-devel.0.20261030015547-4fcf7d423463
+## explicit; go 1.26.0
 github.com/DataDog/datadog-agent/pkg/opentelemetry-mapping-go/inframetadata
 github.com/DataDog/datadog-agent/pkg/opentelemetry-mapping-go/inframetadata/gohai
 github.com/DataDog/datadog-agent/pkg/opentelemetry-mapping-go/inframetadata/internal/hostmap
 github.com/DataDog/datadog-agent/pkg/opentelemetry-mapping-go/inframetadata/payload
-# github.com/DataDog/datadog-agent/pkg/opentelemetry-mapping-go/otlp/attributes v0.83.0-devel.0.20260714134811-fee4bbf7ff73
-## explicit; go 1.25.0
+# github.com/DataDog/datadog-agent/pkg/opentelemetry-mapping-go/otlp/attributes v0.84.0-devel.0.20261030015547-4fcf7d423463
+## explicit; go 1.26.0
 github.com/DataDog/datadog-agent/pkg/opentelemetry-mapping-go/otlp/attributes
 github.com/DataDog/datadog-agent/pkg/opentelemetry-mapping-go/otlp/attributes/azure
 github.com/DataDog/datadog-agent/pkg/opentelemetry-mapping-go/otlp/attributes/ec2
 github.com/DataDog/datadog-agent/pkg/opentelemetry-mapping-go/otlp/attributes/gcp
 github.com/DataDog/datadog-agent/pkg/opentelemetry-mapping-go/otlp/attributes/source
-# github.com/DataDog/datadog-agent/pkg/opentelemetry-mapping-go/otlp/logs v0.83.0-devel.0.20260714134811-fee4bbf7ff73
-## explicit; go 1.25.0
+# github.com/DataDog/datadog-agent/pkg/opentelemetry-mapping-go/otlp/logs v0.84.0-devel.0.20261030015547-4fcf7d423463
+## explicit; go 1.26.0
 github.com/DataDog/datadog-agent/pkg/opentelemetry-mapping-go/otlp/logs
-# github.com/DataDog/datadog-agent/pkg/opentelemetry-mapping-go/otlp/metrics v0.83.0-devel.0.20260714134811-fee4bbf7ff73
-## explicit; go 1.25.0
+# github.com/DataDog/datadog-agent/pkg/opentelemetry-mapping-go/otlp/metrics v0.84.0-devel.0.20261030015547-4fcf7d423463
+## explicit; go 1.26.0
 github.com/DataDog/datadog-agent/pkg/opentelemetry-mapping-go/otlp/metrics
 github.com/DataDog/datadog-agent/pkg/opentelemetry-mapping-go/otlp/metrics/internal/instrumentationlibrary
 github.com/DataDog/datadog-agent/pkg/opentelemetry-mapping-go/otlp/metrics/internal/instrumentationscope
 github.com/DataDog/datadog-agent/pkg/opentelemetry-mapping-go/otlp/metrics/internal/utils
-# github.com/DataDog/datadog-agent/pkg/opentelemetry-mapping-go/otlp/rum v0.83.0-devel.0.20260714134811-fee4bbf7ff73
-## explicit; go 1.25.0
+# github.com/DataDog/datadog-agent/pkg/opentelemetry-mapping-go/otlp/rum v0.85.0
+## explicit; go 1.26.0
 github.com/DataDog/datadog-agent/pkg/opentelemetry-mapping-go/otlp/rum
-# github.com/DataDog/datadog-agent/pkg/orchestrator/model v0.80.2
-## explicit; go 1.25.0
+# github.com/DataDog/datadog-agent/pkg/orchestrator/model v0.84.0-devel.0.20261030015547-4fcf7d423463
+## explicit; go 1.26.0
 github.com/DataDog/datadog-agent/pkg/orchestrator/model
-# github.com/DataDog/datadog-agent/pkg/orchestrator/util v0.80.2
-## explicit; go 1.25.0
+# github.com/DataDog/datadog-agent/pkg/orchestrator/util v0.85.0
+## explicit; go 1.26.0
 github.com/DataDog/datadog-agent/pkg/orchestrator/util
-# github.com/DataDog/datadog-agent/pkg/process/util/api v0.80.2
-## explicit; go 1.25.0
+# github.com/DataDog/datadog-agent/pkg/process/util/api v0.84.0-devel.0.20261030015547-4fcf7d423463
+## explicit; go 1.26.0
 github.com/DataDog/datadog-agent/pkg/process/util/api
 github.com/DataDog/datadog-agent/pkg/process/util/api/headers
-# github.com/DataDog/datadog-agent/pkg/proto v0.80.2
-## explicit; go 1.25.0
+# github.com/DataDog/datadog-agent/pkg/proto v0.85.0
+## explicit; go 1.26.0
 github.com/DataDog/datadog-agent/pkg/proto/pbgo/trace
 github.com/DataDog/datadog-agent/pkg/proto/pbgo/trace/idx
-# github.com/DataDog/datadog-agent/pkg/remoteconfig/state v0.80.2
-## explicit; go 1.25.0
+# github.com/DataDog/datadog-agent/pkg/remoteconfig/state v0.85.0
+## explicit; go 1.26.0
 github.com/DataDog/datadog-agent/pkg/remoteconfig/state
 github.com/DataDog/datadog-agent/pkg/remoteconfig/state/products/apmsampling
-# github.com/DataDog/datadog-agent/pkg/serializer v0.82.0-devel.0.20260708210941-b0d9b5a19458
-## explicit; go 1.25.0
+# github.com/DataDog/datadog-agent/pkg/serializer v0.84.0-devel.0.20261030015547-4fcf7d423463
+## explicit; go 1.26.0
 github.com/DataDog/datadog-agent/pkg/serializer
 github.com/DataDog/datadog-agent/pkg/serializer/internal/metrics
 github.com/DataDog/datadog-agent/pkg/serializer/internal/stream
 github.com/DataDog/datadog-agent/pkg/serializer/marshaler
 github.com/DataDog/datadog-agent/pkg/serializer/split
 github.com/DataDog/datadog-agent/pkg/serializer/types
-# github.com/DataDog/datadog-agent/pkg/status/health v0.80.2
-## explicit; go 1.25.0
+# github.com/DataDog/datadog-agent/pkg/status/health v0.85.0
+## explicit; go 1.26.0
 github.com/DataDog/datadog-agent/pkg/status/health
-# github.com/DataDog/datadog-agent/pkg/tagger/types v0.80.2
-## explicit; go 1.25.0
+# github.com/DataDog/datadog-agent/pkg/tagger/types v0.85.0
+## explicit; go 1.26.0
 github.com/DataDog/datadog-agent/pkg/tagger/types
-# github.com/DataDog/datadog-agent/pkg/tagset v0.80.2
-## explicit; go 1.25.0
+# github.com/DataDog/datadog-agent/pkg/tagset v0.85.0
+## explicit; go 1.26.0
 github.com/DataDog/datadog-agent/pkg/tagset
-# github.com/DataDog/datadog-agent/pkg/template v0.80.2
-## explicit; go 1.25.0
+# github.com/DataDog/datadog-agent/pkg/template v0.85.0
+## explicit; go 1.26.0
 github.com/DataDog/datadog-agent/pkg/template/html
 github.com/DataDog/datadog-agent/pkg/template/internal/fmtsort
 github.com/DataDog/datadog-agent/pkg/template/text
-# github.com/DataDog/datadog-agent/pkg/trace v0.80.2
-## explicit; go 1.25.0
+# github.com/DataDog/datadog-agent/pkg/trace v0.84.0-devel.0.20261030015547-4fcf7d423463
+## explicit; go 1.26.0
 github.com/DataDog/datadog-agent/pkg/trace/agent
 github.com/DataDog/datadog-agent/pkg/trace/api
 github.com/DataDog/datadog-agent/pkg/trace/api/apiutil
@@ -389,115 +397,118 @@ github.com/DataDog/datadog-agent/pkg/trace/transform
 github.com/DataDog/datadog-agent/pkg/trace/version
 github.com/DataDog/datadog-agent/pkg/trace/watchdog
 github.com/DataDog/datadog-agent/pkg/trace/writer
-# github.com/DataDog/datadog-agent/pkg/trace/log v0.80.2
-## explicit; go 1.25.0
+# github.com/DataDog/datadog-agent/pkg/trace/log v0.85.0
+## explicit; go 1.26.0
 github.com/DataDog/datadog-agent/pkg/trace/log
-# github.com/DataDog/datadog-agent/pkg/trace/stats v0.80.2
-## explicit; go 1.25.0
+# github.com/DataDog/datadog-agent/pkg/trace/stats v0.84.0-devel.0.20261030015547-4fcf7d423463
+## explicit; go 1.26.0
 github.com/DataDog/datadog-agent/pkg/trace/stats
-# github.com/DataDog/datadog-agent/pkg/trace/traceutil v0.80.2
-## explicit; go 1.25.0
+# github.com/DataDog/datadog-agent/pkg/trace/traceutil v0.84.0-devel.0.20261030015547-4fcf7d423463
+## explicit; go 1.26.0
 github.com/DataDog/datadog-agent/pkg/trace/traceutil
 github.com/DataDog/datadog-agent/pkg/trace/traceutil/normalize
-# github.com/DataDog/datadog-agent/pkg/util/backoff v0.80.2
-## explicit; go 1.25.0
+# github.com/DataDog/datadog-agent/pkg/util/backoff v0.85.0
+## explicit; go 1.26.0
 github.com/DataDog/datadog-agent/pkg/util/backoff
-# github.com/DataDog/datadog-agent/pkg/util/buf v0.80.2
-## explicit; go 1.25.0
+# github.com/DataDog/datadog-agent/pkg/util/buf v0.85.0
+## explicit; go 1.26.0
 github.com/DataDog/datadog-agent/pkg/util/buf
-# github.com/DataDog/datadog-agent/pkg/util/cgroups v0.80.2
-## explicit; go 1.25.0
+# github.com/DataDog/datadog-agent/pkg/util/cgroups v0.84.0-devel.0.20261030015547-4fcf7d423463
+## explicit; go 1.26.0
 github.com/DataDog/datadog-agent/pkg/util/cgroups
-# github.com/DataDog/datadog-agent/pkg/util/compression v0.80.2
-## explicit; go 1.25.0
+# github.com/DataDog/datadog-agent/pkg/util/compression v0.84.0-devel.0.20261030015547-4fcf7d423463
+## explicit; go 1.26.0
 github.com/DataDog/datadog-agent/pkg/util/compression
 github.com/DataDog/datadog-agent/pkg/util/compression/impl-gzip
 github.com/DataDog/datadog-agent/pkg/util/compression/impl-noop
 github.com/DataDog/datadog-agent/pkg/util/compression/impl-zlib
 github.com/DataDog/datadog-agent/pkg/util/compression/impl-zstd
 github.com/DataDog/datadog-agent/pkg/util/compression/selector
-# github.com/DataDog/datadog-agent/pkg/util/defaultpaths v0.81.0-devel.0.20260624113434-509b872045c2
-## explicit; go 1.25.0
+# github.com/DataDog/datadog-agent/pkg/util/defaultpaths v0.84.0-devel.0.20261030015547-4fcf7d423463
+## explicit; go 1.26.0
 github.com/DataDog/datadog-agent/pkg/util/defaultpaths
-# github.com/DataDog/datadog-agent/pkg/util/executable v0.80.2
-## explicit; go 1.25.0
+# github.com/DataDog/datadog-agent/pkg/util/executable v0.85.0
+## explicit; go 1.26.0
 github.com/DataDog/datadog-agent/pkg/util/executable
-# github.com/DataDog/datadog-agent/pkg/util/filesystem v0.80.2
-## explicit; go 1.25.0
+# github.com/DataDog/datadog-agent/pkg/util/filesystem v0.84.0-devel.0.20261030015547-4fcf7d423463
+## explicit; go 1.26.0
 github.com/DataDog/datadog-agent/pkg/util/filesystem
-# github.com/DataDog/datadog-agent/pkg/util/fxutil v0.80.2
-## explicit; go 1.25.0
+# github.com/DataDog/datadog-agent/pkg/util/fxutil v0.85.0
+## explicit; go 1.26.0
 github.com/DataDog/datadog-agent/pkg/util/fxutil
 github.com/DataDog/datadog-agent/pkg/util/fxutil/logging
-# github.com/DataDog/datadog-agent/pkg/util/hostname/validate v0.80.2
-## explicit; go 1.25.0
+# github.com/DataDog/datadog-agent/pkg/util/hostname/validate v0.84.0-devel.0.20261030015547-4fcf7d423463
+## explicit; go 1.26.0
 github.com/DataDog/datadog-agent/pkg/util/hostname/validate
-# github.com/DataDog/datadog-agent/pkg/util/hostport v0.80.2
-## explicit; go 1.25.0
+# github.com/DataDog/datadog-agent/pkg/util/hostport v0.85.0
+## explicit; go 1.26.0
 github.com/DataDog/datadog-agent/pkg/util/hostport
-# github.com/DataDog/datadog-agent/pkg/util/http v0.80.2
-## explicit; go 1.25.0
+# github.com/DataDog/datadog-agent/pkg/util/http v0.84.0-devel.0.20261030015547-4fcf7d423463
+## explicit; go 1.26.0
 github.com/DataDog/datadog-agent/pkg/util/http
-# github.com/DataDog/datadog-agent/pkg/util/json v0.80.2
-## explicit; go 1.25.0
+# github.com/DataDog/datadog-agent/pkg/util/json v0.85.0
+## explicit; go 1.26.0
 github.com/DataDog/datadog-agent/pkg/util/json
-# github.com/DataDog/datadog-agent/pkg/util/log v0.80.2
-## explicit; go 1.25.0
+# github.com/DataDog/datadog-agent/pkg/util/log v0.84.0-devel.0.20261030015547-4fcf7d423463
+## explicit; go 1.26.0
 github.com/DataDog/datadog-agent/pkg/util/log
 github.com/DataDog/datadog-agent/pkg/util/log/slog
 github.com/DataDog/datadog-agent/pkg/util/log/slog/formatters
 github.com/DataDog/datadog-agent/pkg/util/log/slog/handlers
 github.com/DataDog/datadog-agent/pkg/util/log/types
-# github.com/DataDog/datadog-agent/pkg/util/option v0.80.2
-## explicit; go 1.25.0
+# github.com/DataDog/datadog-agent/pkg/util/option v0.85.0
+## explicit; go 1.26.0
 github.com/DataDog/datadog-agent/pkg/util/option
-# github.com/DataDog/datadog-agent/pkg/util/otel v0.80.2
-## explicit; go 1.25.0
+# github.com/DataDog/datadog-agent/pkg/util/otel v0.84.0-devel.0.20261030015547-4fcf7d423463
+## explicit; go 1.26.0
 github.com/DataDog/datadog-agent/pkg/util/otel
-# github.com/DataDog/datadog-agent/pkg/util/pointer v0.80.2
-## explicit; go 1.25.0
+# github.com/DataDog/datadog-agent/pkg/util/pointer v0.85.0
+## explicit; go 1.26.0
 github.com/DataDog/datadog-agent/pkg/util/pointer
-# github.com/DataDog/datadog-agent/pkg/util/quantile v0.80.2
-## explicit; go 1.25.0
+# github.com/DataDog/datadog-agent/pkg/util/quantile v0.85.0
+## explicit; go 1.26.0
 github.com/DataDog/datadog-agent/pkg/util/quantile
 github.com/DataDog/datadog-agent/pkg/util/quantile/summary
-# github.com/DataDog/datadog-agent/pkg/util/scrubber v0.80.2
-## explicit; go 1.25.0
+# github.com/DataDog/datadog-agent/pkg/util/scrubber v0.85.0
+## explicit; go 1.26.0
 github.com/DataDog/datadog-agent/pkg/util/scrubber
-# github.com/DataDog/datadog-agent/pkg/util/sort v0.80.2
-## explicit; go 1.25.0
+# github.com/DataDog/datadog-agent/pkg/util/sort v0.85.0
+## explicit; go 1.26.0
 github.com/DataDog/datadog-agent/pkg/util/sort
-# github.com/DataDog/datadog-agent/pkg/util/startstop v0.80.2
-## explicit; go 1.25.0
+# github.com/DataDog/datadog-agent/pkg/util/startstop v0.85.0
+## explicit; go 1.26.0
 github.com/DataDog/datadog-agent/pkg/util/startstop
-# github.com/DataDog/datadog-agent/pkg/util/statstracker v0.80.2
-## explicit; go 1.25.0
+# github.com/DataDog/datadog-agent/pkg/util/statstracker v0.85.0
+## explicit; go 1.26.0
 github.com/DataDog/datadog-agent/pkg/util/statstracker
-# github.com/DataDog/datadog-agent/pkg/util/system v0.80.2
-## explicit; go 1.25.0
+# github.com/DataDog/datadog-agent/pkg/util/system v0.84.0-devel.0.20261030015547-4fcf7d423463
+## explicit; go 1.26.0
 github.com/DataDog/datadog-agent/pkg/util/system
 github.com/DataDog/datadog-agent/pkg/util/system/socket
-# github.com/DataDog/datadog-agent/pkg/util/winutil v0.82.0-devel.0.20260624113434-509b872045c2
-## explicit; go 1.25.0
+# github.com/DataDog/datadog-agent/pkg/util/winutil v0.84.0-devel.0.20261030015547-4fcf7d423463
+## explicit; go 1.26.0
 github.com/DataDog/datadog-agent/pkg/util/winutil
 github.com/DataDog/datadog-agent/pkg/util/winutil/iphelper
-# github.com/DataDog/datadog-agent/pkg/version v0.80.2
-## explicit; go 1.25.0
+# github.com/DataDog/datadog-agent/pkg/version v0.85.0
+## explicit; go 1.26.0
 github.com/DataDog/datadog-agent/pkg/version
-# github.com/DataDog/datadog-api-client-go/v2 v2.62.0
+# github.com/DataDog/datadog-agent/pkg/zstd v0.0.0-20261030015547-4fcf7d423463
+## explicit; go 1.26.0
+github.com/DataDog/datadog-agent/pkg/zstd
+# github.com/DataDog/datadog-api-client-go/v2 v2.67.0
 ## explicit; go 1.22
 github.com/DataDog/datadog-api-client-go/v2
 github.com/DataDog/datadog-api-client-go/v2/api/datadog
 github.com/DataDog/datadog-api-client-go/v2/api/datadogV1
 github.com/DataDog/datadog-api-client-go/v2/api/datadogV2
-# github.com/DataDog/datadog-go/v5 v5.9.0
+# github.com/DataDog/datadog-go/v5 v5.9.1
 ## explicit; go 1.13
 github.com/DataDog/datadog-go/v5/statsd
 # github.com/DataDog/go-acl v1.0.1
 ## explicit; go 1.12
 github.com/DataDog/go-acl
 github.com/DataDog/go-acl/api
-# github.com/DataDog/go-sqllexer v0.2.2
+# github.com/DataDog/go-sqllexer v0.2.6
 ## explicit; go 1.25
 github.com/DataDog/go-sqllexer
 # github.com/DataDog/go-tuf v1.1.1-0.5.2
@@ -534,17 +545,14 @@ github.com/DataDog/sketches-go/ddsketch/store
 # github.com/DataDog/zstd v1.5.8-0.20260421145859-31a7e515a571
 ## explicit; go 1.24
 github.com/DataDog/zstd
-# github.com/DataDog/zstd_0 v0.0.0-20210310093942-586c1286621f
-## explicit
-github.com/DataDog/zstd_0
-# github.com/DeRuina/timberjack v1.4.6
-## explicit; go 1.21
+# github.com/DeRuina/timberjack v1.4.10
+## explicit; go 1.24.0
 github.com/DeRuina/timberjack
-# github.com/GoogleCloudPlatform/opentelemetry-operations-go/detectors/gcp v1.35.0
-## explicit; go 1.25.0
+# github.com/GoogleCloudPlatform/opentelemetry-operations-go/detectors/gcp v1.38.0
+## explicit; go 1.26.0
 github.com/GoogleCloudPlatform/opentelemetry-operations-go/detectors/gcp
-# github.com/Microsoft/go-winio v0.6.2
-## explicit; go 1.21
+# github.com/Microsoft/go-winio v0.6.4
+## explicit; go 1.26.0
 github.com/Microsoft/go-winio
 github.com/Microsoft/go-winio/internal/fs
 github.com/Microsoft/go-winio/internal/socket
@@ -560,18 +568,15 @@ github.com/alecthomas/participle/v2/lexer
 # github.com/alecthomas/units v0.0.0-20240927000941-0f3dac36c52b
 ## explicit; go 1.15
 github.com/alecthomas/units
-# github.com/antchfx/xmlquery v1.5.1
+# github.com/antchfx/xmlquery v1.5.2
 ## explicit; go 1.14
 github.com/antchfx/xmlquery
-# github.com/antchfx/xpath v1.3.8
+# github.com/antchfx/xpath v1.3.9
 ## explicit; go 1.14
 github.com/antchfx/xpath
-# github.com/apache/thrift v0.24.0
-## explicit; go 1.25
+# github.com/apache/thrift v0.25.0
+## explicit; go 1.26
 github.com/apache/thrift/lib/go/thrift
-# github.com/armon/go-metrics v0.4.1
-## explicit; go 1.12
-github.com/armon/go-metrics
 # github.com/aws/aws-msk-iam-sasl-signer-go v1.0.4
 ## explicit; go 1.21
 github.com/aws/aws-msk-iam-sasl-signer-go/signer
@@ -594,7 +599,7 @@ github.com/aws/aws-sdk-go/internal/strings
 github.com/aws/aws-sdk-go/internal/sync/singleflight
 github.com/aws/aws-sdk-go/private/protocol
 github.com/aws/aws-sdk-go/private/protocol/rest
-# github.com/aws/aws-sdk-go-v2 v1.43.3
+# github.com/aws/aws-sdk-go-v2 v1.48.0
 ## explicit; go 1.24
 github.com/aws/aws-sdk-go-v2/aws
 github.com/aws/aws-sdk-go-v2/aws/arn
@@ -602,7 +607,6 @@ github.com/aws/aws-sdk-go-v2/aws/defaults
 github.com/aws/aws-sdk-go-v2/aws/middleware
 github.com/aws/aws-sdk-go-v2/aws/protocol/ec2query
 github.com/aws/aws-sdk-go-v2/aws/protocol/query
-github.com/aws/aws-sdk-go-v2/aws/protocol/restjson
 github.com/aws/aws-sdk-go-v2/aws/protocol/xml
 github.com/aws/aws-sdk-go-v2/aws/ratelimit
 github.com/aws/aws-sdk-go-v2/aws/retry
@@ -621,15 +625,16 @@ github.com/aws/aws-sdk-go-v2/internal/shareddefaults
 github.com/aws/aws-sdk-go-v2/internal/strings
 github.com/aws/aws-sdk-go-v2/internal/sync/singleflight
 github.com/aws/aws-sdk-go-v2/internal/timeconv
-# github.com/aws/aws-sdk-go-v2/aws/protocol/eventstream v1.7.16
+github.com/aws/aws-sdk-go-v2/internal/timeouts
+# github.com/aws/aws-sdk-go-v2/aws/protocol/eventstream v1.7.27
 ## explicit; go 1.24
 github.com/aws/aws-sdk-go-v2/aws/protocol/eventstream
 github.com/aws/aws-sdk-go-v2/aws/protocol/eventstream/eventstreamapi
-# github.com/aws/aws-sdk-go-v2/config v1.32.34
+# github.com/aws/aws-sdk-go-v2/config v1.33.18
 ## explicit; go 1.24
 github.com/aws/aws-sdk-go-v2/config
 github.com/aws/aws-sdk-go-v2/config/internal/ini
-# github.com/aws/aws-sdk-go-v2/credentials v1.19.33
+# github.com/aws/aws-sdk-go-v2/credentials v1.21.0
 ## explicit; go 1.24
 github.com/aws/aws-sdk-go-v2/credentials
 github.com/aws/aws-sdk-go-v2/credentials/ec2rolecreds
@@ -639,110 +644,120 @@ github.com/aws/aws-sdk-go-v2/credentials/logincreds
 github.com/aws/aws-sdk-go-v2/credentials/processcreds
 github.com/aws/aws-sdk-go-v2/credentials/ssocreds
 github.com/aws/aws-sdk-go-v2/credentials/stscreds
-# github.com/aws/aws-sdk-go-v2/feature/ec2/imds v1.18.34
+# github.com/aws/aws-sdk-go-v2/feature/ec2/imds v1.20.9
 ## explicit; go 1.24
 github.com/aws/aws-sdk-go-v2/feature/ec2/imds
 github.com/aws/aws-sdk-go-v2/feature/ec2/imds/internal/config
-# github.com/aws/aws-sdk-go-v2/internal/configsources v1.4.34
+# github.com/aws/aws-sdk-go-v2/internal/configsources v1.5.12
 ## explicit; go 1.24
 github.com/aws/aws-sdk-go-v2/internal/configsources
-# github.com/aws/aws-sdk-go-v2/internal/endpoints/v2 v2.7.34
+# github.com/aws/aws-sdk-go-v2/internal/endpoints/v2 v2.8.12
 ## explicit; go 1.24
 github.com/aws/aws-sdk-go-v2/internal/endpoints/v2
-# github.com/aws/aws-sdk-go-v2/internal/v4a v1.4.35
+# github.com/aws/aws-sdk-go-v2/internal/v4a v1.5.12
 ## explicit; go 1.24
 github.com/aws/aws-sdk-go-v2/internal/v4a
 github.com/aws/aws-sdk-go-v2/internal/v4a/internal/crypto
 github.com/aws/aws-sdk-go-v2/internal/v4a/internal/v4
-# github.com/aws/aws-sdk-go-v2/service/cloudwatchlogs v1.81.0
+# github.com/aws/aws-sdk-go-v2/service/cloudwatchlogs v1.92.2
 ## explicit; go 1.24
 github.com/aws/aws-sdk-go-v2/service/cloudwatchlogs
 github.com/aws/aws-sdk-go-v2/service/cloudwatchlogs/internal/endpoints
+github.com/aws/aws-sdk-go-v2/service/cloudwatchlogs/schemas
 github.com/aws/aws-sdk-go-v2/service/cloudwatchlogs/types
-# github.com/aws/aws-sdk-go-v2/service/ec2 v1.318.1
+# github.com/aws/aws-sdk-go-v2/service/ec2 v1.347.0
 ## explicit; go 1.24
 github.com/aws/aws-sdk-go-v2/service/ec2
 github.com/aws/aws-sdk-go-v2/service/ec2/internal/endpoints
 github.com/aws/aws-sdk-go-v2/service/ec2/types
-# github.com/aws/aws-sdk-go-v2/service/ecs v1.89.3
+# github.com/aws/aws-sdk-go-v2/service/ecs v1.105.1
 ## explicit; go 1.24
 github.com/aws/aws-sdk-go-v2/service/ecs
 github.com/aws/aws-sdk-go-v2/service/ecs/document
 github.com/aws/aws-sdk-go-v2/service/ecs/internal/document
 github.com/aws/aws-sdk-go-v2/service/ecs/internal/endpoints
+github.com/aws/aws-sdk-go-v2/service/ecs/schemas
 github.com/aws/aws-sdk-go-v2/service/ecs/types
-# github.com/aws/aws-sdk-go-v2/service/elasticache v1.54.3
+# github.com/aws/aws-sdk-go-v2/service/elasticache v1.63.3
 ## explicit; go 1.24
 github.com/aws/aws-sdk-go-v2/service/elasticache
 github.com/aws/aws-sdk-go-v2/service/elasticache/internal/endpoints
 github.com/aws/aws-sdk-go-v2/service/elasticache/types
-# github.com/aws/aws-sdk-go-v2/service/internal/accept-encoding v1.13.15
+# github.com/aws/aws-sdk-go-v2/service/internal/accept-encoding v1.13.25
 ## explicit; go 1.24
 github.com/aws/aws-sdk-go-v2/service/internal/accept-encoding
-# github.com/aws/aws-sdk-go-v2/service/internal/checksum v1.9.27
+# github.com/aws/aws-sdk-go-v2/service/internal/checksum v1.11.13
 ## explicit; go 1.24
 github.com/aws/aws-sdk-go-v2/service/internal/checksum
-# github.com/aws/aws-sdk-go-v2/service/internal/presigned-url v1.13.34
+# github.com/aws/aws-sdk-go-v2/service/internal/presigned-url v1.14.12
 ## explicit; go 1.24
 github.com/aws/aws-sdk-go-v2/service/internal/presigned-url
-# github.com/aws/aws-sdk-go-v2/service/internal/s3shared v1.19.35
+# github.com/aws/aws-sdk-go-v2/service/internal/s3shared v1.20.12
 ## explicit; go 1.24
 github.com/aws/aws-sdk-go-v2/service/internal/s3shared
 github.com/aws/aws-sdk-go-v2/service/internal/s3shared/arn
 github.com/aws/aws-sdk-go-v2/service/internal/s3shared/config
-# github.com/aws/aws-sdk-go-v2/service/kafka v1.52.6
+# github.com/aws/aws-sdk-go-v2/service/kafka v1.65.5
 ## explicit; go 1.24
 github.com/aws/aws-sdk-go-v2/service/kafka
 github.com/aws/aws-sdk-go-v2/service/kafka/internal/endpoints
+github.com/aws/aws-sdk-go-v2/service/kafka/schemas
 github.com/aws/aws-sdk-go-v2/service/kafka/types
-# github.com/aws/aws-sdk-go-v2/service/lightsail v1.56.1
+# github.com/aws/aws-sdk-go-v2/service/lightsail v1.66.5
 ## explicit; go 1.24
 github.com/aws/aws-sdk-go-v2/service/lightsail
 github.com/aws/aws-sdk-go-v2/service/lightsail/internal/endpoints
+github.com/aws/aws-sdk-go-v2/service/lightsail/schemas
 github.com/aws/aws-sdk-go-v2/service/lightsail/types
-# github.com/aws/aws-sdk-go-v2/service/rds v1.119.3
+# github.com/aws/aws-sdk-go-v2/service/rds v1.130.3
 ## explicit; go 1.24
 github.com/aws/aws-sdk-go-v2/service/rds
 github.com/aws/aws-sdk-go-v2/service/rds/internal/endpoints
 github.com/aws/aws-sdk-go-v2/service/rds/types
-# github.com/aws/aws-sdk-go-v2/service/s3 v1.106.3
+# github.com/aws/aws-sdk-go-v2/service/s3 v1.114.10
 ## explicit; go 1.24
 github.com/aws/aws-sdk-go-v2/service/s3
 github.com/aws/aws-sdk-go-v2/service/s3/internal/arn
 github.com/aws/aws-sdk-go-v2/service/s3/internal/customizations
 github.com/aws/aws-sdk-go-v2/service/s3/internal/endpoints
 github.com/aws/aws-sdk-go-v2/service/s3/types
-# github.com/aws/aws-sdk-go-v2/service/servicediscovery v1.43.3
+# github.com/aws/aws-sdk-go-v2/service/servicediscovery v1.50.0
 ## explicit; go 1.24
 github.com/aws/aws-sdk-go-v2/service/servicediscovery
 github.com/aws/aws-sdk-go-v2/service/servicediscovery/internal/endpoints
+github.com/aws/aws-sdk-go-v2/service/servicediscovery/schemas
 github.com/aws/aws-sdk-go-v2/service/servicediscovery/types
-# github.com/aws/aws-sdk-go-v2/service/signin v1.5.3
+# github.com/aws/aws-sdk-go-v2/service/signin v1.13.1
 ## explicit; go 1.24
 github.com/aws/aws-sdk-go-v2/service/signin
 github.com/aws/aws-sdk-go-v2/service/signin/internal/endpoints
+github.com/aws/aws-sdk-go-v2/service/signin/schemas
 github.com/aws/aws-sdk-go-v2/service/signin/types
-# github.com/aws/aws-sdk-go-v2/service/sso v1.33.3
+# github.com/aws/aws-sdk-go-v2/service/sso v1.39.5
 ## explicit; go 1.24
 github.com/aws/aws-sdk-go-v2/service/sso
 github.com/aws/aws-sdk-go-v2/service/sso/internal/endpoints
+github.com/aws/aws-sdk-go-v2/service/sso/schemas
 github.com/aws/aws-sdk-go-v2/service/sso/types
-# github.com/aws/aws-sdk-go-v2/service/ssooidc v1.38.3
+# github.com/aws/aws-sdk-go-v2/service/ssooidc v1.44.5
 ## explicit; go 1.24
 github.com/aws/aws-sdk-go-v2/service/ssooidc
 github.com/aws/aws-sdk-go-v2/service/ssooidc/internal/endpoints
+github.com/aws/aws-sdk-go-v2/service/ssooidc/schemas
 github.com/aws/aws-sdk-go-v2/service/ssooidc/types
-# github.com/aws/aws-sdk-go-v2/service/sts v1.45.3
+# github.com/aws/aws-sdk-go-v2/service/sts v1.52.0
 ## explicit; go 1.24
 github.com/aws/aws-sdk-go-v2/service/sts
 github.com/aws/aws-sdk-go-v2/service/sts/internal/endpoints
+github.com/aws/aws-sdk-go-v2/service/sts/schemas
 github.com/aws/aws-sdk-go-v2/service/sts/types
-# github.com/aws/aws-sdk-go-v2/service/xray v1.39.3
+# github.com/aws/aws-sdk-go-v2/service/xray v1.46.7
 ## explicit; go 1.24
 github.com/aws/aws-sdk-go-v2/service/xray
 github.com/aws/aws-sdk-go-v2/service/xray/internal/endpoints
+github.com/aws/aws-sdk-go-v2/service/xray/schemas
 github.com/aws/aws-sdk-go-v2/service/xray/types
-# github.com/aws/smithy-go v1.27.6
+# github.com/aws/smithy-go v1.28.9
 ## explicit; go 1.24
 github.com/aws/smithy-go
 github.com/aws/smithy-go/auth
@@ -754,6 +769,7 @@ github.com/aws/smithy-go/document
 github.com/aws/smithy-go/document/internal/serde
 github.com/aws/smithy-go/document/json
 github.com/aws/smithy-go/encoding
+github.com/aws/smithy-go/encoding/cbor
 github.com/aws/smithy-go/encoding/httpbinding
 github.com/aws/smithy-go/encoding/json
 github.com/aws/smithy-go/encoding/xml
@@ -761,11 +777,16 @@ github.com/aws/smithy-go/endpoints
 github.com/aws/smithy-go/endpoints/private/bdd
 github.com/aws/smithy-go/endpoints/private/rulesfn
 github.com/aws/smithy-go/eventstream
+github.com/aws/smithy-go/internal/errors
+github.com/aws/smithy-go/internal/eventstream
+github.com/aws/smithy-go/internal/serde
+github.com/aws/smithy-go/internal/sync
 github.com/aws/smithy-go/internal/sync/singleflight
 github.com/aws/smithy-go/io
 github.com/aws/smithy-go/logging
 github.com/aws/smithy-go/metrics
 github.com/aws/smithy-go/middleware
+github.com/aws/smithy-go/prelude
 github.com/aws/smithy-go/private/requestcompression
 github.com/aws/smithy-go/ptr
 github.com/aws/smithy-go/rand
@@ -775,6 +796,16 @@ github.com/aws/smithy-go/tracing
 github.com/aws/smithy-go/traits
 github.com/aws/smithy-go/transport/http
 github.com/aws/smithy-go/transport/http/internal/io
+github.com/aws/smithy-go/transport/http/protocol/awsjson
+github.com/aws/smithy-go/transport/http/protocol/awsquery
+github.com/aws/smithy-go/transport/http/protocol/internal/cbor
+github.com/aws/smithy-go/transport/http/protocol/internal/httpbinding
+github.com/aws/smithy-go/transport/http/protocol/internal/json
+github.com/aws/smithy-go/transport/http/protocol/internal/json/internal/stdlib
+github.com/aws/smithy-go/transport/http/protocol/internal/query
+github.com/aws/smithy-go/transport/http/protocol/internal/xml
+github.com/aws/smithy-go/transport/http/protocol/restjson1
+github.com/aws/smithy-go/transport/http/protocol/rpcv2
 github.com/aws/smithy-go/waiter
 # github.com/bahlo/generic-list-go v0.2.0
 ## explicit; go 1.18
@@ -791,9 +822,12 @@ github.com/beorn7/perks/quantile
 # github.com/blang/semver/v4 v4.0.0
 ## explicit; go 1.14
 github.com/blang/semver/v4
-# github.com/bmatcuk/doublestar/v4 v4.10.0
+# github.com/bmatcuk/doublestar/v4 v4.10.4
 ## explicit; go 1.16
 github.com/bmatcuk/doublestar/v4
+# github.com/brunoscheufler/aws-ecs-metadata-go v0.0.0-20221221133751-67e37ae746cd
+## explicit; go 1.14
+github.com/brunoscheufler/aws-ecs-metadata-go
 # github.com/buger/jsonparser v1.1.2
 ## explicit; go 1.13
 github.com/buger/jsonparser
@@ -803,7 +837,7 @@ github.com/cenkalti/backoff/v4
 # github.com/cenkalti/backoff/v5 v5.0.3
 ## explicit; go 1.23
 github.com/cenkalti/backoff/v5
-# github.com/cenkalti/backoff/v7 v7.0.0
+# github.com/cenkalti/backoff/v7 v7.0.3
 ## explicit; go 1.23
 github.com/cenkalti/backoff/v7
 # github.com/cespare/xxhash/v2 v2.3.0
@@ -833,19 +867,14 @@ github.com/containerd/containerd/api/types/task
 github.com/containerd/errdefs
 # github.com/containerd/errdefs/pkg v0.3.0
 ## explicit; go 1.22
-github.com/containerd/errdefs/pkg/errgrpc
 github.com/containerd/errdefs/pkg/errhttp
 github.com/containerd/errdefs/pkg/internal/cause
-github.com/containerd/errdefs/pkg/internal/types
 # github.com/containerd/log v0.1.0
 ## explicit; go 1.20
 github.com/containerd/log
-# github.com/containerd/ttrpc v1.2.8
-## explicit; go 1.22
+# github.com/containerd/ttrpc v1.2.9
+## explicit; go 1.25.0
 github.com/containerd/ttrpc
-# github.com/containerd/typeurl/v2 v2.2.3
-## explicit; go 1.21
-github.com/containerd/typeurl/v2
 # github.com/coreos/go-systemd/v22 v22.7.0
 ## explicit; go 1.23
 github.com/coreos/go-systemd/v22/activation
@@ -863,30 +892,29 @@ github.com/dennwc/varint
 # github.com/digitalocean/go-metadata v0.0.0-20250129100319-e3650a3df44b
 ## explicit
 github.com/digitalocean/go-metadata
-# github.com/digitalocean/godo v1.196.0
+# github.com/digitalocean/godo v1.229.0
 ## explicit; go 1.23.0
 github.com/digitalocean/godo
 github.com/digitalocean/godo/metrics
 # github.com/distribution/reference v0.6.0
 ## explicit; go 1.20
 github.com/distribution/reference
-# github.com/docker/go-connections v0.7.0
+# github.com/docker/go-connections v0.8.2
 ## explicit; go 1.23
 github.com/docker/go-connections/sockets
 github.com/docker/go-connections/tlsconfig
 # github.com/docker/go-units v0.5.0
 ## explicit
 github.com/docker/go-units
-# github.com/dustin/go-humanize v1.0.1
-## explicit; go 1.16
+# github.com/dustin/go-humanize v1.1.0
+## explicit; go 1.21
 github.com/dustin/go-humanize
-# github.com/ebitengine/purego v0.10.2
-## explicit; go 1.18
+# github.com/ebitengine/purego v0.11.2
+## explicit; go 1.25.0
 github.com/ebitengine/purego
 github.com/ebitengine/purego/internal/cgo
 github.com/ebitengine/purego/internal/fakecgo
 github.com/ebitengine/purego/internal/strings
-github.com/ebitengine/purego/internal/xreflect
 # github.com/edsrzf/mmap-go v1.2.1-0.20241212181136-fad1cd13edbd
 ## explicit; go 1.17
 github.com/edsrzf/mmap-go
@@ -905,8 +933,8 @@ github.com/elastic/lunes/dev-tools/mage/gotool
 ## explicit; go 1.13
 github.com/emicklei/go-restful/v3
 github.com/emicklei/go-restful/v3/log
-# github.com/envoyproxy/go-control-plane/envoy v1.37.0
-## explicit; go 1.24.0
+# github.com/envoyproxy/go-control-plane/envoy v1.40.0
+## explicit; go 1.26.0
 github.com/envoyproxy/go-control-plane/envoy/annotations
 github.com/envoyproxy/go-control-plane/envoy/config/core/v3
 github.com/envoyproxy/go-control-plane/envoy/service/discovery/v3
@@ -915,9 +943,6 @@ github.com/envoyproxy/go-control-plane/envoy/type/v3
 # github.com/envoyproxy/protoc-gen-validate v1.3.3
 ## explicit; go 1.24.1
 github.com/envoyproxy/protoc-gen-validate/validate
-# github.com/euank/go-kmsg-parser v2.0.0+incompatible
-## explicit
-github.com/euank/go-kmsg-parser/kmsgparser
 # github.com/expr-lang/expr v1.17.8
 ## explicit; go 1.18
 github.com/expr-lang/expr
@@ -948,18 +973,18 @@ github.com/fatih/color
 # github.com/felixge/fgprof v0.9.5
 ## explicit; go 1.14
 github.com/felixge/fgprof
-# github.com/felixge/httpsnoop v1.0.4
-## explicit; go 1.13
+# github.com/felixge/httpsnoop v1.1.0
+## explicit; go 1.25
 github.com/felixge/httpsnoop
-# github.com/foxboron/go-tpm-keyfiles v0.0.0-20251226215517-609e4778396f
-## explicit; go 1.22.0
+# github.com/foxboron/go-tpm-keyfiles v0.0.0-20260902202739-8c9c2d1005f4
+## explicit; go 1.25.0
 github.com/foxboron/go-tpm-keyfiles
 github.com/foxboron/go-tpm-keyfiles/template
 # github.com/fsnotify/fsnotify v1.10.1
 ## explicit; go 1.23
 github.com/fsnotify/fsnotify
 github.com/fsnotify/fsnotify/internal
-# github.com/fxamacker/cbor/v2 v2.9.1
+# github.com/fxamacker/cbor/v2 v2.9.4
 ## explicit; go 1.20
 github.com/fxamacker/cbor/v2
 # github.com/go-kit/log v0.2.1
@@ -969,7 +994,7 @@ github.com/go-kit/log/level
 # github.com/go-logfmt/logfmt v0.6.0
 ## explicit; go 1.17
 github.com/go-logfmt/logfmt
-# github.com/go-logr/logr v1.4.3
+# github.com/go-logr/logr v1.4.4
 ## explicit; go 1.18
 github.com/go-logr/logr
 github.com/go-logr/logr/funcr
@@ -980,8 +1005,8 @@ github.com/go-logr/stdr
 ## explicit; go 1.12
 github.com/go-ole/go-ole
 github.com/go-ole/go-ole/oleutil
-# github.com/go-openapi/analysis v0.25.0
-## explicit; go 1.25.0
+# github.com/go-openapi/analysis v1.0.0
+## explicit; go 1.26.0
 github.com/go-openapi/analysis
 github.com/go-openapi/analysis/internal/debug
 github.com/go-openapi/analysis/internal/flatten/normalize
@@ -989,70 +1014,69 @@ github.com/go-openapi/analysis/internal/flatten/operations
 github.com/go-openapi/analysis/internal/flatten/replace
 github.com/go-openapi/analysis/internal/flatten/schutils
 github.com/go-openapi/analysis/internal/flatten/sortref
-# github.com/go-openapi/errors v0.22.7
-## explicit; go 1.24.0
+# github.com/go-openapi/errors v0.22.9
+## explicit; go 1.26.0
 github.com/go-openapi/errors
-# github.com/go-openapi/jsonpointer v0.23.1
-## explicit; go 1.25.0
+# github.com/go-openapi/jsonpointer v1.0.2
+## explicit; go 1.26.0
 github.com/go-openapi/jsonpointer
-# github.com/go-openapi/jsonreference v0.21.5
-## explicit; go 1.24.0
+github.com/go-openapi/jsonpointer/jsonname
+# github.com/go-openapi/jsonreference v1.0.3
+## explicit; go 1.26.0
 github.com/go-openapi/jsonreference
 github.com/go-openapi/jsonreference/internal
-# github.com/go-openapi/loads v0.23.3
-## explicit; go 1.24.0
+# github.com/go-openapi/loads v0.25.3
+## explicit; go 1.26.0
 github.com/go-openapi/loads
-# github.com/go-openapi/spec v0.22.4
-## explicit; go 1.24.0
+# github.com/go-openapi/spec v1.0.1
+## explicit; go 1.26.0
 github.com/go-openapi/spec
-# github.com/go-openapi/strfmt v0.26.3
-## explicit; go 1.25.0
+# github.com/go-openapi/strfmt v0.27.4
+## explicit; go 1.26.0
 github.com/go-openapi/strfmt
 github.com/go-openapi/strfmt/internal/bsonlite
-# github.com/go-openapi/swag v0.26.0
-## explicit; go 1.25.0
+github.com/go-openapi/strfmt/internal/countries
+# github.com/go-openapi/swag v0.29.2
+## explicit; go 1.26.0
 github.com/go-openapi/swag
-# github.com/go-openapi/swag/cmdutils v0.26.0
-## explicit; go 1.25.0
+# github.com/go-openapi/swag/cmdutils v0.29.2
+## explicit; go 1.26.0
 github.com/go-openapi/swag/cmdutils
-# github.com/go-openapi/swag/conv v0.27.1
-## explicit; go 1.25.0
+# github.com/go-openapi/swag/conv v0.29.2
+## explicit; go 1.26.0
 github.com/go-openapi/swag/conv
-# github.com/go-openapi/swag/fileutils v0.26.0
-## explicit; go 1.25.0
+# github.com/go-openapi/swag/fileutils v0.29.2
+## explicit; go 1.26.0
 github.com/go-openapi/swag/fileutils
-# github.com/go-openapi/swag/jsonname v0.26.0
-## explicit; go 1.25.0
-github.com/go-openapi/swag/jsonname
-# github.com/go-openapi/swag/jsonutils v0.27.1
-## explicit; go 1.25.0
+# github.com/go-openapi/swag/jsonutils v0.29.2
+## explicit; go 1.26.0
 github.com/go-openapi/swag/jsonutils
 github.com/go-openapi/swag/jsonutils/adapters
 github.com/go-openapi/swag/jsonutils/adapters/ifaces
 github.com/go-openapi/swag/jsonutils/adapters/stdlib/json
-# github.com/go-openapi/swag/loading v0.26.0
-## explicit; go 1.25.0
+# github.com/go-openapi/swag/loading v0.29.2
+## explicit; go 1.26.0
 github.com/go-openapi/swag/loading
-# github.com/go-openapi/swag/mangling v0.26.0
-## explicit; go 1.25.0
+# github.com/go-openapi/swag/mangling v0.29.2
+## explicit; go 1.26.0
 github.com/go-openapi/swag/mangling
-# github.com/go-openapi/swag/netutils v0.26.0
-## explicit; go 1.25.0
+# github.com/go-openapi/swag/netutils v0.29.2
+## explicit; go 1.26.0
 github.com/go-openapi/swag/netutils
-# github.com/go-openapi/swag/pools v0.27.1
-## explicit; go 1.25.0
+# github.com/go-openapi/swag/pools v0.29.2
+## explicit; go 1.26.0
 github.com/go-openapi/swag/pools
-# github.com/go-openapi/swag/stringutils v0.26.0
-## explicit; go 1.25.0
+# github.com/go-openapi/swag/stringutils v0.29.2
+## explicit; go 1.26.0
 github.com/go-openapi/swag/stringutils
-# github.com/go-openapi/swag/typeutils v0.27.1
-## explicit; go 1.25.0
+# github.com/go-openapi/swag/typeutils v0.29.2
+## explicit; go 1.26.0
 github.com/go-openapi/swag/typeutils
-# github.com/go-openapi/swag/yamlutils v0.26.0
-## explicit; go 1.25.0
+# github.com/go-openapi/swag/yamlutils v0.29.2
+## explicit; go 1.26.0
 github.com/go-openapi/swag/yamlutils
-# github.com/go-openapi/validate v0.25.2
-## explicit; go 1.24.0
+# github.com/go-openapi/validate v1.0.0
+## explicit; go 1.26.0
 github.com/go-openapi/validate
 # github.com/go-resty/resty/v2 v2.17.2
 ## explicit; go 1.23.0
@@ -1075,17 +1099,27 @@ github.com/gobwas/glob/syntax/ast
 github.com/gobwas/glob/syntax/lexer
 github.com/gobwas/glob/util/runes
 github.com/gobwas/glob/util/strings
-# github.com/goccy/go-json v0.10.6
-## explicit; go 1.19
+# github.com/goccy/go-json v0.12.0
+## explicit; go 1.23
 github.com/goccy/go-json
 github.com/goccy/go-json/internal/decoder
 github.com/goccy/go-json/internal/encoder
+github.com/goccy/go-json/internal/encoder/run
 github.com/goccy/go-json/internal/encoder/vm
 github.com/goccy/go-json/internal/encoder/vm_color
 github.com/goccy/go-json/internal/encoder/vm_color_indent
 github.com/goccy/go-json/internal/encoder/vm_indent
 github.com/goccy/go-json/internal/errors
+github.com/goccy/go-json/internal/floatfmt
+github.com/goccy/go-json/internal/intfmt
+github.com/goccy/go-json/internal/jsonfields
+github.com/goccy/go-json/internal/jsonnum
+github.com/goccy/go-json/internal/jsonstring
+github.com/goccy/go-json/internal/jsonsyntax
+github.com/goccy/go-json/internal/options
 github.com/goccy/go-json/internal/runtime
+github.com/goccy/go-json/internal/textcoder
+github.com/goccy/go-json/jsontext
 # github.com/goccy/go-yaml v1.19.2
 ## explicit; go 1.21.0
 github.com/goccy/go-yaml
@@ -1097,11 +1131,11 @@ github.com/goccy/go-yaml/parser
 github.com/goccy/go-yaml/printer
 github.com/goccy/go-yaml/scanner
 github.com/goccy/go-yaml/token
-# github.com/godbus/dbus/v5 v5.2.2
+# github.com/godbus/dbus/v5 v5.2.4
 ## explicit; go 1.20
 github.com/godbus/dbus/v5
-# github.com/gofrs/flock v0.13.0
-## explicit; go 1.24.0
+# github.com/gofrs/flock v0.13.1
+## explicit; go 1.25.0
 github.com/gofrs/flock
 # github.com/gogo/googleapis v1.4.1
 ## explicit; go 1.12
@@ -1120,61 +1154,50 @@ github.com/golang-jwt/jwt/v5
 # github.com/golang/groupcache v0.0.0-20241129210726-2c02b8208cf8
 ## explicit; go 1.20
 github.com/golang/groupcache/lru
-# github.com/golang/mock v1.7.0-rc.1
-## explicit; go 1.15
-github.com/golang/mock/gomock
 # github.com/golang/protobuf v1.5.4
 ## explicit; go 1.17
 github.com/golang/protobuf/proto
 # github.com/golang/snappy v1.0.0
 ## explicit
 github.com/golang/snappy
-# github.com/google/cadvisor v0.57.0
-## explicit; go 1.24.0
-github.com/google/cadvisor/cache/memory
-github.com/google/cadvisor/collector
-github.com/google/cadvisor/container
-github.com/google/cadvisor/container/common
-github.com/google/cadvisor/container/containerd
-github.com/google/cadvisor/container/containerd/containers
-github.com/google/cadvisor/container/containerd/identifiers
-github.com/google/cadvisor/container/containerd/namespaces
-github.com/google/cadvisor/container/containerd/pkg/dialer
-github.com/google/cadvisor/container/crio
+# github.com/google/cadvisor v0.61.1
+## explicit; go 1.25.0
 github.com/google/cadvisor/container/docker
 github.com/google/cadvisor/container/docker/utils
-github.com/google/cadvisor/container/libcontainer
-github.com/google/cadvisor/container/raw
-github.com/google/cadvisor/container/systemd
 github.com/google/cadvisor/devicemapper
-github.com/google/cadvisor/events
-github.com/google/cadvisor/fs
-github.com/google/cadvisor/fs/overlay
-github.com/google/cadvisor/fs/overlay/install
-github.com/google/cadvisor/fs/tmpfs
-github.com/google/cadvisor/fs/tmpfs/install
-github.com/google/cadvisor/fs/vfs
-github.com/google/cadvisor/fs/vfs/install
 github.com/google/cadvisor/info/v1
-github.com/google/cadvisor/info/v2
-github.com/google/cadvisor/machine
-github.com/google/cadvisor/manager
-github.com/google/cadvisor/nvm
-github.com/google/cadvisor/perf
-github.com/google/cadvisor/resctrl
-github.com/google/cadvisor/stats
-github.com/google/cadvisor/storage
-github.com/google/cadvisor/summary
-github.com/google/cadvisor/utils
-github.com/google/cadvisor/utils/cloudinfo
-github.com/google/cadvisor/utils/cpuload
-github.com/google/cadvisor/utils/cpuload/netlink
-github.com/google/cadvisor/utils/oomparser
-github.com/google/cadvisor/utils/sysfs
-github.com/google/cadvisor/utils/sysinfo
-github.com/google/cadvisor/version
-github.com/google/cadvisor/watcher
 github.com/google/cadvisor/zfs
+# github.com/google/cadvisor/lib v0.61.0
+## explicit; go 1.25.0
+github.com/google/cadvisor/lib/cache/memory
+github.com/google/cadvisor/lib/container
+github.com/google/cadvisor/lib/container/common
+github.com/google/cadvisor/lib/container/containerd
+github.com/google/cadvisor/lib/container/containerd/containers
+github.com/google/cadvisor/lib/container/containerd/identifiers
+github.com/google/cadvisor/lib/container/containerd/namespaces
+github.com/google/cadvisor/lib/container/containerd/pkg/dialer
+github.com/google/cadvisor/lib/container/crio
+github.com/google/cadvisor/lib/container/libcontainer
+github.com/google/cadvisor/lib/container/raw
+github.com/google/cadvisor/lib/container/systemd
+github.com/google/cadvisor/lib/fs
+github.com/google/cadvisor/lib/fs/overlay
+github.com/google/cadvisor/lib/fs/overlay/install
+github.com/google/cadvisor/lib/fs/tmpfs
+github.com/google/cadvisor/lib/fs/tmpfs/install
+github.com/google/cadvisor/lib/fs/vfs
+github.com/google/cadvisor/lib/fs/vfs/install
+github.com/google/cadvisor/lib/machine
+github.com/google/cadvisor/lib/manager
+github.com/google/cadvisor/lib/model
+github.com/google/cadvisor/lib/stats
+github.com/google/cadvisor/lib/storage
+github.com/google/cadvisor/lib/utils
+github.com/google/cadvisor/lib/utils/sysfs
+github.com/google/cadvisor/lib/utils/sysinfo
+github.com/google/cadvisor/lib/version
+github.com/google/cadvisor/lib/watcher
 # github.com/google/gnostic-models v0.7.1
 ## explicit; go 1.22
 github.com/google/gnostic-models/compiler
@@ -1192,17 +1215,17 @@ github.com/google/go-cmp/cmp/internal/value
 # github.com/google/go-querystring v1.2.0
 ## explicit; go 1.13
 github.com/google/go-querystring/query
-# github.com/google/go-tpm v0.9.8
+# github.com/google/go-tpm v0.9.9-0.20260124013517-8f8f42cba0de
 ## explicit; go 1.22
 github.com/google/go-tpm/legacy/tpm2
 github.com/google/go-tpm/tpm2
 github.com/google/go-tpm/tpm2/transport
 github.com/google/go-tpm/tpmutil
 github.com/google/go-tpm/tpmutil/tbs
-# github.com/google/pprof v0.0.0-20260604005048-7023385849c0
-## explicit; go 1.24.0
+# github.com/google/pprof v0.0.0-20261016150608-1facf8f91b50
+## explicit; go 1.26.0
 github.com/google/pprof/profile
-# github.com/google/s2a-go v0.1.9
+# github.com/google/s2a-go v0.1.11
 ## explicit; go 1.20
 github.com/google/s2a-go
 github.com/google/s2a-go/fallback
@@ -1228,12 +1251,12 @@ github.com/google/s2a-go/stream
 # github.com/google/uuid v1.6.0
 ## explicit
 github.com/google/uuid
-# github.com/googleapis/enterprise-certificate-proxy v0.3.15
-## explicit; go 1.24.11
+# github.com/googleapis/enterprise-certificate-proxy v0.3.23
+## explicit; go 1.25.0
 github.com/googleapis/enterprise-certificate-proxy/client
 github.com/googleapis/enterprise-certificate-proxy/client/util
-# github.com/googleapis/gax-go/v2 v2.22.0
-## explicit; go 1.25.0
+# github.com/googleapis/gax-go/v2 v2.27.0
+## explicit; go 1.26.0
 github.com/googleapis/gax-go/v2
 github.com/googleapis/gax-go/v2/apierror
 github.com/googleapis/gax-go/v2/apierror/internal/proto
@@ -1242,7 +1265,7 @@ github.com/googleapis/gax-go/v2/internal
 github.com/googleapis/gax-go/v2/internallog
 github.com/googleapis/gax-go/v2/internallog/internal
 github.com/googleapis/gax-go/v2/iterator
-# github.com/gophercloud/gophercloud/v2 v2.12.0
+# github.com/gophercloud/gophercloud/v2 v2.15.0
 ## explicit; go 1.25.0
 github.com/gophercloud/gophercloud/v2
 github.com/gophercloud/gophercloud/v2/openstack
@@ -1262,9 +1285,6 @@ github.com/gophercloud/gophercloud/v2/openstack/networking/v2/extensions/layer3/
 github.com/gophercloud/gophercloud/v2/openstack/networking/v2/ports
 github.com/gophercloud/gophercloud/v2/openstack/utils
 github.com/gophercloud/gophercloud/v2/pagination
-# github.com/gorilla/mux v1.8.1
-## explicit; go 1.20
-github.com/gorilla/mux
 # github.com/gorilla/websocket v1.5.4-0.20250319132907-e064f32e3674
 ## explicit; go 1.20
 github.com/gorilla/websocket
@@ -1272,13 +1292,13 @@ github.com/gorilla/websocket
 ## explicit; go 1.21
 github.com/grafana/regexp
 github.com/grafana/regexp/syntax
-# github.com/grpc-ecosystem/grpc-gateway/v2 v2.29.0
-## explicit; go 1.25.0
+# github.com/grpc-ecosystem/grpc-gateway/v2 v2.32.0
+## explicit; go 1.26.0
 github.com/grpc-ecosystem/grpc-gateway/v2/internal/httprule
 github.com/grpc-ecosystem/grpc-gateway/v2/runtime
 github.com/grpc-ecosystem/grpc-gateway/v2/utilities
-# github.com/hashicorp/consul/api v1.32.1
-## explicit; go 1.23.8
+# github.com/hashicorp/consul/api v1.34.5
+## explicit; go 1.26.7
 github.com/hashicorp/consul/api
 # github.com/hashicorp/cronexpr v1.1.3
 ## explicit
@@ -1295,14 +1315,17 @@ github.com/hashicorp/go-hclog
 # github.com/hashicorp/go-immutable-radix v1.3.1
 ## explicit
 github.com/hashicorp/go-immutable-radix
+# github.com/hashicorp/go-metrics v0.7.0
+## explicit; go 1.25.0
+github.com/hashicorp/go-metrics
 # github.com/hashicorp/go-multierror v1.1.1
 ## explicit; go 1.13
 github.com/hashicorp/go-multierror
 # github.com/hashicorp/go-retryablehttp v0.7.8
 ## explicit; go 1.23
 github.com/hashicorp/go-retryablehttp
-# github.com/hashicorp/go-rootcerts v1.0.2
-## explicit; go 1.12
+# github.com/hashicorp/go-rootcerts v1.1.0
+## explicit; go 1.26
 github.com/hashicorp/go-rootcerts
 # github.com/hashicorp/go-uuid v1.0.3
 ## explicit
@@ -1319,18 +1342,20 @@ github.com/hashicorp/golang-lru/simplelru
 github.com/hashicorp/golang-lru/v2
 github.com/hashicorp/golang-lru/v2/internal
 github.com/hashicorp/golang-lru/v2/simplelru
-# github.com/hashicorp/nomad/api v0.0.0-20260616181215-ea1ca2d932bf
-## explicit; go 1.24
+# github.com/hashicorp/nomad/api v0.0.0-20261016150620-df630b26e78a
+## explicit; go 1.26
 github.com/hashicorp/nomad/api
 github.com/hashicorp/nomad/api/contexts
-# github.com/hashicorp/serf v0.10.1
-## explicit; go 1.12
+# github.com/hashicorp/serf v0.11.0
+## explicit; go 1.26.0
 github.com/hashicorp/serf/coordinate
-# github.com/hetznercloud/hcloud-go/v2 v2.44.0
+# github.com/hetznercloud/hcloud-go/v2 v2.52.0
 ## explicit; go 1.25.0
 github.com/hetznercloud/hcloud-go/v2/hcloud
 github.com/hetznercloud/hcloud-go/v2/hcloud/exp/ctxutil
 github.com/hetznercloud/hcloud-go/v2/hcloud/internal/instrumentation
+github.com/hetznercloud/hcloud-go/v2/hcloud/internal/util
+github.com/hetznercloud/hcloud-go/v2/hcloud/internal/version
 github.com/hetznercloud/hcloud-go/v2/hcloud/metadata
 github.com/hetznercloud/hcloud-go/v2/hcloud/schema
 # github.com/iancoleman/strcase v0.3.0
@@ -1339,10 +1364,10 @@ github.com/iancoleman/strcase
 # github.com/inconshreveable/mousetrap v1.1.0
 ## explicit; go 1.18
 github.com/inconshreveable/mousetrap
-# github.com/ionos-cloud/sdk-go/v6 v6.3.8
+# github.com/ionos-cloud/sdk-go/v6 v6.3.11
 ## explicit; go 1.24
 github.com/ionos-cloud/sdk-go/v6
-# github.com/jaegertracing/jaeger-idl v0.9.0
+# github.com/jaegertracing/jaeger-idl v0.14.0
 ## explicit; go 1.25.0
 github.com/jaegertracing/jaeger-idl/model/v1
 github.com/jaegertracing/jaeger-idl/proto-gen/api_v2
@@ -1401,8 +1426,8 @@ github.com/jmespath/go-jmespath
 # github.com/jonboulle/clockwork v0.5.0
 ## explicit; go 1.21
 github.com/jonboulle/clockwork
-# github.com/jpillora/backoff v1.0.0
-## explicit; go 1.13
+# github.com/jpillora/backoff v1.1.0
+## explicit; go 1.19
 github.com/jpillora/backoff
 # github.com/json-iterator/go v1.1.12
 ## explicit; go 1.12
@@ -1410,7 +1435,7 @@ github.com/json-iterator/go
 # github.com/julienschmidt/httprouter v1.3.0
 ## explicit; go 1.7
 github.com/julienschmidt/httprouter
-# github.com/klauspost/compress v1.20.2
+# github.com/klauspost/compress v1.20.4
 ## explicit; go 1.25
 github.com/klauspost/compress
 github.com/klauspost/compress/flate
@@ -1430,13 +1455,13 @@ github.com/klauspost/compress/zstd/internal/xxhash
 # github.com/klauspost/cpuid/v2 v2.3.0
 ## explicit; go 1.22
 github.com/klauspost/cpuid/v2
-# github.com/knadh/koanf/maps v0.1.2
+# github.com/knadh/koanf/maps v0.1.3
 ## explicit; go 1.18
 github.com/knadh/koanf/maps
-# github.com/knadh/koanf/providers/confmap v1.0.0
+# github.com/knadh/koanf/providers/confmap v1.0.1
 ## explicit; go 1.23.0
 github.com/knadh/koanf/providers/confmap
-# github.com/knadh/koanf/v2 v2.3.5
+# github.com/knadh/koanf/v2 v2.4.1
 ## explicit; go 1.23.0
 github.com/knadh/koanf/v2
 # github.com/kolo/xmlrpc v0.0.0-20220921171641-a4b6fa1dd06b
@@ -1467,7 +1492,7 @@ github.com/lightstep/go-expohisto/mapping/exponent
 github.com/lightstep/go-expohisto/mapping/internal
 github.com/lightstep/go-expohisto/mapping/logarithm
 github.com/lightstep/go-expohisto/structure
-# github.com/linode/go-metadata v0.3.0
+# github.com/linode/go-metadata v0.3.1
 ## explicit; go 1.25.0
 github.com/linode/go-metadata
 # github.com/linode/linodego v1.69.1
@@ -1475,27 +1500,27 @@ github.com/linode/go-metadata
 github.com/linode/linodego
 github.com/linode/linodego/internal/duration
 github.com/linode/linodego/internal/parseabletime
-# github.com/lufia/plan9stats v0.0.0-20260330125221-c963978e514e
+# github.com/lufia/plan9stats v0.0.0-20260802145828-341c2f0c90b5
 ## explicit; go 1.21
 github.com/lufia/plan9stats
 # github.com/magefile/mage v1.15.0
 ## explicit; go 1.12
 github.com/magefile/mage/mg
 github.com/magefile/mage/sh
-# github.com/mattn/go-colorable v0.1.14
+# github.com/mattn/go-colorable v0.1.16
 ## explicit; go 1.18
 github.com/mattn/go-colorable
-# github.com/mattn/go-isatty v0.0.22
-## explicit; go 1.21
+# github.com/mattn/go-isatty v0.0.24
+## explicit; go 1.20
 github.com/mattn/go-isatty
-# github.com/mdlayher/socket v0.6.0
-## explicit; go 1.25.0
+# github.com/mdlayher/socket v0.8.0
+## explicit; go 1.26.0
 github.com/mdlayher/socket
 # github.com/mdlayher/vsock v1.3.0
 ## explicit; go 1.25.0
 github.com/mdlayher/vsock
-# github.com/miekg/dns v1.1.72
-## explicit; go 1.24.0
+# github.com/miekg/dns v1.1.73
+## explicit; go 1.25.0
 github.com/miekg/dns
 # github.com/mistifyio/go-zfs v2.1.2-0.20190413222219-f784269be439+incompatible
 ## explicit
@@ -1506,16 +1531,13 @@ github.com/mitchellh/copystructure
 # github.com/mitchellh/go-homedir v1.1.0
 ## explicit
 github.com/mitchellh/go-homedir
-# github.com/mitchellh/mapstructure v1.5.1-0.20231216201459-8508981c8b6c
-## explicit; go 1.14
-github.com/mitchellh/mapstructure
 # github.com/mitchellh/reflectwalk v1.0.2
 ## explicit
 github.com/mitchellh/reflectwalk
 # github.com/moby/docker-image-spec v1.3.1
 ## explicit; go 1.18
 github.com/moby/docker-image-spec/specs-go/v1
-# github.com/moby/moby/api v1.55.0
+# github.com/moby/moby/api v1.57.0
 ## explicit; go 1.24
 github.com/moby/moby/api/types
 github.com/moby/moby/api/types/blkiodev
@@ -1534,17 +1556,18 @@ github.com/moby/moby/api/types/storage
 github.com/moby/moby/api/types/swarm
 github.com/moby/moby/api/types/system
 github.com/moby/moby/api/types/volume
-# github.com/moby/moby/client v0.5.1
+# github.com/moby/moby/client v0.6.3
 ## explicit; go 1.24
 github.com/moby/moby/client
 github.com/moby/moby/client/internal
+github.com/moby/moby/client/internal/httperror
 github.com/moby/moby/client/internal/mod
 github.com/moby/moby/client/internal/timestamp
 github.com/moby/moby/client/pkg/versions
 # github.com/moby/sys/mountinfo v0.7.2
 ## explicit; go 1.17
 github.com/moby/sys/mountinfo
-# github.com/moby/sys/userns v0.1.0
+# github.com/moby/sys/userns v0.2.1
 ## explicit; go 1.21
 github.com/moby/sys/userns
 # github.com/modern-go/concurrent v0.0.0-20180306012644-bacd9c7ef1dd
@@ -1562,139 +1585,137 @@ github.com/munnerz/goautoneg
 # github.com/mwitkow/go-conntrack v0.0.0-20190716064945-2f068394615f
 ## explicit
 github.com/mwitkow/go-conntrack
-# github.com/oklog/ulid/v2 v2.1.1
+# github.com/oklog/ulid/v2 v2.1.2
 ## explicit; go 1.15
 github.com/oklog/ulid/v2
-# github.com/open-telemetry/opentelemetry-collector-contrib/confmap/provider/s3provider v0.158.0
-## explicit; go 1.25.0
+# github.com/open-telemetry/opentelemetry-collector-contrib/confmap/provider/s3provider v0.166.0
+## explicit; go 1.26.0
 github.com/open-telemetry/opentelemetry-collector-contrib/confmap/provider/s3provider
-# github.com/open-telemetry/opentelemetry-collector-contrib/exporter/awscloudwatchlogsexporter v0.158.0
-## explicit; go 1.25.0
+# github.com/open-telemetry/opentelemetry-collector-contrib/exporter/awscloudwatchlogsexporter v0.166.0
+## explicit; go 1.26.0
 github.com/open-telemetry/opentelemetry-collector-contrib/exporter/awscloudwatchlogsexporter
 github.com/open-telemetry/opentelemetry-collector-contrib/exporter/awscloudwatchlogsexporter/internal/metadata
-# github.com/open-telemetry/opentelemetry-collector-contrib/exporter/awsemfexporter v0.158.0
-## explicit; go 1.25.0
+# github.com/open-telemetry/opentelemetry-collector-contrib/exporter/awsemfexporter v0.166.0
+## explicit; go 1.26.0
 github.com/open-telemetry/opentelemetry-collector-contrib/exporter/awsemfexporter
 github.com/open-telemetry/opentelemetry-collector-contrib/exporter/awsemfexporter/internal/metadata
-# github.com/open-telemetry/opentelemetry-collector-contrib/exporter/awsxrayexporter v0.158.0
-## explicit; go 1.25.0
+# github.com/open-telemetry/opentelemetry-collector-contrib/exporter/awsxrayexporter v0.166.0
+## explicit; go 1.26.0
 github.com/open-telemetry/opentelemetry-collector-contrib/exporter/awsxrayexporter
 github.com/open-telemetry/opentelemetry-collector-contrib/exporter/awsxrayexporter/internal/metadata
 github.com/open-telemetry/opentelemetry-collector-contrib/exporter/awsxrayexporter/internal/translator
-# github.com/open-telemetry/opentelemetry-collector-contrib/exporter/datadogexporter v0.158.0
-## explicit; go 1.25.0
+# github.com/open-telemetry/opentelemetry-collector-contrib/exporter/datadogexporter v0.166.0
+## explicit; go 1.26.9
 github.com/open-telemetry/opentelemetry-collector-contrib/exporter/datadogexporter
 github.com/open-telemetry/opentelemetry-collector-contrib/exporter/datadogexporter/internal/logs
 github.com/open-telemetry/opentelemetry-collector-contrib/exporter/datadogexporter/internal/metadata
 github.com/open-telemetry/opentelemetry-collector-contrib/exporter/datadogexporter/internal/metrics
 github.com/open-telemetry/opentelemetry-collector-contrib/exporter/datadogexporter/internal/metrics/sketches
-# github.com/open-telemetry/opentelemetry-collector-contrib/exporter/fileexporter v0.158.0
-## explicit; go 1.25.0
+# github.com/open-telemetry/opentelemetry-collector-contrib/exporter/fileexporter v0.166.0
+## explicit; go 1.26.0
 github.com/open-telemetry/opentelemetry-collector-contrib/exporter/fileexporter
 github.com/open-telemetry/opentelemetry-collector-contrib/exporter/fileexporter/internal/metadata
-# github.com/open-telemetry/opentelemetry-collector-contrib/exporter/kafkaexporter v0.158.0
-## explicit; go 1.25.0
+# github.com/open-telemetry/opentelemetry-collector-contrib/exporter/kafkaexporter v0.166.0
+## explicit; go 1.26.0
 github.com/open-telemetry/opentelemetry-collector-contrib/exporter/kafkaexporter
 github.com/open-telemetry/opentelemetry-collector-contrib/exporter/kafkaexporter/internal/kafkaclient
 github.com/open-telemetry/opentelemetry-collector-contrib/exporter/kafkaexporter/internal/kafkarequest
 github.com/open-telemetry/opentelemetry-collector-contrib/exporter/kafkaexporter/internal/marshaler
 github.com/open-telemetry/opentelemetry-collector-contrib/exporter/kafkaexporter/internal/metadata
-# github.com/open-telemetry/opentelemetry-collector-contrib/exporter/loadbalancingexporter v0.158.0
-## explicit; go 1.25.0
+# github.com/open-telemetry/opentelemetry-collector-contrib/exporter/loadbalancingexporter v0.166.0
+## explicit; go 1.26.0
 github.com/open-telemetry/opentelemetry-collector-contrib/exporter/loadbalancingexporter
 github.com/open-telemetry/opentelemetry-collector-contrib/exporter/loadbalancingexporter/internal/metadata
-# github.com/open-telemetry/opentelemetry-collector-contrib/exporter/logzioexporter v0.158.0
-## explicit; go 1.25.0
+# github.com/open-telemetry/opentelemetry-collector-contrib/exporter/logzioexporter v0.166.0
+## explicit; go 1.26.0
 github.com/open-telemetry/opentelemetry-collector-contrib/exporter/logzioexporter
 github.com/open-telemetry/opentelemetry-collector-contrib/exporter/logzioexporter/internal/metadata
-# github.com/open-telemetry/opentelemetry-collector-contrib/exporter/prometheusexporter v0.158.0
-## explicit; go 1.25.0
+# github.com/open-telemetry/opentelemetry-collector-contrib/exporter/prometheusexporter v0.166.0
+## explicit; go 1.26.7
 github.com/open-telemetry/opentelemetry-collector-contrib/exporter/prometheusexporter
 github.com/open-telemetry/opentelemetry-collector-contrib/exporter/prometheusexporter/internal/metadata
-# github.com/open-telemetry/opentelemetry-collector-contrib/exporter/prometheusremotewriteexporter v0.158.0
-## explicit; go 1.25.0
+# github.com/open-telemetry/opentelemetry-collector-contrib/exporter/prometheusremotewriteexporter v0.166.0
+## explicit; go 1.26.7
 github.com/open-telemetry/opentelemetry-collector-contrib/exporter/prometheusremotewriteexporter
 github.com/open-telemetry/opentelemetry-collector-contrib/exporter/prometheusremotewriteexporter/internal/metadata
-# github.com/open-telemetry/opentelemetry-collector-contrib/exporter/signalfxexporter v0.158.0
-## explicit; go 1.25.0
+# github.com/open-telemetry/opentelemetry-collector-contrib/exporter/signalfxexporter v0.166.0
+## explicit; go 1.26.0
 github.com/open-telemetry/opentelemetry-collector-contrib/exporter/signalfxexporter
-github.com/open-telemetry/opentelemetry-collector-contrib/exporter/signalfxexporter/internal/apm/correlations
-github.com/open-telemetry/opentelemetry-collector-contrib/exporter/signalfxexporter/internal/apm/log
-github.com/open-telemetry/opentelemetry-collector-contrib/exporter/signalfxexporter/internal/apm/requests
-github.com/open-telemetry/opentelemetry-collector-contrib/exporter/signalfxexporter/internal/apm/requests/requestcounter
-github.com/open-telemetry/opentelemetry-collector-contrib/exporter/signalfxexporter/internal/apm/tracetracker
-github.com/open-telemetry/opentelemetry-collector-contrib/exporter/signalfxexporter/internal/correlation
 github.com/open-telemetry/opentelemetry-collector-contrib/exporter/signalfxexporter/internal/dimensions
 github.com/open-telemetry/opentelemetry-collector-contrib/exporter/signalfxexporter/internal/hostmetadata
 github.com/open-telemetry/opentelemetry-collector-contrib/exporter/signalfxexporter/internal/metadata
 github.com/open-telemetry/opentelemetry-collector-contrib/exporter/signalfxexporter/internal/translation
 github.com/open-telemetry/opentelemetry-collector-contrib/exporter/signalfxexporter/internal/translation/dpfilters
-# github.com/open-telemetry/opentelemetry-collector-contrib/extension/awsproxy v0.158.0
-## explicit; go 1.25.0
+# github.com/open-telemetry/opentelemetry-collector-contrib/extension/awsproxy v0.166.0
+## explicit; go 1.26.0
 github.com/open-telemetry/opentelemetry-collector-contrib/extension/awsproxy
 github.com/open-telemetry/opentelemetry-collector-contrib/extension/awsproxy/internal/metadata
-# github.com/open-telemetry/opentelemetry-collector-contrib/extension/healthcheckextension v0.158.0
-## explicit; go 1.25.0
+# github.com/open-telemetry/opentelemetry-collector-contrib/extension/encoding v0.166.0
+## explicit; go 1.26.0
+github.com/open-telemetry/opentelemetry-collector-contrib/extension/encoding
+# github.com/open-telemetry/opentelemetry-collector-contrib/extension/healthcheckextension v0.166.0
+## explicit; go 1.26.0
 github.com/open-telemetry/opentelemetry-collector-contrib/extension/healthcheckextension
 github.com/open-telemetry/opentelemetry-collector-contrib/extension/healthcheckextension/internal/healthcheck
 github.com/open-telemetry/opentelemetry-collector-contrib/extension/healthcheckextension/internal/metadata
-# github.com/open-telemetry/opentelemetry-collector-contrib/extension/observer/ecsobserver v0.158.0
-## explicit; go 1.25.0
+# github.com/open-telemetry/opentelemetry-collector-contrib/extension/observer/ecsobserver v0.166.0
+## explicit; go 1.26.0
 github.com/open-telemetry/opentelemetry-collector-contrib/extension/observer/ecsobserver
 github.com/open-telemetry/opentelemetry-collector-contrib/extension/observer/ecsobserver/internal/errctx
 github.com/open-telemetry/opentelemetry-collector-contrib/extension/observer/ecsobserver/internal/metadata
-# github.com/open-telemetry/opentelemetry-collector-contrib/extension/pprofextension v0.158.0
-## explicit; go 1.25.0
+# github.com/open-telemetry/opentelemetry-collector-contrib/extension/pprofextension v0.166.0
+## explicit; go 1.26.0
 github.com/open-telemetry/opentelemetry-collector-contrib/extension/pprofextension
 github.com/open-telemetry/opentelemetry-collector-contrib/extension/pprofextension/internal/metadata
-# github.com/open-telemetry/opentelemetry-collector-contrib/extension/sigv4authextension v0.158.0
-## explicit; go 1.25.0
+# github.com/open-telemetry/opentelemetry-collector-contrib/extension/sigv4authextension v0.166.0
+## explicit; go 1.26.0
 github.com/open-telemetry/opentelemetry-collector-contrib/extension/sigv4authextension
 github.com/open-telemetry/opentelemetry-collector-contrib/extension/sigv4authextension/internal/metadata
-# github.com/open-telemetry/opentelemetry-collector-contrib/extension/storage/filestorage v0.158.0
-## explicit; go 1.25.0
+# github.com/open-telemetry/opentelemetry-collector-contrib/extension/storage/filestorage v0.166.0
+## explicit; go 1.26.0
 github.com/open-telemetry/opentelemetry-collector-contrib/extension/storage/filestorage
 github.com/open-telemetry/opentelemetry-collector-contrib/extension/storage/filestorage/internal/metadata
-# github.com/open-telemetry/opentelemetry-collector-contrib/internal/aws/awsutil v0.158.0
-## explicit; go 1.25.0
+# github.com/open-telemetry/opentelemetry-collector-contrib/internal/aws/awsutil v0.166.0
+## explicit; go 1.26.0
 github.com/open-telemetry/opentelemetry-collector-contrib/internal/aws/awsutil
-# github.com/open-telemetry/opentelemetry-collector-contrib/internal/aws/containerinsight v0.158.0
-## explicit; go 1.25.0
+# github.com/open-telemetry/opentelemetry-collector-contrib/internal/aws/containerinsight v0.166.0
+## explicit; go 1.26.0
 github.com/open-telemetry/opentelemetry-collector-contrib/internal/aws/containerinsight
-# github.com/open-telemetry/opentelemetry-collector-contrib/internal/aws/cwlogs v0.158.0
-## explicit; go 1.25.0
+# github.com/open-telemetry/opentelemetry-collector-contrib/internal/aws/cwlogs v0.166.0
+## explicit; go 1.26.0
 github.com/open-telemetry/opentelemetry-collector-contrib/internal/aws/cwlogs
 github.com/open-telemetry/opentelemetry-collector-contrib/internal/aws/cwlogs/handler
-# github.com/open-telemetry/opentelemetry-collector-contrib/internal/aws/ecsutil v0.158.0
-## explicit; go 1.25.0
+# github.com/open-telemetry/opentelemetry-collector-contrib/internal/aws/ecsutil v0.166.0
+## explicit; go 1.26.0
 github.com/open-telemetry/opentelemetry-collector-contrib/internal/aws/ecsutil
 github.com/open-telemetry/opentelemetry-collector-contrib/internal/aws/ecsutil/endpoints
-# github.com/open-telemetry/opentelemetry-collector-contrib/internal/aws/k8s v0.158.0
-## explicit; go 1.25.0
+# github.com/open-telemetry/opentelemetry-collector-contrib/internal/aws/k8s v0.166.0
+## explicit; go 1.26.0
 github.com/open-telemetry/opentelemetry-collector-contrib/internal/aws/k8s/k8sclient
 github.com/open-telemetry/opentelemetry-collector-contrib/internal/aws/k8s/k8sutil
-# github.com/open-telemetry/opentelemetry-collector-contrib/internal/aws/metrics v0.158.0
-## explicit; go 1.25.0
+# github.com/open-telemetry/opentelemetry-collector-contrib/internal/aws/metrics v0.166.0
+## explicit; go 1.26.0
 github.com/open-telemetry/opentelemetry-collector-contrib/internal/aws/metrics
-# github.com/open-telemetry/opentelemetry-collector-contrib/internal/aws/proxy v0.158.0
-## explicit; go 1.25.0
+# github.com/open-telemetry/opentelemetry-collector-contrib/internal/aws/proxy v0.166.0
+## explicit; go 1.26.0
 github.com/open-telemetry/opentelemetry-collector-contrib/internal/aws/proxy
-# github.com/open-telemetry/opentelemetry-collector-contrib/internal/aws/xray v0.158.0
-## explicit; go 1.25.0
+# github.com/open-telemetry/opentelemetry-collector-contrib/internal/aws/xray v0.166.0
+## explicit; go 1.26.0
 github.com/open-telemetry/opentelemetry-collector-contrib/internal/aws/xray
 github.com/open-telemetry/opentelemetry-collector-contrib/internal/aws/xray/telemetry
-# github.com/open-telemetry/opentelemetry-collector-contrib/internal/common v0.158.0
-## explicit; go 1.25.0
+# github.com/open-telemetry/opentelemetry-collector-contrib/internal/common v0.166.0
+## explicit; go 1.26.0
 github.com/open-telemetry/opentelemetry-collector-contrib/internal/common/docker
 github.com/open-telemetry/opentelemetry-collector-contrib/internal/common/sanitize
 github.com/open-telemetry/opentelemetry-collector-contrib/internal/common/testutil
 github.com/open-telemetry/opentelemetry-collector-contrib/internal/common/ttlmap
-# github.com/open-telemetry/opentelemetry-collector-contrib/internal/coreinternal v0.158.0
-## explicit; go 1.25.0
+# github.com/open-telemetry/opentelemetry-collector-contrib/internal/coreinternal v0.166.0
+## explicit; go 1.26.0
 github.com/open-telemetry/opentelemetry-collector-contrib/internal/coreinternal/aggregateutil
 github.com/open-telemetry/opentelemetry-collector-contrib/internal/coreinternal/attraction
 github.com/open-telemetry/opentelemetry-collector-contrib/internal/coreinternal/clientutil
 github.com/open-telemetry/opentelemetry-collector-contrib/internal/coreinternal/consumerretry
+github.com/open-telemetry/opentelemetry-collector-contrib/internal/coreinternal/coredistro
 github.com/open-telemetry/opentelemetry-collector-contrib/internal/coreinternal/occonventions
 github.com/open-telemetry/opentelemetry-collector-contrib/internal/coreinternal/parseutils
 github.com/open-telemetry/opentelemetry-collector-contrib/internal/coreinternal/textutils
@@ -1702,8 +1723,8 @@ github.com/open-telemetry/opentelemetry-collector-contrib/internal/coreinternal/
 github.com/open-telemetry/opentelemetry-collector-contrib/internal/coreinternal/timeutils/internal/ctimefmt
 github.com/open-telemetry/opentelemetry-collector-contrib/internal/coreinternal/tracetranslator
 github.com/open-telemetry/opentelemetry-collector-contrib/internal/coreinternal/traceutil
-# github.com/open-telemetry/opentelemetry-collector-contrib/internal/datadog v0.158.0
-## explicit; go 1.25.0
+# github.com/open-telemetry/opentelemetry-collector-contrib/internal/datadog v0.166.0
+## explicit; go 1.26.9
 github.com/open-telemetry/opentelemetry-collector-contrib/internal/datadog/clientutil
 github.com/open-telemetry/opentelemetry-collector-contrib/internal/datadog/hostmetadata
 github.com/open-telemetry/opentelemetry-collector-contrib/internal/datadog/hostmetadata/internal/azure
@@ -1715,12 +1736,12 @@ github.com/open-telemetry/opentelemetry-collector-contrib/internal/datadog/hostm
 github.com/open-telemetry/opentelemetry-collector-contrib/internal/datadog/hostmetadata/internal/system
 github.com/open-telemetry/opentelemetry-collector-contrib/internal/datadog/hostmetadata/provider
 github.com/open-telemetry/opentelemetry-collector-contrib/internal/datadog/scrub
-# github.com/open-telemetry/opentelemetry-collector-contrib/internal/exp/metrics v0.158.0
-## explicit; go 1.25.0
+# github.com/open-telemetry/opentelemetry-collector-contrib/internal/exp/metrics v0.166.0
+## explicit; go 1.26.0
 github.com/open-telemetry/opentelemetry-collector-contrib/internal/exp/metrics
 github.com/open-telemetry/opentelemetry-collector-contrib/internal/exp/metrics/identity
-# github.com/open-telemetry/opentelemetry-collector-contrib/internal/filter v0.158.0
-## explicit; go 1.25.0
+# github.com/open-telemetry/opentelemetry-collector-contrib/internal/filter v0.166.0
+## explicit; go 1.26.0
 github.com/open-telemetry/opentelemetry-collector-contrib/internal/filter/expr
 github.com/open-telemetry/opentelemetry-collector-contrib/internal/filter/filterconfig
 github.com/open-telemetry/opentelemetry-collector-contrib/internal/filter/filterexpr
@@ -1732,78 +1753,72 @@ github.com/open-telemetry/opentelemetry-collector-contrib/internal/filter/filter
 github.com/open-telemetry/opentelemetry-collector-contrib/internal/filter/filterset/regexp
 github.com/open-telemetry/opentelemetry-collector-contrib/internal/filter/filterset/strict
 github.com/open-telemetry/opentelemetry-collector-contrib/internal/filter/filterspan
-# github.com/open-telemetry/opentelemetry-collector-contrib/internal/gopsutilenv v0.158.0
-## explicit; go 1.25.0
+github.com/open-telemetry/opentelemetry-collector-contrib/internal/filter/internal/metadata
+# github.com/open-telemetry/opentelemetry-collector-contrib/internal/gopsutilenv v0.166.0
+## explicit; go 1.26.0
 github.com/open-telemetry/opentelemetry-collector-contrib/internal/gopsutilenv
-# github.com/open-telemetry/opentelemetry-collector-contrib/internal/healthcheck v0.158.0
-## explicit; go 1.25.0
+# github.com/open-telemetry/opentelemetry-collector-contrib/internal/healthcheck v0.166.0
+## explicit; go 1.26.0
 github.com/open-telemetry/opentelemetry-collector-contrib/internal/healthcheck
 github.com/open-telemetry/opentelemetry-collector-contrib/internal/healthcheck/internal/config
 github.com/open-telemetry/opentelemetry-collector-contrib/internal/healthcheck/internal/grpc
 github.com/open-telemetry/opentelemetry-collector-contrib/internal/healthcheck/internal/httpserver
-# github.com/open-telemetry/opentelemetry-collector-contrib/internal/k8sconfig v0.158.0
-## explicit; go 1.25.0
+# github.com/open-telemetry/opentelemetry-collector-contrib/internal/k8sconfig v0.166.0
+## explicit; go 1.26.0
 github.com/open-telemetry/opentelemetry-collector-contrib/internal/k8sconfig
-# github.com/open-telemetry/opentelemetry-collector-contrib/internal/kafka v0.158.0
-## explicit; go 1.25.0
+github.com/open-telemetry/opentelemetry-collector-contrib/internal/k8sconfig/k8sconfigtypes
+# github.com/open-telemetry/opentelemetry-collector-contrib/internal/kafka v0.166.0
+## explicit; go 1.26.0
 github.com/open-telemetry/opentelemetry-collector-contrib/internal/kafka
-# github.com/open-telemetry/opentelemetry-collector-contrib/internal/kubelet v0.158.0
-## explicit; go 1.25.0
+# github.com/open-telemetry/opentelemetry-collector-contrib/internal/kubelet v0.166.0
+## explicit; go 1.26.0
 github.com/open-telemetry/opentelemetry-collector-contrib/internal/kubelet
-# github.com/open-telemetry/opentelemetry-collector-contrib/internal/metadataproviders v0.158.0
-## explicit; go 1.25.0
-github.com/open-telemetry/opentelemetry-collector-contrib/internal/metadataproviders/alibaba/ecs
+# github.com/open-telemetry/opentelemetry-collector-contrib/internal/metadataproviders v0.166.0
+## explicit; go 1.26.9
 github.com/open-telemetry/opentelemetry-collector-contrib/internal/metadataproviders/aws/ec2
 github.com/open-telemetry/opentelemetry-collector-contrib/internal/metadataproviders/aws/eks
 github.com/open-telemetry/opentelemetry-collector-contrib/internal/metadataproviders/azure
-github.com/open-telemetry/opentelemetry-collector-contrib/internal/metadataproviders/consul
 github.com/open-telemetry/opentelemetry-collector-contrib/internal/metadataproviders/docker
-github.com/open-telemetry/opentelemetry-collector-contrib/internal/metadataproviders/ibmcloud/classic
-github.com/open-telemetry/opentelemetry-collector-contrib/internal/metadataproviders/ibmcloud/vpc
 github.com/open-telemetry/opentelemetry-collector-contrib/internal/metadataproviders/internal
 github.com/open-telemetry/opentelemetry-collector-contrib/internal/metadataproviders/k8snode
-github.com/open-telemetry/opentelemetry-collector-contrib/internal/metadataproviders/kubeadm
 github.com/open-telemetry/opentelemetry-collector-contrib/internal/metadataproviders/openshift
-github.com/open-telemetry/opentelemetry-collector-contrib/internal/metadataproviders/openstack/nova
 github.com/open-telemetry/opentelemetry-collector-contrib/internal/metadataproviders/oraclecloud
 github.com/open-telemetry/opentelemetry-collector-contrib/internal/metadataproviders/system
-github.com/open-telemetry/opentelemetry-collector-contrib/internal/metadataproviders/tencent/cvm
 github.com/open-telemetry/opentelemetry-collector-contrib/internal/metadataproviders/upcloud
-github.com/open-telemetry/opentelemetry-collector-contrib/internal/metadataproviders/vultr
-# github.com/open-telemetry/opentelemetry-collector-contrib/internal/sharedcomponent v0.158.0
-## explicit; go 1.25.0
+# github.com/open-telemetry/opentelemetry-collector-contrib/internal/sharedcomponent v0.166.0
+## explicit; go 1.26.0
 github.com/open-telemetry/opentelemetry-collector-contrib/internal/sharedcomponent
-# github.com/open-telemetry/opentelemetry-collector-contrib/internal/splunk v0.158.0
-## explicit; go 1.25.0
+# github.com/open-telemetry/opentelemetry-collector-contrib/internal/splunk v0.166.0
+## explicit; go 1.26.0
 github.com/open-telemetry/opentelemetry-collector-contrib/internal/splunk
-# github.com/open-telemetry/opentelemetry-collector-contrib/pkg/batchperresourceattr v0.158.0
-## explicit; go 1.25.0
+# github.com/open-telemetry/opentelemetry-collector-contrib/pkg/batchperresourceattr v0.166.0
+## explicit; go 1.26.0
 github.com/open-telemetry/opentelemetry-collector-contrib/pkg/batchperresourceattr
-# github.com/open-telemetry/opentelemetry-collector-contrib/pkg/batchpersignal v0.158.0
-## explicit; go 1.25.0
+# github.com/open-telemetry/opentelemetry-collector-contrib/pkg/batchpersignal v0.166.0
+## explicit; go 1.26.0
 github.com/open-telemetry/opentelemetry-collector-contrib/pkg/batchpersignal
-# github.com/open-telemetry/opentelemetry-collector-contrib/pkg/core/xidutils v0.158.0
-## explicit; go 1.25.0
+# github.com/open-telemetry/opentelemetry-collector-contrib/pkg/core/xidutils v0.166.0
+## explicit; go 1.26.0
 github.com/open-telemetry/opentelemetry-collector-contrib/pkg/core/xidutils
-# github.com/open-telemetry/opentelemetry-collector-contrib/pkg/datadog v0.158.0
-## explicit; go 1.25.0
+# github.com/open-telemetry/opentelemetry-collector-contrib/pkg/datadog v0.166.0
+## explicit; go 1.26.9
 github.com/open-telemetry/opentelemetry-collector-contrib/pkg/datadog
 github.com/open-telemetry/opentelemetry-collector-contrib/pkg/datadog/agentcomponents
 github.com/open-telemetry/opentelemetry-collector-contrib/pkg/datadog/config
 github.com/open-telemetry/opentelemetry-collector-contrib/pkg/datadog/featuregates
 github.com/open-telemetry/opentelemetry-collector-contrib/pkg/datadog/internal/metadata
-# github.com/open-telemetry/opentelemetry-collector-contrib/pkg/experimentalmetricmetadata v0.158.0
-## explicit; go 1.25.0
+# github.com/open-telemetry/opentelemetry-collector-contrib/pkg/experimentalmetricmetadata v0.166.0
+## explicit; go 1.26.0
 github.com/open-telemetry/opentelemetry-collector-contrib/pkg/experimentalmetricmetadata
 github.com/open-telemetry/opentelemetry-collector-contrib/pkg/experimentalmetricmetadata/internal/metadata
-# github.com/open-telemetry/opentelemetry-collector-contrib/pkg/kafka/configkafka v0.158.0
-## explicit; go 1.25.0
+# github.com/open-telemetry/opentelemetry-collector-contrib/pkg/kafka/configkafka v0.166.0
+## explicit; go 1.26.0
 github.com/open-telemetry/opentelemetry-collector-contrib/pkg/kafka/configkafka
-# github.com/open-telemetry/opentelemetry-collector-contrib/pkg/kafka/topic v0.158.0
-## explicit; go 1.25.0
+# github.com/open-telemetry/opentelemetry-collector-contrib/pkg/kafka/topic v0.166.0
+## explicit; go 1.26.0
 github.com/open-telemetry/opentelemetry-collector-contrib/pkg/kafka/topic
-# github.com/open-telemetry/opentelemetry-collector-contrib/pkg/ottl v0.158.0
-## explicit; go 1.25.0
+# github.com/open-telemetry/opentelemetry-collector-contrib/pkg/ottl v1.5.0
+## explicit; go 1.26.0
 github.com/open-telemetry/opentelemetry-collector-contrib/pkg/ottl
 github.com/open-telemetry/opentelemetry-collector-contrib/pkg/ottl/contexts/internal/ctxcache
 github.com/open-telemetry/opentelemetry-collector-contrib/pkg/ottl/contexts/internal/ctxcommon
@@ -1813,39 +1828,46 @@ github.com/open-telemetry/opentelemetry-collector-contrib/pkg/ottl/contexts/inte
 github.com/open-telemetry/opentelemetry-collector-contrib/pkg/ottl/contexts/internal/ctxlog
 github.com/open-telemetry/opentelemetry-collector-contrib/pkg/ottl/contexts/internal/ctxmetric
 github.com/open-telemetry/opentelemetry-collector-contrib/pkg/ottl/contexts/internal/ctxotelcol
-github.com/open-telemetry/opentelemetry-collector-contrib/pkg/ottl/contexts/internal/ctxprofile
-github.com/open-telemetry/opentelemetry-collector-contrib/pkg/ottl/contexts/internal/ctxprofilecommon
 github.com/open-telemetry/opentelemetry-collector-contrib/pkg/ottl/contexts/internal/ctxresource
 github.com/open-telemetry/opentelemetry-collector-contrib/pkg/ottl/contexts/internal/ctxscope
 github.com/open-telemetry/opentelemetry-collector-contrib/pkg/ottl/contexts/internal/ctxspan
 github.com/open-telemetry/opentelemetry-collector-contrib/pkg/ottl/contexts/internal/ctxspanevent
 github.com/open-telemetry/opentelemetry-collector-contrib/pkg/ottl/contexts/internal/ctxutil
 github.com/open-telemetry/opentelemetry-collector-contrib/pkg/ottl/contexts/internal/logging
-github.com/open-telemetry/opentelemetry-collector-contrib/pkg/ottl/contexts/internal/logprofile
 github.com/open-telemetry/opentelemetry-collector-contrib/pkg/ottl/contexts/ottldatapoint
 github.com/open-telemetry/opentelemetry-collector-contrib/pkg/ottl/contexts/ottlexemplar
 github.com/open-telemetry/opentelemetry-collector-contrib/pkg/ottl/contexts/ottllog
 github.com/open-telemetry/opentelemetry-collector-contrib/pkg/ottl/contexts/ottlmetric
-github.com/open-telemetry/opentelemetry-collector-contrib/pkg/ottl/contexts/ottlprofile
 github.com/open-telemetry/opentelemetry-collector-contrib/pkg/ottl/contexts/ottlresource
 github.com/open-telemetry/opentelemetry-collector-contrib/pkg/ottl/contexts/ottlscope
 github.com/open-telemetry/opentelemetry-collector-contrib/pkg/ottl/contexts/ottlspan
 github.com/open-telemetry/opentelemetry-collector-contrib/pkg/ottl/contexts/ottlspanevent
+github.com/open-telemetry/opentelemetry-collector-contrib/pkg/ottl/internal/lambda
 github.com/open-telemetry/opentelemetry-collector-contrib/pkg/ottl/internal/metadata
 github.com/open-telemetry/opentelemetry-collector-contrib/pkg/ottl/internal/ottlcommon
+github.com/open-telemetry/opentelemetry-collector-contrib/pkg/ottl/internal/ottlerror
+github.com/open-telemetry/opentelemetry-collector-contrib/pkg/ottl/internal/slicegetter
 github.com/open-telemetry/opentelemetry-collector-contrib/pkg/ottl/ottlfuncs
-github.com/open-telemetry/opentelemetry-collector-contrib/pkg/ottl/ottlfuncs/internal/funcutil
-# github.com/open-telemetry/opentelemetry-collector-contrib/pkg/pdatautil v0.158.0
-## explicit; go 1.25.0
-github.com/open-telemetry/opentelemetry-collector-contrib/pkg/pdatautil
-# github.com/open-telemetry/opentelemetry-collector-contrib/pkg/resourcetotelemetry v0.158.0
-## explicit; go 1.25.0
+# github.com/open-telemetry/opentelemetry-collector-contrib/pkg/ottl/contexts/xprofile v0.166.0
+## explicit; go 1.26.0
+github.com/open-telemetry/opentelemetry-collector-contrib/pkg/ottl/contexts/xprofile/internal/ctxprofile
+github.com/open-telemetry/opentelemetry-collector-contrib/pkg/ottl/contexts/xprofile/internal/ctxprofilecommon
+github.com/open-telemetry/opentelemetry-collector-contrib/pkg/ottl/contexts/xprofile/internal/logprofile
+github.com/open-telemetry/opentelemetry-collector-contrib/pkg/ottl/contexts/xprofile/ottlfuncs
+github.com/open-telemetry/opentelemetry-collector-contrib/pkg/ottl/contexts/xprofile/ottlprofile
+# github.com/open-telemetry/opentelemetry-collector-contrib/pkg/ottl/xottl v0.166.0
+## explicit; go 1.26.0
+github.com/open-telemetry/opentelemetry-collector-contrib/pkg/ottl/xottl
+github.com/open-telemetry/opentelemetry-collector-contrib/pkg/ottl/xottl/ottlfuncs
+github.com/open-telemetry/opentelemetry-collector-contrib/pkg/ottl/xottl/ottlfuncs/internal/funcutil
+# github.com/open-telemetry/opentelemetry-collector-contrib/pkg/resourcetotelemetry v0.166.0
+## explicit; go 1.26.0
 github.com/open-telemetry/opentelemetry-collector-contrib/pkg/resourcetotelemetry
-# github.com/open-telemetry/opentelemetry-collector-contrib/pkg/sampling v0.158.0
-## explicit; go 1.25.0
+# github.com/open-telemetry/opentelemetry-collector-contrib/pkg/sampling v0.166.0
+## explicit; go 1.26.0
 github.com/open-telemetry/opentelemetry-collector-contrib/pkg/sampling
-# github.com/open-telemetry/opentelemetry-collector-contrib/pkg/stanza v0.158.0
-## explicit; go 1.25.0
+# github.com/open-telemetry/opentelemetry-collector-contrib/pkg/stanza v0.166.0
+## explicit; go 1.26.0
 github.com/open-telemetry/opentelemetry-collector-contrib/pkg/stanza/adapter
 github.com/open-telemetry/opentelemetry-collector-contrib/pkg/stanza/entry
 github.com/open-telemetry/opentelemetry-collector-contrib/pkg/stanza/fileconsumer
@@ -1878,6 +1900,7 @@ github.com/open-telemetry/opentelemetry-collector-contrib/pkg/stanza/operator/pa
 github.com/open-telemetry/opentelemetry-collector-contrib/pkg/stanza/operator/parser/jsonarray
 github.com/open-telemetry/opentelemetry-collector-contrib/pkg/stanza/operator/parser/jsonparser
 github.com/open-telemetry/opentelemetry-collector-contrib/pkg/stanza/operator/parser/keyvalue
+github.com/open-telemetry/opentelemetry-collector-contrib/pkg/stanza/operator/parser/otelcol
 github.com/open-telemetry/opentelemetry-collector-contrib/pkg/stanza/operator/parser/regex
 github.com/open-telemetry/opentelemetry-collector-contrib/pkg/stanza/operator/parser/scope
 github.com/open-telemetry/opentelemetry-collector-contrib/pkg/stanza/operator/parser/severity
@@ -1904,44 +1927,44 @@ github.com/open-telemetry/opentelemetry-collector-contrib/pkg/stanza/split
 github.com/open-telemetry/opentelemetry-collector-contrib/pkg/stanza/stanzaerrors
 github.com/open-telemetry/opentelemetry-collector-contrib/pkg/stanza/tokenlen
 github.com/open-telemetry/opentelemetry-collector-contrib/pkg/stanza/trim
-# github.com/open-telemetry/opentelemetry-collector-contrib/pkg/status v0.158.0
-## explicit; go 1.25.0
+# github.com/open-telemetry/opentelemetry-collector-contrib/pkg/status v0.166.0
+## explicit; go 1.26.0
 github.com/open-telemetry/opentelemetry-collector-contrib/pkg/status
-# github.com/open-telemetry/opentelemetry-collector-contrib/pkg/translator/azure v0.158.0
-## explicit; go 1.25.0
+# github.com/open-telemetry/opentelemetry-collector-contrib/pkg/translator/azure v0.166.0
+## explicit; go 1.26.0
 github.com/open-telemetry/opentelemetry-collector-contrib/pkg/translator/azure
-# github.com/open-telemetry/opentelemetry-collector-contrib/pkg/translator/jaeger v0.158.0
-## explicit; go 1.25.0
+# github.com/open-telemetry/opentelemetry-collector-contrib/pkg/translator/jaeger v0.166.0
+## explicit; go 1.26.0
 github.com/open-telemetry/opentelemetry-collector-contrib/pkg/translator/jaeger
 github.com/open-telemetry/opentelemetry-collector-contrib/pkg/translator/jaeger/internal/metadata
-# github.com/open-telemetry/opentelemetry-collector-contrib/pkg/translator/prometheus v0.158.0
-## explicit; go 1.25.0
+# github.com/open-telemetry/opentelemetry-collector-contrib/pkg/translator/prometheus v0.166.0
+## explicit; go 1.26.0
 github.com/open-telemetry/opentelemetry-collector-contrib/pkg/translator/prometheus
 github.com/open-telemetry/opentelemetry-collector-contrib/pkg/translator/prometheus/internal/metadata
-# github.com/open-telemetry/opentelemetry-collector-contrib/pkg/translator/prometheusremotewrite v0.158.0
-## explicit; go 1.25.0
+# github.com/open-telemetry/opentelemetry-collector-contrib/pkg/translator/prometheusremotewrite v0.166.0
+## explicit; go 1.26.7
 github.com/open-telemetry/opentelemetry-collector-contrib/pkg/translator/prometheusremotewrite
-# github.com/open-telemetry/opentelemetry-collector-contrib/pkg/translator/signalfx v0.158.0
-## explicit; go 1.25.0
+# github.com/open-telemetry/opentelemetry-collector-contrib/pkg/translator/signalfx v0.166.0
+## explicit; go 1.26.0
 github.com/open-telemetry/opentelemetry-collector-contrib/pkg/translator/signalfx
-# github.com/open-telemetry/opentelemetry-collector-contrib/pkg/translator/zipkin v0.158.0
-## explicit; go 1.25.0
+# github.com/open-telemetry/opentelemetry-collector-contrib/pkg/translator/zipkin v0.166.0
+## explicit; go 1.26.0
 github.com/open-telemetry/opentelemetry-collector-contrib/pkg/translator/zipkin/internal/metadata
 github.com/open-telemetry/opentelemetry-collector-contrib/pkg/translator/zipkin/internal/zipkin
 github.com/open-telemetry/opentelemetry-collector-contrib/pkg/translator/zipkin/zipkinthriftconverter
 github.com/open-telemetry/opentelemetry-collector-contrib/pkg/translator/zipkin/zipkinv1
 github.com/open-telemetry/opentelemetry-collector-contrib/pkg/translator/zipkin/zipkinv2
-# github.com/open-telemetry/opentelemetry-collector-contrib/processor/attributesprocessor v0.158.0
-## explicit; go 1.25.0
+# github.com/open-telemetry/opentelemetry-collector-contrib/processor/attributesprocessor v0.166.0
+## explicit; go 1.26.0
 github.com/open-telemetry/opentelemetry-collector-contrib/processor/attributesprocessor
 github.com/open-telemetry/opentelemetry-collector-contrib/processor/attributesprocessor/internal/metadata
-# github.com/open-telemetry/opentelemetry-collector-contrib/processor/cumulativetodeltaprocessor v0.158.0
-## explicit; go 1.25.0
+# github.com/open-telemetry/opentelemetry-collector-contrib/processor/cumulativetodeltaprocessor v0.166.0
+## explicit; go 1.26.0
 github.com/open-telemetry/opentelemetry-collector-contrib/processor/cumulativetodeltaprocessor
 github.com/open-telemetry/opentelemetry-collector-contrib/processor/cumulativetodeltaprocessor/internal/metadata
 github.com/open-telemetry/opentelemetry-collector-contrib/processor/cumulativetodeltaprocessor/internal/tracking
-# github.com/open-telemetry/opentelemetry-collector-contrib/processor/deltatocumulativeprocessor v0.158.0
-## explicit; go 1.25.0
+# github.com/open-telemetry/opentelemetry-collector-contrib/processor/deltatocumulativeprocessor v0.166.0
+## explicit; go 1.26.0
 github.com/open-telemetry/opentelemetry-collector-contrib/processor/deltatocumulativeprocessor
 github.com/open-telemetry/opentelemetry-collector-contrib/processor/deltatocumulativeprocessor/internal/data
 github.com/open-telemetry/opentelemetry-collector-contrib/processor/deltatocumulativeprocessor/internal/data/expo
@@ -1951,38 +1974,38 @@ github.com/open-telemetry/opentelemetry-collector-contrib/processor/deltatocumul
 github.com/open-telemetry/opentelemetry-collector-contrib/processor/deltatocumulativeprocessor/internal/metrics
 github.com/open-telemetry/opentelemetry-collector-contrib/processor/deltatocumulativeprocessor/internal/putil/pslice
 github.com/open-telemetry/opentelemetry-collector-contrib/processor/deltatocumulativeprocessor/internal/telemetry
-# github.com/open-telemetry/opentelemetry-collector-contrib/processor/deltatorateprocessor v0.158.0
-## explicit; go 1.25.0
+# github.com/open-telemetry/opentelemetry-collector-contrib/processor/deltatorateprocessor v0.166.0
+## explicit; go 1.26.0
 github.com/open-telemetry/opentelemetry-collector-contrib/processor/deltatorateprocessor
 github.com/open-telemetry/opentelemetry-collector-contrib/processor/deltatorateprocessor/internal/metadata
-# github.com/open-telemetry/opentelemetry-collector-contrib/processor/filterprocessor v0.158.0
-## explicit; go 1.25.0
+# github.com/open-telemetry/opentelemetry-collector-contrib/processor/filterprocessor v0.166.0
+## explicit; go 1.26.0
 github.com/open-telemetry/opentelemetry-collector-contrib/processor/filterprocessor
 github.com/open-telemetry/opentelemetry-collector-contrib/processor/filterprocessor/internal/condition
 github.com/open-telemetry/opentelemetry-collector-contrib/processor/filterprocessor/internal/metadata
-# github.com/open-telemetry/opentelemetry-collector-contrib/processor/groupbytraceprocessor v0.158.0
-## explicit; go 1.25.0
+# github.com/open-telemetry/opentelemetry-collector-contrib/processor/groupbytraceprocessor v0.166.0
+## explicit; go 1.26.0
 github.com/open-telemetry/opentelemetry-collector-contrib/processor/groupbytraceprocessor
 github.com/open-telemetry/opentelemetry-collector-contrib/processor/groupbytraceprocessor/internal/metadata
-# github.com/open-telemetry/opentelemetry-collector-contrib/processor/k8sattributesprocessor v0.158.0
-## explicit; go 1.25.0
+# github.com/open-telemetry/opentelemetry-collector-contrib/processor/k8sattributesprocessor v1.5.0
+## explicit; go 1.26.0
 github.com/open-telemetry/opentelemetry-collector-contrib/processor/k8sattributesprocessor
 github.com/open-telemetry/opentelemetry-collector-contrib/processor/k8sattributesprocessor/internal/kube
 github.com/open-telemetry/opentelemetry-collector-contrib/processor/k8sattributesprocessor/internal/metadata
-# github.com/open-telemetry/opentelemetry-collector-contrib/processor/metricsgenerationprocessor v0.158.0
-## explicit; go 1.25.0
+# github.com/open-telemetry/opentelemetry-collector-contrib/processor/metricsgenerationprocessor v0.166.0
+## explicit; go 1.26.0
 github.com/open-telemetry/opentelemetry-collector-contrib/processor/metricsgenerationprocessor
 github.com/open-telemetry/opentelemetry-collector-contrib/processor/metricsgenerationprocessor/internal/metadata
-# github.com/open-telemetry/opentelemetry-collector-contrib/processor/metricstransformprocessor v0.158.0
-## explicit; go 1.25.0
+# github.com/open-telemetry/opentelemetry-collector-contrib/processor/metricstransformprocessor v0.166.0
+## explicit; go 1.26.0
 github.com/open-telemetry/opentelemetry-collector-contrib/processor/metricstransformprocessor
 github.com/open-telemetry/opentelemetry-collector-contrib/processor/metricstransformprocessor/internal/metadata
-# github.com/open-telemetry/opentelemetry-collector-contrib/processor/probabilisticsamplerprocessor v0.158.0
-## explicit; go 1.25.0
+# github.com/open-telemetry/opentelemetry-collector-contrib/processor/probabilisticsamplerprocessor v0.166.0
+## explicit; go 1.26.0
 github.com/open-telemetry/opentelemetry-collector-contrib/processor/probabilisticsamplerprocessor
 github.com/open-telemetry/opentelemetry-collector-contrib/processor/probabilisticsamplerprocessor/internal/metadata
-# github.com/open-telemetry/opentelemetry-collector-contrib/processor/resourcedetectionprocessor v0.158.0
-## explicit; go 1.25.0
+# github.com/open-telemetry/opentelemetry-collector-contrib/processor/resourcedetectionprocessor v0.166.0
+## explicit; go 1.26.9
 github.com/open-telemetry/opentelemetry-collector-contrib/processor/resourcedetectionprocessor
 github.com/open-telemetry/opentelemetry-collector-contrib/processor/resourcedetectionprocessor/internal
 github.com/open-telemetry/opentelemetry-collector-contrib/processor/resourcedetectionprocessor/internal/akamai
@@ -2002,6 +2025,12 @@ github.com/open-telemetry/opentelemetry-collector-contrib/processor/resourcedete
 github.com/open-telemetry/opentelemetry-collector-contrib/processor/resourcedetectionprocessor/internal/azure
 github.com/open-telemetry/opentelemetry-collector-contrib/processor/resourcedetectionprocessor/internal/azure/aks
 github.com/open-telemetry/opentelemetry-collector-contrib/processor/resourcedetectionprocessor/internal/azure/aks/internal/metadata
+github.com/open-telemetry/opentelemetry-collector-contrib/processor/resourcedetectionprocessor/internal/azure/appservice
+github.com/open-telemetry/opentelemetry-collector-contrib/processor/resourcedetectionprocessor/internal/azure/appservice/internal/metadata
+github.com/open-telemetry/opentelemetry-collector-contrib/processor/resourcedetectionprocessor/internal/azure/containerapps
+github.com/open-telemetry/opentelemetry-collector-contrib/processor/resourcedetectionprocessor/internal/azure/containerapps/internal/metadata
+github.com/open-telemetry/opentelemetry-collector-contrib/processor/resourcedetectionprocessor/internal/azure/functions
+github.com/open-telemetry/opentelemetry-collector-contrib/processor/resourcedetectionprocessor/internal/azure/functions/internal/metadata
 github.com/open-telemetry/opentelemetry-collector-contrib/processor/resourcedetectionprocessor/internal/azure/internal/metadata
 github.com/open-telemetry/opentelemetry-collector-contrib/processor/resourcedetectionprocessor/internal/consul
 github.com/open-telemetry/opentelemetry-collector-contrib/processor/resourcedetectionprocessor/internal/consul/internal/metadata
@@ -2035,6 +2064,7 @@ github.com/open-telemetry/opentelemetry-collector-contrib/processor/resourcedete
 github.com/open-telemetry/opentelemetry-collector-contrib/processor/resourcedetectionprocessor/internal/oraclecloud/internal/metadata
 github.com/open-telemetry/opentelemetry-collector-contrib/processor/resourcedetectionprocessor/internal/scaleway
 github.com/open-telemetry/opentelemetry-collector-contrib/processor/resourcedetectionprocessor/internal/scaleway/internal/metadata
+github.com/open-telemetry/opentelemetry-collector-contrib/processor/resourcedetectionprocessor/internal/sdkbridge
 github.com/open-telemetry/opentelemetry-collector-contrib/processor/resourcedetectionprocessor/internal/system
 github.com/open-telemetry/opentelemetry-collector-contrib/processor/resourcedetectionprocessor/internal/system/internal/metadata
 github.com/open-telemetry/opentelemetry-collector-contrib/processor/resourcedetectionprocessor/internal/tencent/cvm
@@ -2043,16 +2073,16 @@ github.com/open-telemetry/opentelemetry-collector-contrib/processor/resourcedete
 github.com/open-telemetry/opentelemetry-collector-contrib/processor/resourcedetectionprocessor/internal/upcloud/internal/metadata
 github.com/open-telemetry/opentelemetry-collector-contrib/processor/resourcedetectionprocessor/internal/vultr
 github.com/open-telemetry/opentelemetry-collector-contrib/processor/resourcedetectionprocessor/internal/vultr/internal/metadata
-# github.com/open-telemetry/opentelemetry-collector-contrib/processor/resourceprocessor v0.158.0
-## explicit; go 1.25.0
+# github.com/open-telemetry/opentelemetry-collector-contrib/processor/resourceprocessor v0.166.0
+## explicit; go 1.26.0
 github.com/open-telemetry/opentelemetry-collector-contrib/processor/resourceprocessor
 github.com/open-telemetry/opentelemetry-collector-contrib/processor/resourceprocessor/internal/metadata
-# github.com/open-telemetry/opentelemetry-collector-contrib/processor/spanprocessor v0.158.0
-## explicit; go 1.25.0
+# github.com/open-telemetry/opentelemetry-collector-contrib/processor/spanprocessor v0.166.0
+## explicit; go 1.26.0
 github.com/open-telemetry/opentelemetry-collector-contrib/processor/spanprocessor
 github.com/open-telemetry/opentelemetry-collector-contrib/processor/spanprocessor/internal/metadata
-# github.com/open-telemetry/opentelemetry-collector-contrib/processor/tailsamplingprocessor v0.158.0
-## explicit; go 1.25.0
+# github.com/open-telemetry/opentelemetry-collector-contrib/processor/tailsamplingprocessor v0.166.0
+## explicit; go 1.26.0
 github.com/open-telemetry/opentelemetry-collector-contrib/processor/tailsamplingprocessor
 github.com/open-telemetry/opentelemetry-collector-contrib/processor/tailsamplingprocessor/cache
 github.com/open-telemetry/opentelemetry-collector-contrib/processor/tailsamplingprocessor/internal/idbatcher
@@ -2061,8 +2091,8 @@ github.com/open-telemetry/opentelemetry-collector-contrib/processor/tailsampling
 github.com/open-telemetry/opentelemetry-collector-contrib/processor/tailsamplingprocessor/internal/tailstorageextension
 github.com/open-telemetry/opentelemetry-collector-contrib/processor/tailsamplingprocessor/internal/telemetry
 github.com/open-telemetry/opentelemetry-collector-contrib/processor/tailsamplingprocessor/pkg/samplingpolicy
-# github.com/open-telemetry/opentelemetry-collector-contrib/receiver/awscontainerinsightreceiver v0.158.0
-## explicit; go 1.25.0
+# github.com/open-telemetry/opentelemetry-collector-contrib/receiver/awscontainerinsightreceiver v0.166.0
+## explicit; go 1.26.0
 github.com/open-telemetry/opentelemetry-collector-contrib/receiver/awscontainerinsightreceiver
 github.com/open-telemetry/opentelemetry-collector-contrib/receiver/awscontainerinsightreceiver/internal/cadvisor
 github.com/open-telemetry/opentelemetry-collector-contrib/receiver/awscontainerinsightreceiver/internal/cadvisor/extractors
@@ -2072,13 +2102,13 @@ github.com/open-telemetry/opentelemetry-collector-contrib/receiver/awscontaineri
 github.com/open-telemetry/opentelemetry-collector-contrib/receiver/awscontainerinsightreceiver/internal/metadata
 github.com/open-telemetry/opentelemetry-collector-contrib/receiver/awscontainerinsightreceiver/internal/stores
 github.com/open-telemetry/opentelemetry-collector-contrib/receiver/awscontainerinsightreceiver/internal/stores/kubeletutil
-# github.com/open-telemetry/opentelemetry-collector-contrib/receiver/awsecscontainermetricsreceiver v0.158.0
-## explicit; go 1.25.0
+# github.com/open-telemetry/opentelemetry-collector-contrib/receiver/awsecscontainermetricsreceiver v0.166.0
+## explicit; go 1.26.0
 github.com/open-telemetry/opentelemetry-collector-contrib/receiver/awsecscontainermetricsreceiver
 github.com/open-telemetry/opentelemetry-collector-contrib/receiver/awsecscontainermetricsreceiver/internal/awsecscontainermetrics
 github.com/open-telemetry/opentelemetry-collector-contrib/receiver/awsecscontainermetricsreceiver/internal/metadata
-# github.com/open-telemetry/opentelemetry-collector-contrib/receiver/awsxrayreceiver v0.158.0
-## explicit; go 1.25.0
+# github.com/open-telemetry/opentelemetry-collector-contrib/receiver/awsxrayreceiver v0.166.0
+## explicit; go 1.26.0
 github.com/open-telemetry/opentelemetry-collector-contrib/receiver/awsxrayreceiver
 github.com/open-telemetry/opentelemetry-collector-contrib/receiver/awsxrayreceiver/internal/errors
 github.com/open-telemetry/opentelemetry-collector-contrib/receiver/awsxrayreceiver/internal/metadata
@@ -2086,47 +2116,48 @@ github.com/open-telemetry/opentelemetry-collector-contrib/receiver/awsxrayreceiv
 github.com/open-telemetry/opentelemetry-collector-contrib/receiver/awsxrayreceiver/internal/tracesegment
 github.com/open-telemetry/opentelemetry-collector-contrib/receiver/awsxrayreceiver/internal/translator
 github.com/open-telemetry/opentelemetry-collector-contrib/receiver/awsxrayreceiver/internal/udppoller
-# github.com/open-telemetry/opentelemetry-collector-contrib/receiver/filelogreceiver v0.158.0
-## explicit; go 1.25.0
+# github.com/open-telemetry/opentelemetry-collector-contrib/receiver/filelogreceiver v0.166.0
+## explicit; go 1.26.0
 github.com/open-telemetry/opentelemetry-collector-contrib/receiver/filelogreceiver
 github.com/open-telemetry/opentelemetry-collector-contrib/receiver/filelogreceiver/internal/metadata
-# github.com/open-telemetry/opentelemetry-collector-contrib/receiver/jaegerreceiver v0.158.0
-## explicit; go 1.25.0
+# github.com/open-telemetry/opentelemetry-collector-contrib/receiver/jaegerreceiver v0.166.0
+## explicit; go 1.26.0
 github.com/open-telemetry/opentelemetry-collector-contrib/receiver/jaegerreceiver
 github.com/open-telemetry/opentelemetry-collector-contrib/receiver/jaegerreceiver/internal/metadata
 github.com/open-telemetry/opentelemetry-collector-contrib/receiver/jaegerreceiver/internal/udpserver
 github.com/open-telemetry/opentelemetry-collector-contrib/receiver/jaegerreceiver/internal/udpserver/thriftudp
-# github.com/open-telemetry/opentelemetry-collector-contrib/receiver/kafkareceiver v0.158.0
-## explicit; go 1.25.0
+# github.com/open-telemetry/opentelemetry-collector-contrib/receiver/kafkareceiver v0.166.0
+## explicit; go 1.26.0
 github.com/open-telemetry/opentelemetry-collector-contrib/receiver/kafkareceiver
 github.com/open-telemetry/opentelemetry-collector-contrib/receiver/kafkareceiver/internal/metadata
 github.com/open-telemetry/opentelemetry-collector-contrib/receiver/kafkareceiver/internal/unmarshaler
-# github.com/open-telemetry/opentelemetry-collector-contrib/receiver/prometheusreceiver v0.158.0
-## explicit; go 1.25.0
+# github.com/open-telemetry/opentelemetry-collector-contrib/receiver/prometheusreceiver v0.166.0
+## explicit; go 1.26.7
 github.com/open-telemetry/opentelemetry-collector-contrib/receiver/prometheusreceiver
 github.com/open-telemetry/opentelemetry-collector-contrib/receiver/prometheusreceiver/internal
 github.com/open-telemetry/opentelemetry-collector-contrib/receiver/prometheusreceiver/internal/apiserver
 github.com/open-telemetry/opentelemetry-collector-contrib/receiver/prometheusreceiver/internal/metadata
 github.com/open-telemetry/opentelemetry-collector-contrib/receiver/prometheusreceiver/internal/sharedpromconfig
 github.com/open-telemetry/opentelemetry-collector-contrib/receiver/prometheusreceiver/internal/targetallocator
-# github.com/open-telemetry/opentelemetry-collector-contrib/receiver/statsdreceiver v0.158.0
-## explicit; go 1.25.0
+# github.com/open-telemetry/opentelemetry-collector-contrib/receiver/statsdreceiver v0.166.0
+## explicit; go 1.26.0
 github.com/open-telemetry/opentelemetry-collector-contrib/receiver/statsdreceiver
 github.com/open-telemetry/opentelemetry-collector-contrib/receiver/statsdreceiver/internal/metadata
 github.com/open-telemetry/opentelemetry-collector-contrib/receiver/statsdreceiver/internal/parser
 github.com/open-telemetry/opentelemetry-collector-contrib/receiver/statsdreceiver/internal/transport
 github.com/open-telemetry/opentelemetry-collector-contrib/receiver/statsdreceiver/protocol
-# github.com/open-telemetry/opentelemetry-collector-contrib/receiver/zipkinreceiver v0.158.0
-## explicit; go 1.25.0
+# github.com/open-telemetry/opentelemetry-collector-contrib/receiver/zipkinreceiver v0.166.0
+## explicit; go 1.26.0
 github.com/open-telemetry/opentelemetry-collector-contrib/receiver/zipkinreceiver
 github.com/open-telemetry/opentelemetry-collector-contrib/receiver/zipkinreceiver/internal/metadata
-# github.com/opencontainers/cgroups v0.0.6
-## explicit; go 1.23.0
+# github.com/opencontainers/cgroups v0.1.1
+## explicit; go 1.25.0
 github.com/opencontainers/cgroups
 github.com/opencontainers/cgroups/devices/config
 github.com/opencontainers/cgroups/fs
 github.com/opencontainers/cgroups/fs2
 github.com/opencontainers/cgroups/fscommon
+github.com/opencontainers/cgroups/internal/delegate
 github.com/opencontainers/cgroups/internal/path
 # github.com/opencontainers/go-digest v1.0.0
 ## explicit; go 1.13
@@ -2153,27 +2184,43 @@ github.com/openshift/client-go/quota/clientset/versioned/typed/quota/v1
 github.com/openzipkin/zipkin-go/model
 github.com/openzipkin/zipkin-go/proto/zipkin_proto3
 github.com/openzipkin/zipkin-go/reporter
+# github.com/oracle/oci-go-sdk/v65 v65.127.0
+## explicit; go 1.25.0
+github.com/oracle/oci-go-sdk/v65/common
+github.com/oracle/oci-go-sdk/v65/common/auth
+github.com/oracle/oci-go-sdk/v65/common/utils
+github.com/oracle/oci-go-sdk/v65/core
+github.com/oracle/oci-go-sdk/v65/identity
 # github.com/outcaste-io/ristretto v0.2.3
 ## explicit; go 1.12
 github.com/outcaste-io/ristretto
 github.com/outcaste-io/ristretto/z
 github.com/outcaste-io/ristretto/z/simd
-# github.com/outscale/osc-sdk-go/v2 v2.34.0
+# github.com/outscale/osc-sdk-go/v2 v2.35.0
 ## explicit; go 1.25.0
 github.com/outscale/osc-sdk-go/v2
 # github.com/ovh/go-ovh v1.9.0
 ## explicit; go 1.18
 github.com/ovh/go-ovh/ovh
+# github.com/pandatix/go-abnf v0.5.5
+## explicit; go 1.26.0
+github.com/pandatix/go-abnf
 # github.com/patrickmn/go-cache v2.1.0+incompatible
 ## explicit
 github.com/patrickmn/go-cache
-# github.com/pb33f/jsonpath v0.8.2
+# github.com/pb33f/go-yaml v0.1.1
+## explicit; go 1.18
+github.com/pb33f/go-yaml
+github.com/pb33f/go-yaml/internal/libyaml
+github.com/pb33f/go-yaml/internal/plugin
+github.com/pb33f/go-yaml/plugin/limit
+# github.com/pb33f/jsonpath v0.8.4
 ## explicit; go 1.24
 github.com/pb33f/jsonpath/pkg/jsonpath
 github.com/pb33f/jsonpath/pkg/jsonpath/config
 github.com/pb33f/jsonpath/pkg/jsonpath/token
-# github.com/pb33f/libopenapi v0.37.2
-## explicit; go 1.25.0
+# github.com/pb33f/libopenapi v0.41.6
+## explicit; go 1.26.0
 github.com/pb33f/libopenapi/datamodel
 github.com/pb33f/libopenapi/datamodel/high
 github.com/pb33f/libopenapi/datamodel/high/base
@@ -2183,17 +2230,19 @@ github.com/pb33f/libopenapi/datamodel/low
 github.com/pb33f/libopenapi/datamodel/low/base
 github.com/pb33f/libopenapi/datamodel/low/v3
 github.com/pb33f/libopenapi/index
+github.com/pb33f/libopenapi/internal/jsonnode
+github.com/pb33f/libopenapi/internal/weakcache
 github.com/pb33f/libopenapi/json
 github.com/pb33f/libopenapi/orderedmap
 github.com/pb33f/libopenapi/utils
-# github.com/pb33f/ordered-map/v2 v2.3.1
+# github.com/pb33f/ordered-map/v2 v2.3.2
 ## explicit; go 1.24
 github.com/pb33f/ordered-map/v2
 # github.com/philhofer/fwd v1.2.0
 ## explicit; go 1.20
 github.com/philhofer/fwd
-# github.com/pierrec/lz4/v4 v4.1.27
-## explicit; go 1.17
+# github.com/pierrec/lz4/v4 v4.1.33
+## explicit; go 1.22
 github.com/pierrec/lz4/v4
 github.com/pierrec/lz4/v4/internal/lz4block
 github.com/pierrec/lz4/v4/internal/lz4errors
@@ -2216,14 +2265,14 @@ github.com/planetscale/vtprotobuf/types/known/wrapperspb
 # github.com/pmezard/go-difflib v1.0.1-0.20181226105442-5d4384ee4fb2
 ## explicit
 github.com/pmezard/go-difflib/difflib
-# github.com/power-devops/perfstat v0.0.0-20240221224432-82ca36839d55
+# github.com/power-devops/perfstat v0.0.0-20260805114148-88456608a4f6
 ## explicit; go 1.14
 github.com/power-devops/perfstat
-# github.com/prometheus/alertmanager v0.33.0
+# github.com/prometheus/alertmanager v0.34.1
 ## explicit; go 1.25.0
 github.com/prometheus/alertmanager/api/v2/models
-# github.com/prometheus/client_golang v1.24.1
-## explicit; go 1.25.0
+# github.com/prometheus/client_golang v1.25.0
+## explicit; go 1.26.0
 github.com/prometheus/client_golang/internal/github.com/golang/gddo/httputil
 github.com/prometheus/client_golang/internal/github.com/golang/gddo/httputil/header
 github.com/prometheus/client_golang/prometheus
@@ -2235,16 +2284,18 @@ github.com/prometheus/client_golang/prometheus/promhttp/internal
 github.com/prometheus/client_golang/prometheus/testutil
 github.com/prometheus/client_golang/prometheus/testutil/promlint
 github.com/prometheus/client_golang/prometheus/testutil/promlint/validations
-# github.com/prometheus/client_golang/exp v0.0.0-20260602051030-3537b20ac86b
-## explicit; go 1.25.0
+# github.com/prometheus/client_golang/exp v0.0.0-20261019101427-217707f26b14
+## explicit; go 1.26.0
 github.com/prometheus/client_golang/exp/api/remote
 github.com/prometheus/client_golang/exp/internal/github.com/efficientgo/core/backoff
-# github.com/prometheus/client_model v0.6.2
-## explicit; go 1.22.0
+# github.com/prometheus/client_model v0.6.3
+## explicit; go 1.23
 github.com/prometheus/client_model/go
-# github.com/prometheus/common v0.70.1
-## explicit; go 1.25.0
+# github.com/prometheus/common v0.74.0
+## explicit; go 1.26.0
 github.com/prometheus/common/config
+github.com/prometheus/common/config/internal/secretvalue
+github.com/prometheus/common/config/secret
 github.com/prometheus/common/expfmt
 github.com/prometheus/common/helpers/templates
 github.com/prometheus/common/model
@@ -2255,19 +2306,19 @@ github.com/prometheus/common/version
 # github.com/prometheus/common/assets v0.2.0
 ## explicit; go 1.17
 github.com/prometheus/common/assets
-# github.com/prometheus/exporter-toolkit v0.17.1
+# github.com/prometheus/exporter-toolkit v0.20.0
 ## explicit; go 1.25.0
 github.com/prometheus/exporter-toolkit/web
 # github.com/prometheus/otlptranslator v1.0.0
 ## explicit; go 1.23.0
 github.com/prometheus/otlptranslator
-# github.com/prometheus/procfs v0.21.1
+# github.com/prometheus/procfs v0.22.0
 ## explicit; go 1.25.0
 github.com/prometheus/procfs
 github.com/prometheus/procfs/internal/fs
-github.com/prometheus/procfs/internal/util
-# github.com/prometheus/prometheus v0.313.2
-## explicit; go 1.25.0
+github.com/prometheus/procfs/internal/parsers
+# github.com/prometheus/prometheus v0.316.0
+## explicit; go 1.26.7
 github.com/prometheus/prometheus/config
 github.com/prometheus/prometheus/discovery
 github.com/prometheus/prometheus/discovery/aws
@@ -2286,6 +2337,7 @@ github.com/prometheus/prometheus/discovery/linode
 github.com/prometheus/prometheus/discovery/marathon
 github.com/prometheus/prometheus/discovery/moby
 github.com/prometheus/prometheus/discovery/nomad
+github.com/prometheus/prometheus/discovery/oci
 github.com/prometheus/prometheus/discovery/openstack
 github.com/prometheus/prometheus/discovery/outscale
 github.com/prometheus/prometheus/discovery/ovhcloud
@@ -2360,13 +2412,13 @@ github.com/prometheus/prometheus/util/zeropool
 github.com/prometheus/prometheus/web
 github.com/prometheus/prometheus/web/api/v1
 github.com/prometheus/prometheus/web/ui
-# github.com/prometheus/sigv4 v0.4.1
-## explicit; go 1.24.0
+# github.com/prometheus/sigv4 v0.5.0
+## explicit; go 1.25.0
 github.com/prometheus/sigv4
 # github.com/puzpuzpuz/xsync/v4 v4.5.0
 ## explicit; go 1.24
 github.com/puzpuzpuz/xsync/v4
-# github.com/relvacode/iso8601 v1.8.0
+# github.com/relvacode/iso8601 v1.8.3
 ## explicit; go 1.13
 github.com/relvacode/iso8601
 # github.com/richardartoul/molecule v1.0.1-0.20240531184615-7ca0df43c0b3
@@ -2378,8 +2430,8 @@ github.com/richardartoul/molecule/src/protowire
 ## explicit; go 1.13
 github.com/rs/cors
 github.com/rs/cors/internal
-# github.com/scaleway/scaleway-sdk-go v1.0.0-beta.37
-## explicit; go 1.25.0
+# github.com/scaleway/scaleway-sdk-go v1.39.0
+## explicit; go 1.26.0
 github.com/scaleway/scaleway-sdk-go/api/baremetal/v1
 github.com/scaleway/scaleway-sdk-go/api/block/v1alpha1
 github.com/scaleway/scaleway-sdk-go/api/instance/v1
@@ -2395,7 +2447,7 @@ github.com/scaleway/scaleway-sdk-go/namegenerator
 github.com/scaleway/scaleway-sdk-go/parameter
 github.com/scaleway/scaleway-sdk-go/scw
 github.com/scaleway/scaleway-sdk-go/validation
-# github.com/secure-systems-lab/go-securesystemslib v0.11.0
+# github.com/secure-systems-lab/go-securesystemslib v0.11.1
 ## explicit; go 1.25.0
 github.com/secure-systems-lab/go-securesystemslib/cjson
 # github.com/shirou/gopsutil/v3 v3.24.5
@@ -2406,8 +2458,8 @@ github.com/shirou/gopsutil/v3/internal/common
 github.com/shirou/gopsutil/v3/mem
 github.com/shirou/gopsutil/v3/net
 github.com/shirou/gopsutil/v3/process
-# github.com/shirou/gopsutil/v4 v4.26.7
-## explicit; go 1.24.0
+# github.com/shirou/gopsutil/v4 v4.26.10
+## explicit; go 1.26.0
 github.com/shirou/gopsutil/v4/common
 github.com/shirou/gopsutil/v4/cpu
 github.com/shirou/gopsutil/v4/disk
@@ -2426,9 +2478,12 @@ github.com/shurcooL/httpfs/union
 # github.com/signalfx/com_signalfx_metrics_protobuf v0.0.3
 ## explicit; go 1.13
 github.com/signalfx/com_signalfx_metrics_protobuf/model
-# github.com/sirupsen/logrus v1.9.4
-## explicit; go 1.17
+# github.com/sirupsen/logrus v1.10.2
+## explicit; go 1.23
 github.com/sirupsen/logrus
+# github.com/sony/gobreaker/v2 v2.4.0
+## explicit; go 1.22.0
+github.com/sony/gobreaker/v2
 # github.com/spf13/cast v1.10.0
 ## explicit; go 1.21.0
 github.com/spf13/cast
@@ -2439,7 +2494,7 @@ github.com/spf13/cobra
 # github.com/spf13/pflag v1.0.10
 ## explicit; go 1.12
 github.com/spf13/pflag
-# github.com/stackitcloud/stackit-sdk-go/core v0.26.0
+# github.com/stackitcloud/stackit-sdk-go/core v0.27.1
 ## explicit; go 1.25
 github.com/stackitcloud/stackit-sdk-go/core/auth
 github.com/stackitcloud/stackit-sdk-go/core/clients
@@ -2450,10 +2505,12 @@ github.com/stackitcloud/stackit-sdk-go/core/utils
 # github.com/stretchr/objx v0.5.3
 ## explicit; go 1.20
 github.com/stretchr/objx
-# github.com/stretchr/testify v1.11.1
+# github.com/stretchr/testify v1.12.1
 ## explicit; go 1.17
 github.com/stretchr/testify/assert
 github.com/stretchr/testify/assert/yaml
+github.com/stretchr/testify/internal/difflib
+github.com/stretchr/testify/internal/spew
 github.com/stretchr/testify/mock
 github.com/stretchr/testify/require
 # github.com/tidwall/gjson v1.10.2
@@ -2471,17 +2528,17 @@ github.com/tidwall/tinylru
 # github.com/tidwall/wal v1.2.1
 ## explicit; go 1.13
 github.com/tidwall/wal
-# github.com/tinylib/msgp v1.6.4
+# github.com/tinylib/msgp v1.6.5
 ## explicit; go 1.24
 github.com/tinylib/msgp/msgp
-# github.com/tklauser/go-sysconf v0.3.16
-## explicit; go 1.24.0
-github.com/tklauser/go-sysconf
-# github.com/tklauser/numcpus v0.11.0
-## explicit; go 1.24.0
-github.com/tklauser/numcpus
-# github.com/twmb/franz-go v1.21.5
+# github.com/tklauser/go-sysconf v0.4.0
 ## explicit; go 1.25.0
+github.com/tklauser/go-sysconf
+# github.com/tklauser/numcpus v0.12.0
+## explicit; go 1.25.0
+github.com/tklauser/numcpus
+# github.com/twmb/franz-go v1.22.3
+## explicit; go 1.26.0
 github.com/twmb/franz-go/pkg/kbin
 github.com/twmb/franz-go/pkg/kerr
 github.com/twmb/franz-go/pkg/kgo
@@ -2492,11 +2549,11 @@ github.com/twmb/franz-go/pkg/sasl
 github.com/twmb/franz-go/pkg/sasl/oauth
 github.com/twmb/franz-go/pkg/sasl/plain
 github.com/twmb/franz-go/pkg/sasl/scram
-# github.com/twmb/franz-go/pkg/kadm v1.18.0
-## explicit; go 1.25.0
+# github.com/twmb/franz-go/pkg/kadm v1.20.0
+## explicit; go 1.26.0
 github.com/twmb/franz-go/pkg/kadm
-# github.com/twmb/franz-go/pkg/kmsg v1.13.1
-## explicit; go 1.24.0
+# github.com/twmb/franz-go/pkg/kmsg v1.15.1
+## explicit; go 1.26.0
 github.com/twmb/franz-go/pkg/kmsg
 github.com/twmb/franz-go/pkg/kmsg/internal/kbin
 # github.com/twmb/franz-go/pkg/sasl/kerberos v1.1.0
@@ -2505,8 +2562,8 @@ github.com/twmb/franz-go/pkg/sasl/kerberos
 # github.com/twmb/franz-go/plugin/kzap v1.1.2
 ## explicit; go 1.18
 github.com/twmb/franz-go/plugin/kzap
-# github.com/twmb/murmur3 v1.1.8
-## explicit; go 1.11
+# github.com/twmb/murmur3 v1.2.2
+## explicit; go 1.26
 github.com/twmb/murmur3
 # github.com/ua-parser/uap-go v0.0.0-20251207011819-db9adb27a0b8
 ## explicit; go 1.22.11
@@ -2515,12 +2572,15 @@ github.com/ua-parser/uap-go/uaparser
 ## explicit; go 1.24
 github.com/valyala/fastjson
 github.com/valyala/fastjson/fastfloat
-# github.com/vultr/govultr/v3 v3.31.2
+# github.com/vultr/govultr/v3 v3.33.2
 ## explicit; go 1.23
 github.com/vultr/govultr/v3
 # github.com/x448/float16 v0.8.4
 ## explicit; go 1.11
 github.com/x448/float16
+# github.com/youmark/pkcs8 v0.0.0-20240726163527-a2c0da244d78
+## explicit; go 1.17
+github.com/youmark/pkcs8
 # github.com/yusufpapurcu/wmi v1.2.4
 ## explicit; go 1.16
 github.com/yusufpapurcu/wmi
@@ -2537,59 +2597,61 @@ go.etcd.io/bbolt/internal/freelist
 ## explicit; go 1.24.0
 go.opentelemetry.io/auto/sdk
 go.opentelemetry.io/auto/sdk/internal/telemetry
-# go.opentelemetry.io/collector v0.158.0
-## explicit; go 1.25.0
-go.opentelemetry.io/collector/internal/statusutil
-# go.opentelemetry.io/collector/client v1.64.0
-## explicit; go 1.25.0
+# go.opentelemetry.io/collector/client v1.72.0
+## explicit; go 1.26.0
 go.opentelemetry.io/collector/client
-# go.opentelemetry.io/collector/component v1.64.0
-## explicit; go 1.25.0
+# go.opentelemetry.io/collector/component v1.72.0
+## explicit; go 1.26.0
 go.opentelemetry.io/collector/component
-# go.opentelemetry.io/collector/component/componentstatus v0.158.0
-## explicit; go 1.25.0
+# go.opentelemetry.io/collector/component/componentstatus v0.166.0
+## explicit; go 1.26.0
 go.opentelemetry.io/collector/component/componentstatus
-# go.opentelemetry.io/collector/component/componenttest v0.158.0
-## explicit; go 1.25.0
+# go.opentelemetry.io/collector/component/componenttest v0.166.0
+## explicit; go 1.26.0
 go.opentelemetry.io/collector/component/componenttest
-# go.opentelemetry.io/collector/config/configauth v1.64.0
-## explicit; go 1.25.0
+# go.opentelemetry.io/collector/config/configauth v1.72.0
+## explicit; go 1.26.0
 go.opentelemetry.io/collector/config/configauth
-# go.opentelemetry.io/collector/config/configcompression v1.64.0
-## explicit; go 1.25.0
+# go.opentelemetry.io/collector/config/configcompression v1.72.0
+## explicit; go 1.26.0
 go.opentelemetry.io/collector/config/configcompression
-# go.opentelemetry.io/collector/config/configgrpc v1.64.0
-## explicit; go 1.25.0
+# go.opentelemetry.io/collector/config/configgrpc v1.72.0
+## explicit; go 1.26.0
 go.opentelemetry.io/collector/config/configgrpc
 go.opentelemetry.io/collector/config/configgrpc/internal/grpccompression/snappy
 go.opentelemetry.io/collector/config/configgrpc/internal/grpccompression/zstd
-# go.opentelemetry.io/collector/config/confighttp v0.158.0
-## explicit; go 1.25.0
+# go.opentelemetry.io/collector/config/confighttp v1.72.0
+## explicit; go 1.26.0
 go.opentelemetry.io/collector/config/confighttp
 go.opentelemetry.io/collector/config/confighttp/internal
-# go.opentelemetry.io/collector/config/configmiddleware v1.64.0
-## explicit; go 1.25.0
+go.opentelemetry.io/collector/config/confighttp/internal/metadata
+# go.opentelemetry.io/collector/config/configmiddleware v1.72.0
+## explicit; go 1.26.0
 go.opentelemetry.io/collector/config/configmiddleware
-# go.opentelemetry.io/collector/config/confignet v1.64.0
-## explicit; go 1.25.0
+go.opentelemetry.io/collector/config/configmiddleware/internal/metadata
+# go.opentelemetry.io/collector/config/confignet v1.72.0
+## explicit; go 1.26.0
 go.opentelemetry.io/collector/config/confignet
-# go.opentelemetry.io/collector/config/configopaque v1.64.0
-## explicit; go 1.25.0
+# go.opentelemetry.io/collector/config/configopaque v1.72.0
+## explicit; go 1.26.0
 go.opentelemetry.io/collector/config/configopaque
-# go.opentelemetry.io/collector/config/configoptional v1.64.0
-## explicit; go 1.25.0
+# go.opentelemetry.io/collector/config/configoptional v1.72.0
+## explicit; go 1.26.0
 go.opentelemetry.io/collector/config/configoptional
-# go.opentelemetry.io/collector/config/configretry v1.64.0
-## explicit; go 1.25.0
+# go.opentelemetry.io/collector/config/configretry v1.72.0
+## explicit; go 1.26.0
 go.opentelemetry.io/collector/config/configretry
-# go.opentelemetry.io/collector/config/configtelemetry v0.158.0
-## explicit; go 1.25.0
+# go.opentelemetry.io/collector/config/configstorage v0.166.0
+## explicit; go 1.26.0
+go.opentelemetry.io/collector/config/configstorage
+# go.opentelemetry.io/collector/config/configtelemetry v0.166.0
+## explicit; go 1.26.0
 go.opentelemetry.io/collector/config/configtelemetry
-# go.opentelemetry.io/collector/config/configtls v1.64.0
-## explicit; go 1.25.0
+# go.opentelemetry.io/collector/config/configtls v1.72.0
+## explicit; go 1.26.0
 go.opentelemetry.io/collector/config/configtls
-# go.opentelemetry.io/collector/confmap v1.64.0
-## explicit; go 1.25.0
+# go.opentelemetry.io/collector/confmap v1.72.0
+## explicit; go 1.26.0
 go.opentelemetry.io/collector/confmap
 go.opentelemetry.io/collector/confmap/internal
 go.opentelemetry.io/collector/confmap/internal/envvar
@@ -2597,63 +2659,63 @@ go.opentelemetry.io/collector/confmap/internal/mapstructure
 go.opentelemetry.io/collector/confmap/internal/metadata
 go.opentelemetry.io/collector/confmap/internal/third_party/composehook
 go.opentelemetry.io/collector/confmap/provider/internal/configurablehttpprovider
-# go.opentelemetry.io/collector/confmap/provider/envprovider v1.64.0
-## explicit; go 1.25.0
+# go.opentelemetry.io/collector/confmap/provider/envprovider v1.72.0
+## explicit; go 1.26.0
 go.opentelemetry.io/collector/confmap/provider/envprovider
-# go.opentelemetry.io/collector/confmap/provider/fileprovider v1.64.0
-## explicit; go 1.25.0
+# go.opentelemetry.io/collector/confmap/provider/fileprovider v1.72.0
+## explicit; go 1.26.0
 go.opentelemetry.io/collector/confmap/provider/fileprovider
-# go.opentelemetry.io/collector/confmap/provider/httpprovider v1.64.0
-## explicit; go 1.25.0
+# go.opentelemetry.io/collector/confmap/provider/httpprovider v1.72.0
+## explicit; go 1.26.0
 go.opentelemetry.io/collector/confmap/provider/httpprovider
-# go.opentelemetry.io/collector/confmap/provider/httpsprovider v1.64.0
-## explicit; go 1.25.0
+# go.opentelemetry.io/collector/confmap/provider/httpsprovider v1.72.0
+## explicit; go 1.26.0
 go.opentelemetry.io/collector/confmap/provider/httpsprovider
-# go.opentelemetry.io/collector/confmap/provider/yamlprovider v1.64.0
-## explicit; go 1.25.0
+# go.opentelemetry.io/collector/confmap/provider/yamlprovider v1.72.0
+## explicit; go 1.26.0
 go.opentelemetry.io/collector/confmap/provider/yamlprovider
-# go.opentelemetry.io/collector/confmap/xconfmap v0.158.0
-## explicit; go 1.25.0
+# go.opentelemetry.io/collector/confmap/xconfmap v0.166.0
+## explicit; go 1.26.0
 go.opentelemetry.io/collector/confmap/xconfmap
-# go.opentelemetry.io/collector/connector v0.158.0
-## explicit; go 1.25.0
+# go.opentelemetry.io/collector/connector v0.166.0
+## explicit; go 1.26.0
 go.opentelemetry.io/collector/connector
 go.opentelemetry.io/collector/connector/internal
-# go.opentelemetry.io/collector/connector/connectortest v0.158.0
-## explicit; go 1.25.0
+# go.opentelemetry.io/collector/connector/connectortest v0.166.0
+## explicit; go 1.26.0
 go.opentelemetry.io/collector/connector/connectortest
-# go.opentelemetry.io/collector/connector/xconnector v0.158.0
-## explicit; go 1.25.0
+# go.opentelemetry.io/collector/connector/xconnector v0.166.0
+## explicit; go 1.26.0
 go.opentelemetry.io/collector/connector/xconnector
-# go.opentelemetry.io/collector/consumer v1.64.0
-## explicit; go 1.25.0
+# go.opentelemetry.io/collector/consumer v1.72.0
+## explicit; go 1.26.0
 go.opentelemetry.io/collector/consumer
 go.opentelemetry.io/collector/consumer/internal
-# go.opentelemetry.io/collector/consumer/consumererror v0.158.0
-## explicit; go 1.25.0
+# go.opentelemetry.io/collector/consumer/consumererror v0.166.0
+## explicit; go 1.26.0
 go.opentelemetry.io/collector/consumer/consumererror
 go.opentelemetry.io/collector/consumer/consumererror/internal
 go.opentelemetry.io/collector/consumer/consumererror/internal/statusconversion
-# go.opentelemetry.io/collector/consumer/consumererror/xconsumererror v0.158.0
-## explicit; go 1.25.0
+# go.opentelemetry.io/collector/consumer/consumererror/xconsumererror v0.166.0
+## explicit; go 1.26.0
 go.opentelemetry.io/collector/consumer/consumererror/xconsumererror
-# go.opentelemetry.io/collector/consumer/consumertest v0.158.0
-## explicit; go 1.25.0
+# go.opentelemetry.io/collector/consumer/consumertest v0.166.0
+## explicit; go 1.26.0
 go.opentelemetry.io/collector/consumer/consumertest
-# go.opentelemetry.io/collector/consumer/xconsumer v0.158.0
-## explicit; go 1.25.0
+# go.opentelemetry.io/collector/consumer/xconsumer v0.166.0
+## explicit; go 1.26.0
 go.opentelemetry.io/collector/consumer/xconsumer
-# go.opentelemetry.io/collector/exporter v1.64.0
-## explicit; go 1.25.0
+# go.opentelemetry.io/collector/exporter v1.72.0
+## explicit; go 1.26.0
 go.opentelemetry.io/collector/exporter
-# go.opentelemetry.io/collector/exporter/debugexporter v0.158.0
-## explicit; go 1.25.0
+# go.opentelemetry.io/collector/exporter/debugexporter v0.166.0
+## explicit; go 1.26.0
 go.opentelemetry.io/collector/exporter/debugexporter
 go.opentelemetry.io/collector/exporter/debugexporter/internal/metadata
 go.opentelemetry.io/collector/exporter/debugexporter/internal/normal
 go.opentelemetry.io/collector/exporter/debugexporter/internal/otlptext
-# go.opentelemetry.io/collector/exporter/exporterhelper v0.158.0
-## explicit; go 1.25.0
+# go.opentelemetry.io/collector/exporter/exporterhelper v0.166.0
+## explicit; go 1.26.0
 go.opentelemetry.io/collector/exporter/exporterhelper
 go.opentelemetry.io/collector/exporter/exporterhelper/internal
 go.opentelemetry.io/collector/exporter/exporterhelper/internal/experr
@@ -2663,72 +2725,76 @@ go.opentelemetry.io/collector/exporter/exporterhelper/internal/queuebatch
 go.opentelemetry.io/collector/exporter/exporterhelper/internal/request
 go.opentelemetry.io/collector/exporter/exporterhelper/internal/sender
 go.opentelemetry.io/collector/exporter/exporterhelper/internal/sizer
-# go.opentelemetry.io/collector/exporter/exporterhelper/xexporterhelper v0.158.0
-## explicit; go 1.25.0
+# go.opentelemetry.io/collector/exporter/exporterhelper/xexporterhelper v0.166.0
+## explicit; go 1.26.0
 go.opentelemetry.io/collector/exporter/exporterhelper/xexporterhelper
-# go.opentelemetry.io/collector/exporter/exportertest v0.158.0
-## explicit; go 1.25.0
+# go.opentelemetry.io/collector/exporter/exportertest v0.166.0
+## explicit; go 1.26.0
 go.opentelemetry.io/collector/exporter/exportertest
-# go.opentelemetry.io/collector/exporter/otlpexporter v0.158.0
-## explicit; go 1.25.0
+# go.opentelemetry.io/collector/exporter/otlpexporter v0.166.0
+## explicit; go 1.26.0
 go.opentelemetry.io/collector/exporter/otlpexporter
 go.opentelemetry.io/collector/exporter/otlpexporter/internal/metadata
-# go.opentelemetry.io/collector/exporter/otlphttpexporter v0.158.0
-## explicit; go 1.25.0
+# go.opentelemetry.io/collector/exporter/otlphttpexporter v0.166.0
+## explicit; go 1.26.0
 go.opentelemetry.io/collector/exporter/otlphttpexporter
 go.opentelemetry.io/collector/exporter/otlphttpexporter/internal/metadata
-# go.opentelemetry.io/collector/exporter/xexporter v0.158.0
-## explicit; go 1.25.0
+# go.opentelemetry.io/collector/exporter/xexporter v0.166.0
+## explicit; go 1.26.0
 go.opentelemetry.io/collector/exporter/xexporter
-# go.opentelemetry.io/collector/extension v1.64.0
-## explicit; go 1.25.0
+# go.opentelemetry.io/collector/extension v1.72.0
+## explicit; go 1.26.0
 go.opentelemetry.io/collector/extension
-# go.opentelemetry.io/collector/extension/extensionauth v1.64.0
-## explicit; go 1.25.0
+# go.opentelemetry.io/collector/extension/extensionauth v1.72.0
+## explicit; go 1.26.0
 go.opentelemetry.io/collector/extension/extensionauth
-# go.opentelemetry.io/collector/extension/extensioncapabilities v0.158.0
-## explicit; go 1.25.0
+# go.opentelemetry.io/collector/extension/extensioncapabilities v0.166.0
+## explicit; go 1.26.0
 go.opentelemetry.io/collector/extension/extensioncapabilities
-# go.opentelemetry.io/collector/extension/extensionmiddleware v0.158.0
-## explicit; go 1.25.0
+# go.opentelemetry.io/collector/extension/extensionmiddleware v0.166.0
+## explicit; go 1.26.0
 go.opentelemetry.io/collector/extension/extensionmiddleware
-# go.opentelemetry.io/collector/extension/extensiontest v0.158.0
-## explicit; go 1.25.0
+# go.opentelemetry.io/collector/extension/extensiontest v0.166.0
+## explicit; go 1.26.0
 go.opentelemetry.io/collector/extension/extensiontest
-# go.opentelemetry.io/collector/extension/xextension v0.158.0
-## explicit; go 1.25.0
+# go.opentelemetry.io/collector/extension/xextension v0.166.0
+## explicit; go 1.26.0
 go.opentelemetry.io/collector/extension/xextension/storage
-# go.opentelemetry.io/collector/extension/zpagesextension v0.158.0
-## explicit; go 1.25.0
+# go.opentelemetry.io/collector/extension/zpagesextension v0.166.0
+## explicit; go 1.26.0
 go.opentelemetry.io/collector/extension/zpagesextension
 go.opentelemetry.io/collector/extension/zpagesextension/internal/metadata
-# go.opentelemetry.io/collector/featuregate v1.64.0
-## explicit; go 1.25.0
+# go.opentelemetry.io/collector/featuregate v1.72.0
+## explicit; go 1.26.0
 go.opentelemetry.io/collector/featuregate
-# go.opentelemetry.io/collector/internal/componentalias v0.158.0
-## explicit; go 1.25.0
+# go.opentelemetry.io/collector/internal/componentalias v0.166.0
+## explicit; go 1.26.0
 go.opentelemetry.io/collector/internal/componentalias
-# go.opentelemetry.io/collector/internal/fanoutconsumer v0.158.0
-## explicit; go 1.25.0
+# go.opentelemetry.io/collector/internal/fanoutconsumer v0.166.0
+## explicit; go 1.26.0
 go.opentelemetry.io/collector/internal/fanoutconsumer
-# go.opentelemetry.io/collector/internal/memorylimiter v0.158.0
-## explicit; go 1.25.0
+# go.opentelemetry.io/collector/internal/memorylimiter v0.166.0
+## explicit; go 1.26.0
 go.opentelemetry.io/collector/internal/memorylimiter
 go.opentelemetry.io/collector/internal/memorylimiter/cgroups
 go.opentelemetry.io/collector/internal/memorylimiter/iruntime
-# go.opentelemetry.io/collector/internal/sharedcomponent v0.158.0
-## explicit; go 1.25.0
+# go.opentelemetry.io/collector/internal/sharedcomponent v0.166.0
+## explicit; go 1.26.0
 go.opentelemetry.io/collector/internal/sharedcomponent
-# go.opentelemetry.io/collector/internal/telemetry v0.158.0
-## explicit; go 1.25.0
+# go.opentelemetry.io/collector/internal/statusutil v0.166.0
+## explicit; go 1.26.0
+go.opentelemetry.io/collector/internal/statusutil
+# go.opentelemetry.io/collector/internal/telemetry v0.166.0
+## explicit; go 1.26.0
 go.opentelemetry.io/collector/internal/telemetry
-# go.opentelemetry.io/collector/otelcol v0.158.0
-## explicit; go 1.25.0
+go.opentelemetry.io/collector/internal/telemetry/queuebatch
+# go.opentelemetry.io/collector/otelcol v0.166.0
+## explicit; go 1.26.0
 go.opentelemetry.io/collector/otelcol
 go.opentelemetry.io/collector/otelcol/internal/configunmarshaler
 go.opentelemetry.io/collector/otelcol/internal/grpclog
-# go.opentelemetry.io/collector/pdata v1.64.0
-## explicit; go 1.25.0
+# go.opentelemetry.io/collector/pdata v1.72.0
+## explicit; go 1.26.0
 go.opentelemetry.io/collector/pdata/internal
 go.opentelemetry.io/collector/pdata/internal/json
 go.opentelemetry.io/collector/pdata/internal/metadata
@@ -2742,56 +2808,57 @@ go.opentelemetry.io/collector/pdata/pmetric
 go.opentelemetry.io/collector/pdata/pmetric/pmetricotlp
 go.opentelemetry.io/collector/pdata/ptrace
 go.opentelemetry.io/collector/pdata/ptrace/ptraceotlp
-# go.opentelemetry.io/collector/pdata/pprofile v0.158.0
-## explicit; go 1.25.0
+# go.opentelemetry.io/collector/pdata/pprofile v0.166.0
+## explicit; go 1.26.0
 go.opentelemetry.io/collector/pdata/pprofile
 go.opentelemetry.io/collector/pdata/pprofile/pprofileotlp
-# go.opentelemetry.io/collector/pdata/testdata v0.158.0
-## explicit; go 1.25.0
+# go.opentelemetry.io/collector/pdata/testdata v0.166.0
+## explicit; go 1.26.0
 go.opentelemetry.io/collector/pdata/testdata
-# go.opentelemetry.io/collector/pdata/xpdata v0.158.0
-## explicit; go 1.25.0
+# go.opentelemetry.io/collector/pdata/xpdata v0.166.0
+## explicit; go 1.26.0
 go.opentelemetry.io/collector/pdata/xpdata
 go.opentelemetry.io/collector/pdata/xpdata/entity
 go.opentelemetry.io/collector/pdata/xpdata/pref
 go.opentelemetry.io/collector/pdata/xpdata/request
-# go.opentelemetry.io/collector/pipeline v1.64.0
-## explicit; go 1.25.0
+go.opentelemetry.io/collector/pdata/xpdata/xhash
+# go.opentelemetry.io/collector/pipeline v1.72.0
+## explicit; go 1.26.0
 go.opentelemetry.io/collector/pipeline
 go.opentelemetry.io/collector/pipeline/internal/globalsignal
-# go.opentelemetry.io/collector/pipeline/xpipeline v0.158.0
-## explicit; go 1.25.0
+# go.opentelemetry.io/collector/pipeline/xpipeline v0.166.0
+## explicit; go 1.26.0
 go.opentelemetry.io/collector/pipeline/xpipeline
-# go.opentelemetry.io/collector/processor v1.64.0
-## explicit; go 1.25.0
+# go.opentelemetry.io/collector/processor v1.72.0
+## explicit; go 1.26.0
 go.opentelemetry.io/collector/processor
 go.opentelemetry.io/collector/processor/internal
-# go.opentelemetry.io/collector/processor/batchprocessor v0.158.0
-## explicit; go 1.25.0
+# go.opentelemetry.io/collector/processor/batchprocessor v0.166.0
+## explicit; go 1.26.0
 go.opentelemetry.io/collector/processor/batchprocessor
 go.opentelemetry.io/collector/processor/batchprocessor/internal/metadata
-# go.opentelemetry.io/collector/processor/memorylimiterprocessor v0.158.0
-## explicit; go 1.25.0
+# go.opentelemetry.io/collector/processor/memorylimiterprocessor v0.166.0
+## explicit; go 1.26.0
 go.opentelemetry.io/collector/processor/memorylimiterprocessor
 go.opentelemetry.io/collector/processor/memorylimiterprocessor/internal/metadata
-# go.opentelemetry.io/collector/processor/processorhelper v0.158.0
-## explicit; go 1.25.0
+# go.opentelemetry.io/collector/processor/processorhelper v0.166.0
+## explicit; go 1.26.0
 go.opentelemetry.io/collector/processor/processorhelper
 go.opentelemetry.io/collector/processor/processorhelper/internal/metadata
-# go.opentelemetry.io/collector/processor/processorhelper/xprocessorhelper v0.158.0
-## explicit; go 1.25.0
+# go.opentelemetry.io/collector/processor/processorhelper/xprocessorhelper v0.166.0
+## explicit; go 1.26.0
 go.opentelemetry.io/collector/processor/processorhelper/xprocessorhelper
-# go.opentelemetry.io/collector/processor/processortest v0.158.0
-## explicit; go 1.25.0
+# go.opentelemetry.io/collector/processor/processortest v0.166.0
+## explicit; go 1.26.0
 go.opentelemetry.io/collector/processor/processortest
-# go.opentelemetry.io/collector/processor/xprocessor v0.158.0
-## explicit; go 1.25.0
+# go.opentelemetry.io/collector/processor/xprocessor v0.166.0
+## explicit; go 1.26.0
 go.opentelemetry.io/collector/processor/xprocessor
-# go.opentelemetry.io/collector/receiver v1.64.0
-## explicit; go 1.25.0
+# go.opentelemetry.io/collector/receiver v1.72.0
+## explicit; go 1.26.0
 go.opentelemetry.io/collector/receiver
-# go.opentelemetry.io/collector/receiver/otlpreceiver v0.158.0
-## explicit; go 1.25.0
+# go.opentelemetry.io/collector/receiver/otlpreceiver v0.166.0
+## explicit; go 1.26.0
 go.opentelemetry.io/collector/receiver/otlpreceiver
 go.opentelemetry.io/collector/receiver/otlpreceiver/internal/errors
 go.opentelemetry.io/collector/receiver/otlpreceiver/internal/logs
@@ -2799,19 +2866,22 @@ go.opentelemetry.io/collector/receiver/otlpreceiver/internal/metadata
 go.opentelemetry.io/collector/receiver/otlpreceiver/internal/metrics
 go.opentelemetry.io/collector/receiver/otlpreceiver/internal/profiles
 go.opentelemetry.io/collector/receiver/otlpreceiver/internal/trace
-# go.opentelemetry.io/collector/receiver/receiverhelper v0.158.0
-## explicit; go 1.25.0
+# go.opentelemetry.io/collector/receiver/receiverhelper v0.166.0
+## explicit; go 1.26.0
 go.opentelemetry.io/collector/receiver/receiverhelper
 go.opentelemetry.io/collector/receiver/receiverhelper/internal
 go.opentelemetry.io/collector/receiver/receiverhelper/internal/metadata
-# go.opentelemetry.io/collector/receiver/receivertest v0.158.0
-## explicit; go 1.25.0
+# go.opentelemetry.io/collector/receiver/receiverhelper/xreceiverhelper v0.166.0
+## explicit; go 1.26.0
+go.opentelemetry.io/collector/receiver/receiverhelper/xreceiverhelper
+# go.opentelemetry.io/collector/receiver/receivertest v0.166.0
+## explicit; go 1.26.0
 go.opentelemetry.io/collector/receiver/receivertest
-# go.opentelemetry.io/collector/receiver/xreceiver v0.158.0
-## explicit; go 1.25.0
+# go.opentelemetry.io/collector/receiver/xreceiver v0.166.0
+## explicit; go 1.26.0
 go.opentelemetry.io/collector/receiver/xreceiver
-# go.opentelemetry.io/collector/service v0.158.0
-## explicit; go 1.25.0
+# go.opentelemetry.io/collector/service v0.166.0
+## explicit; go 1.26.0
 go.opentelemetry.io/collector/service
 go.opentelemetry.io/collector/service/extensions
 go.opentelemetry.io/collector/service/internal/attribute
@@ -2831,54 +2901,124 @@ go.opentelemetry.io/collector/service/pipelines
 go.opentelemetry.io/collector/service/telemetry
 go.opentelemetry.io/collector/service/telemetry/otelconftelemetry
 go.opentelemetry.io/collector/service/telemetry/otelconftelemetry/internal/migration
-# go.opentelemetry.io/collector/service/hostcapabilities v0.158.0
-## explicit; go 1.25.0
+# go.opentelemetry.io/collector/service/hostcapabilities v0.166.0
+## explicit; go 1.26.0
 go.opentelemetry.io/collector/service/hostcapabilities
-# go.opentelemetry.io/contrib/bridges/otelzap v0.19.0
-## explicit; go 1.25.0
+# go.opentelemetry.io/contrib/bridges/otelzap v0.21.0
+## explicit; go 1.26.0
 go.opentelemetry.io/contrib/bridges/otelzap
-# go.opentelemetry.io/contrib/instrumentation/google.golang.org/grpc/otelgrpc v0.69.0
-## explicit; go 1.25.0
+# go.opentelemetry.io/contrib/detectors/akamai v0.0.0-20261106092722-ca27f49bc143
+## explicit; go 1.26.0
+go.opentelemetry.io/contrib/detectors/akamai
+# go.opentelemetry.io/contrib/detectors/alibaba/ecs v0.0.0-20261106092722-ca27f49bc143
+## explicit; go 1.26.0
+go.opentelemetry.io/contrib/detectors/alibaba/ecs
+# go.opentelemetry.io/contrib/detectors/aws/ec2/v2 v2.6.0
+## explicit; go 1.26.0
+go.opentelemetry.io/contrib/detectors/aws/ec2/v2
+# go.opentelemetry.io/contrib/detectors/aws/ecs v1.47.0
+## explicit; go 1.26.0
+go.opentelemetry.io/contrib/detectors/aws/ecs
+# go.opentelemetry.io/contrib/detectors/aws/eks v1.47.0
+## explicit; go 1.26.0
+go.opentelemetry.io/contrib/detectors/aws/eks
+# go.opentelemetry.io/contrib/detectors/aws/elasticbeanstalk v0.19.0
+## explicit; go 1.26.0
+go.opentelemetry.io/contrib/detectors/aws/elasticbeanstalk
+# go.opentelemetry.io/contrib/detectors/azure/azureaks v0.0.0-20261106092722-ca27f49bc143
+## explicit; go 1.26.0
+go.opentelemetry.io/contrib/detectors/azure/azureaks
+# go.opentelemetry.io/contrib/detectors/azure/azureappservice v0.19.0
+## explicit; go 1.26.0
+go.opentelemetry.io/contrib/detectors/azure/azureappservice
+# go.opentelemetry.io/contrib/detectors/azure/azurecontainerapps v0.19.0
+## explicit; go 1.26.0
+go.opentelemetry.io/contrib/detectors/azure/azurecontainerapps
+# go.opentelemetry.io/contrib/detectors/azure/azurefunctions v0.19.0
+## explicit; go 1.26.0
+go.opentelemetry.io/contrib/detectors/azure/azurefunctions
+# go.opentelemetry.io/contrib/detectors/azure/azurevm v0.19.1-0.20261116111143-95d7d47ab65a
+## explicit; go 1.26.0
+go.opentelemetry.io/contrib/detectors/azure/azurevm
+# go.opentelemetry.io/contrib/detectors/consul v0.0.0-20261106092722-ca27f49bc143
+## explicit; go 1.26.0
+go.opentelemetry.io/contrib/detectors/consul
+# go.opentelemetry.io/contrib/detectors/dynatrace v0.0.0-20261106092722-ca27f49bc143
+## explicit; go 1.26.0
+go.opentelemetry.io/contrib/detectors/dynatrace
+# go.opentelemetry.io/contrib/detectors/gcp v1.47.0
+## explicit; go 1.26.0
+go.opentelemetry.io/contrib/detectors/gcp
+go.opentelemetry.io/contrib/detectors/gcp/internal
+# go.opentelemetry.io/contrib/detectors/hetzner v0.19.0
+## explicit; go 1.26.0
+go.opentelemetry.io/contrib/detectors/hetzner
+# go.opentelemetry.io/contrib/detectors/ibmcloud/classic v0.0.0-20261106092722-ca27f49bc143
+## explicit; go 1.26.0
+go.opentelemetry.io/contrib/detectors/ibmcloud/classic
+# go.opentelemetry.io/contrib/detectors/ibmcloud/vpc v0.19.1-0.20261106092722-ca27f49bc143
+## explicit; go 1.26.0
+go.opentelemetry.io/contrib/detectors/ibmcloud/vpc
+# go.opentelemetry.io/contrib/detectors/kubeadm v0.19.0
+## explicit; go 1.26.0
+go.opentelemetry.io/contrib/detectors/kubeadm
+# go.opentelemetry.io/contrib/detectors/openshift v0.19.0
+## explicit; go 1.26.0
+go.opentelemetry.io/contrib/detectors/openshift
+# go.opentelemetry.io/contrib/detectors/openstack/nova v0.0.0-20261106092722-ca27f49bc143
+## explicit; go 1.26.0
+go.opentelemetry.io/contrib/detectors/openstack/nova
+# go.opentelemetry.io/contrib/detectors/scaleway v0.0.0-20261106092722-ca27f49bc143
+## explicit; go 1.26.0
+go.opentelemetry.io/contrib/detectors/scaleway
+# go.opentelemetry.io/contrib/detectors/tencent/cvm v0.0.0-20261123093453-857c9bedc28f
+## explicit; go 1.26.0
+go.opentelemetry.io/contrib/detectors/tencent/cvm
+# go.opentelemetry.io/contrib/detectors/vultr v0.19.0
+## explicit; go 1.26.0
+go.opentelemetry.io/contrib/detectors/vultr
+# go.opentelemetry.io/contrib/instrumentation/google.golang.org/grpc/otelgrpc v0.72.0
+## explicit; go 1.26.0
 go.opentelemetry.io/contrib/instrumentation/google.golang.org/grpc/otelgrpc
 go.opentelemetry.io/contrib/instrumentation/google.golang.org/grpc/otelgrpc/internal
-# go.opentelemetry.io/contrib/instrumentation/net/http/httptrace/otelhttptrace v0.69.0
-## explicit; go 1.25.0
+# go.opentelemetry.io/contrib/instrumentation/net/http/httptrace/otelhttptrace v0.72.0
+## explicit; go 1.26.0
 go.opentelemetry.io/contrib/instrumentation/net/http/httptrace/otelhttptrace
 go.opentelemetry.io/contrib/instrumentation/net/http/httptrace/otelhttptrace/internal/semconv
-# go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp v0.69.0
-## explicit; go 1.25.0
+# go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp v0.72.0
+## explicit; go 1.26.0
 go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp
 go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp/internal/request
 go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp/internal/semconv
-# go.opentelemetry.io/contrib/otelconf v0.24.0
-## explicit; go 1.25.0
+# go.opentelemetry.io/contrib/otelconf v0.27.0
+## explicit; go 1.26.0
 go.opentelemetry.io/contrib/otelconf/internal/kv
 go.opentelemetry.io/contrib/otelconf/internal/provider
 go.opentelemetry.io/contrib/otelconf/internal/tls
 go.opentelemetry.io/contrib/otelconf/v0.2.0
 go.opentelemetry.io/contrib/otelconf/v0.3.0
 go.opentelemetry.io/contrib/otelconf/x
-# go.opentelemetry.io/contrib/propagators/autoprop v0.69.0
-## explicit; go 1.25.0
+# go.opentelemetry.io/contrib/propagators/autoprop v0.72.0
+## explicit; go 1.26.0
 go.opentelemetry.io/contrib/propagators/autoprop
-# go.opentelemetry.io/contrib/propagators/aws v1.44.0
-## explicit; go 1.25.0
+# go.opentelemetry.io/contrib/propagators/aws v1.47.0
+## explicit; go 1.26.0
 go.opentelemetry.io/contrib/propagators/aws/xray
-# go.opentelemetry.io/contrib/propagators/b3 v1.44.0
-## explicit; go 1.25.0
+# go.opentelemetry.io/contrib/propagators/b3 v1.47.0
+## explicit; go 1.26.0
 go.opentelemetry.io/contrib/propagators/b3
-# go.opentelemetry.io/contrib/propagators/jaeger v1.44.0
-## explicit; go 1.25.0
+# go.opentelemetry.io/contrib/propagators/jaeger v1.47.0
+## explicit; go 1.26.0
 go.opentelemetry.io/contrib/propagators/jaeger
-# go.opentelemetry.io/contrib/propagators/ot v1.44.0
-## explicit; go 1.25.0
+# go.opentelemetry.io/contrib/propagators/ot v1.47.0
+## explicit; go 1.26.0
 go.opentelemetry.io/contrib/propagators/ot
-# go.opentelemetry.io/contrib/zpages v0.69.0
-## explicit; go 1.25.0
+# go.opentelemetry.io/contrib/zpages v0.72.0
+## explicit; go 1.26.0
 go.opentelemetry.io/contrib/zpages
 go.opentelemetry.io/contrib/zpages/internal
-# go.opentelemetry.io/otel v1.44.1-0.20260622141720-fbe3d073ba93
-## explicit; go 1.25.0
+# go.opentelemetry.io/otel v1.47.1-0.20261112115731-9f099277e0af
+## explicit; go 1.26.0
 go.opentelemetry.io/otel
 go.opentelemetry.io/otel/attribute
 go.opentelemetry.io/otel/attribute/internal
@@ -2889,6 +3029,7 @@ go.opentelemetry.io/otel/internal/baggage
 go.opentelemetry.io/otel/internal/errorhandler
 go.opentelemetry.io/otel/internal/global
 go.opentelemetry.io/otel/propagation
+go.opentelemetry.io/otel/propagation/internal/hextable
 go.opentelemetry.io/otel/semconv/internal
 go.opentelemetry.io/otel/semconv/internal/metricpool
 go.opentelemetry.io/otel/semconv/v1.12.0
@@ -2900,36 +3041,38 @@ go.opentelemetry.io/otel/semconv/v1.25.0
 go.opentelemetry.io/otel/semconv/v1.26.0
 go.opentelemetry.io/otel/semconv/v1.27.0
 go.opentelemetry.io/otel/semconv/v1.28.0
+go.opentelemetry.io/otel/semconv/v1.30.0
 go.opentelemetry.io/otel/semconv/v1.37.0
 go.opentelemetry.io/otel/semconv/v1.37.0/rpcconv
 go.opentelemetry.io/otel/semconv/v1.38.0
 go.opentelemetry.io/otel/semconv/v1.40.0
-go.opentelemetry.io/otel/semconv/v1.41.0
-go.opentelemetry.io/otel/semconv/v1.41.0/httpconv
-go.opentelemetry.io/otel/semconv/v1.41.0/otelconv
-go.opentelemetry.io/otel/semconv/v1.41.0/rpcconv
-go.opentelemetry.io/otel/semconv/v1.42.0
-go.opentelemetry.io/otel/semconv/v1.42.0/otelconv
+go.opentelemetry.io/otel/semconv/v1.43.0
+go.opentelemetry.io/otel/semconv/v1.43.0/httpconv
+go.opentelemetry.io/otel/semconv/v1.43.0/otelconv
+go.opentelemetry.io/otel/semconv/v1.43.0/rpcconv
+go.opentelemetry.io/otel/semconv/v1.44.0
+go.opentelemetry.io/otel/semconv/v1.44.0/otelconv
+go.opentelemetry.io/otel/semconv/v1.45.0
 go.opentelemetry.io/otel/semconv/v1.5.0
 go.opentelemetry.io/otel/semconv/v1.6.1
-# go.opentelemetry.io/otel/exporters/otlp/otlplog/otlploggrpc v0.20.0
-## explicit; go 1.25.0
+# go.opentelemetry.io/otel/exporters/otlp/otlplog/otlploggrpc v0.23.0
+## explicit; go 1.26.0
 go.opentelemetry.io/otel/exporters/otlp/otlplog/otlploggrpc
 go.opentelemetry.io/otel/exporters/otlp/otlplog/otlploggrpc/internal
 go.opentelemetry.io/otel/exporters/otlp/otlplog/otlploggrpc/internal/observ
 go.opentelemetry.io/otel/exporters/otlp/otlplog/otlploggrpc/internal/retry
 go.opentelemetry.io/otel/exporters/otlp/otlplog/otlploggrpc/internal/transform
 go.opentelemetry.io/otel/exporters/otlp/otlplog/otlploggrpc/internal/x
-# go.opentelemetry.io/otel/exporters/otlp/otlplog/otlploghttp v0.20.0
-## explicit; go 1.25.0
+# go.opentelemetry.io/otel/exporters/otlp/otlplog/otlploghttp v0.23.0
+## explicit; go 1.26.0
 go.opentelemetry.io/otel/exporters/otlp/otlplog/otlploghttp
 go.opentelemetry.io/otel/exporters/otlp/otlplog/otlploghttp/internal
 go.opentelemetry.io/otel/exporters/otlp/otlplog/otlploghttp/internal/observ
 go.opentelemetry.io/otel/exporters/otlp/otlplog/otlploghttp/internal/retry
 go.opentelemetry.io/otel/exporters/otlp/otlplog/otlploghttp/internal/transform
 go.opentelemetry.io/otel/exporters/otlp/otlplog/otlploghttp/internal/x
-# go.opentelemetry.io/otel/exporters/otlp/otlpmetric/otlpmetricgrpc v1.44.0
-## explicit; go 1.25.0
+# go.opentelemetry.io/otel/exporters/otlp/otlpmetric/otlpmetricgrpc v1.47.0
+## explicit; go 1.26.0
 go.opentelemetry.io/otel/exporters/otlp/otlpmetric/otlpmetricgrpc
 go.opentelemetry.io/otel/exporters/otlp/otlpmetric/otlpmetricgrpc/internal
 go.opentelemetry.io/otel/exporters/otlp/otlpmetric/otlpmetricgrpc/internal/counter
@@ -2939,8 +3082,8 @@ go.opentelemetry.io/otel/exporters/otlp/otlpmetric/otlpmetricgrpc/internal/oconf
 go.opentelemetry.io/otel/exporters/otlp/otlpmetric/otlpmetricgrpc/internal/retry
 go.opentelemetry.io/otel/exporters/otlp/otlpmetric/otlpmetricgrpc/internal/transform
 go.opentelemetry.io/otel/exporters/otlp/otlpmetric/otlpmetricgrpc/internal/x
-# go.opentelemetry.io/otel/exporters/otlp/otlpmetric/otlpmetrichttp v1.44.0
-## explicit; go 1.25.0
+# go.opentelemetry.io/otel/exporters/otlp/otlpmetric/otlpmetrichttp v1.47.0
+## explicit; go 1.26.0
 go.opentelemetry.io/otel/exporters/otlp/otlpmetric/otlpmetrichttp
 go.opentelemetry.io/otel/exporters/otlp/otlpmetric/otlpmetrichttp/internal
 go.opentelemetry.io/otel/exporters/otlp/otlpmetric/otlpmetrichttp/internal/counter
@@ -2950,12 +3093,12 @@ go.opentelemetry.io/otel/exporters/otlp/otlpmetric/otlpmetrichttp/internal/oconf
 go.opentelemetry.io/otel/exporters/otlp/otlpmetric/otlpmetrichttp/internal/retry
 go.opentelemetry.io/otel/exporters/otlp/otlpmetric/otlpmetrichttp/internal/transform
 go.opentelemetry.io/otel/exporters/otlp/otlpmetric/otlpmetrichttp/internal/x
-# go.opentelemetry.io/otel/exporters/otlp/otlptrace v1.44.0
-## explicit; go 1.25.0
+# go.opentelemetry.io/otel/exporters/otlp/otlptrace v1.47.0
+## explicit; go 1.26.0
 go.opentelemetry.io/otel/exporters/otlp/otlptrace
 go.opentelemetry.io/otel/exporters/otlp/otlptrace/internal/tracetransform
-# go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc v1.44.0
-## explicit; go 1.25.0
+# go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc v1.47.0
+## explicit; go 1.26.0
 go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc
 go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc/internal
 go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc/internal/counter
@@ -2964,90 +3107,92 @@ go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc/internal/observ
 go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc/internal/otlpconfig
 go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc/internal/retry
 go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc/internal/x
-# go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracehttp v1.44.0
-## explicit; go 1.25.0
+# go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracehttp v1.47.0
+## explicit; go 1.26.0
 go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracehttp
 go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracehttp/internal
 go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracehttp/internal/counter
 go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracehttp/internal/envconfig
 go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracehttp/internal/observ
 go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracehttp/internal/otlpconfig
+go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracehttp/internal/otlpjson
 go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracehttp/internal/retry
 go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracehttp/internal/x
-# go.opentelemetry.io/otel/exporters/prometheus v0.66.0
-## explicit; go 1.25.0
+# go.opentelemetry.io/otel/exporters/prometheus v0.69.0
+## explicit; go 1.26.0
 go.opentelemetry.io/otel/exporters/prometheus
 go.opentelemetry.io/otel/exporters/prometheus/internal
 go.opentelemetry.io/otel/exporters/prometheus/internal/counter
 go.opentelemetry.io/otel/exporters/prometheus/internal/observ
 go.opentelemetry.io/otel/exporters/prometheus/internal/x
-# go.opentelemetry.io/otel/exporters/stdout/stdoutlog v0.20.0
-## explicit; go 1.25.0
+# go.opentelemetry.io/otel/exporters/stdout/stdoutlog v0.23.0
+## explicit; go 1.26.0
 go.opentelemetry.io/otel/exporters/stdout/stdoutlog
 go.opentelemetry.io/otel/exporters/stdout/stdoutlog/internal
 go.opentelemetry.io/otel/exporters/stdout/stdoutlog/internal/counter
 go.opentelemetry.io/otel/exporters/stdout/stdoutlog/internal/observ
 go.opentelemetry.io/otel/exporters/stdout/stdoutlog/internal/x
-# go.opentelemetry.io/otel/exporters/stdout/stdoutmetric v1.44.0
-## explicit; go 1.25.0
+# go.opentelemetry.io/otel/exporters/stdout/stdoutmetric v1.47.0
+## explicit; go 1.26.0
 go.opentelemetry.io/otel/exporters/stdout/stdoutmetric
 go.opentelemetry.io/otel/exporters/stdout/stdoutmetric/internal
 go.opentelemetry.io/otel/exporters/stdout/stdoutmetric/internal/counter
 go.opentelemetry.io/otel/exporters/stdout/stdoutmetric/internal/observ
 go.opentelemetry.io/otel/exporters/stdout/stdoutmetric/internal/x
-# go.opentelemetry.io/otel/exporters/stdout/stdouttrace v1.44.0
-## explicit; go 1.25.0
+# go.opentelemetry.io/otel/exporters/stdout/stdouttrace v1.47.0
+## explicit; go 1.26.0
 go.opentelemetry.io/otel/exporters/stdout/stdouttrace
 go.opentelemetry.io/otel/exporters/stdout/stdouttrace/internal
 go.opentelemetry.io/otel/exporters/stdout/stdouttrace/internal/counter
 go.opentelemetry.io/otel/exporters/stdout/stdouttrace/internal/observ
 go.opentelemetry.io/otel/exporters/stdout/stdouttrace/internal/x
-# go.opentelemetry.io/otel/log v0.20.0
-## explicit; go 1.25.0
+# go.opentelemetry.io/otel/log v1.47.0
+## explicit; go 1.26.0
 go.opentelemetry.io/otel/log
 go.opentelemetry.io/otel/log/embedded
-go.opentelemetry.io/otel/log/global
-go.opentelemetry.io/otel/log/internal/global
 go.opentelemetry.io/otel/log/noop
-# go.opentelemetry.io/otel/metric v1.44.1-0.20260622141720-fbe3d073ba93
-## explicit; go 1.25.0
+# go.opentelemetry.io/otel/metric v1.47.1-0.20261112115731-9f099277e0af
+## explicit; go 1.26.0
 go.opentelemetry.io/otel/metric
 go.opentelemetry.io/otel/metric/embedded
 go.opentelemetry.io/otel/metric/noop
-# go.opentelemetry.io/otel/sdk v1.44.0
-## explicit; go 1.25.0
+# go.opentelemetry.io/otel/sdk v1.47.1-0.20261112115731-9f099277e0af
+## explicit; go 1.26.0
 go.opentelemetry.io/otel/sdk
 go.opentelemetry.io/otel/sdk/instrumentation
+go.opentelemetry.io/otel/sdk/internal/attrnorm
 go.opentelemetry.io/otel/sdk/internal/x
 go.opentelemetry.io/otel/sdk/resource
 go.opentelemetry.io/otel/sdk/trace
 go.opentelemetry.io/otel/sdk/trace/internal/env
 go.opentelemetry.io/otel/sdk/trace/internal/observ
 go.opentelemetry.io/otel/sdk/trace/tracetest
-# go.opentelemetry.io/otel/sdk/log v0.20.0
-## explicit; go 1.25.0
+# go.opentelemetry.io/otel/sdk/log v1.47.0
+## explicit; go 1.26.0
 go.opentelemetry.io/otel/sdk/log
+go.opentelemetry.io/otel/sdk/log/internal/attrnorm
+go.opentelemetry.io/otel/sdk/log/internal/counter
 go.opentelemetry.io/otel/sdk/log/internal/observ
 go.opentelemetry.io/otel/sdk/log/internal/x
-# go.opentelemetry.io/otel/sdk/metric v1.44.1-0.20260622141720-fbe3d073ba93
-## explicit; go 1.25.0
+# go.opentelemetry.io/otel/sdk/metric v1.47.1-0.20261112115731-9f099277e0af
+## explicit; go 1.26.0
 go.opentelemetry.io/otel/sdk/metric
 go.opentelemetry.io/otel/sdk/metric/exemplar
 go.opentelemetry.io/otel/sdk/metric/internal
 go.opentelemetry.io/otel/sdk/metric/internal/aggregate
-go.opentelemetry.io/otel/sdk/metric/internal/attrdedup
+go.opentelemetry.io/otel/sdk/metric/internal/attrnorm
+go.opentelemetry.io/otel/sdk/metric/internal/finish
 go.opentelemetry.io/otel/sdk/metric/internal/observ
 go.opentelemetry.io/otel/sdk/metric/internal/reservoir
-go.opentelemetry.io/otel/sdk/metric/internal/x
 go.opentelemetry.io/otel/sdk/metric/metricdata
-# go.opentelemetry.io/otel/trace v1.44.1-0.20260622141720-fbe3d073ba93
-## explicit; go 1.25.0
+# go.opentelemetry.io/otel/trace v1.47.1-0.20261112115731-9f099277e0af
+## explicit; go 1.26.0
 go.opentelemetry.io/otel/trace
 go.opentelemetry.io/otel/trace/embedded
 go.opentelemetry.io/otel/trace/internal/telemetry
 go.opentelemetry.io/otel/trace/noop
-# go.opentelemetry.io/proto/otlp v1.10.0
-## explicit; go 1.24.0
+# go.opentelemetry.io/proto/otlp v1.11.1
+## explicit; go 1.26.0
 go.opentelemetry.io/proto/otlp/collector/logs/v1
 go.opentelemetry.io/proto/otlp/collector/metrics/v1
 go.opentelemetry.io/proto/otlp/collector/trace/v1
@@ -3056,7 +3201,7 @@ go.opentelemetry.io/proto/otlp/logs/v1
 go.opentelemetry.io/proto/otlp/metrics/v1
 go.opentelemetry.io/proto/otlp/resource/v1
 go.opentelemetry.io/proto/otlp/trace/v1
-# go.uber.org/atomic v1.11.0
+# go.uber.org/atomic v1.12.0
 ## explicit; go 1.18
 go.uber.org/atomic
 # go.uber.org/dig v1.19.0
@@ -3081,6 +3226,9 @@ go.uber.org/fx/internal/testutil
 ## explicit; go 1.20
 go.uber.org/goleak
 go.uber.org/goleak/internal/stack
+# go.uber.org/mock v0.6.0
+## explicit; go 1.23.0
+go.uber.org/mock/gomock
 # go.uber.org/multierr v1.11.0
 ## explicit; go 1.19
 go.uber.org/multierr
@@ -3099,18 +3247,13 @@ go.uber.org/zap/zapgrpc
 # go.uber.org/zap/exp v0.3.0
 ## explicit; go 1.19
 go.uber.org/zap/exp/zapslog
-# go.yaml.in/yaml/v2 v2.4.4
+# go.yaml.in/yaml/v2 v2.4.5
 ## explicit; go 1.15
 go.yaml.in/yaml/v2
-# go.yaml.in/yaml/v3 v3.0.5
+# go.yaml.in/yaml/v3 v3.0.6
 ## explicit; go 1.16
 go.yaml.in/yaml/v3
-# go.yaml.in/yaml/v4 v4.0.0-rc.6
-## explicit; go 1.18
-go.yaml.in/yaml/v4
-go.yaml.in/yaml/v4/internal/libyaml
-go.yaml.in/yaml/v4/plugin/limit
-# golang.org/x/crypto v0.58.0
+# golang.org/x/crypto v0.59.0
 ## explicit; go 1.26.0
 golang.org/x/crypto/bcrypt
 golang.org/x/crypto/blowfish
@@ -3125,15 +3268,13 @@ golang.org/x/crypto/md4
 golang.org/x/crypto/pbkdf2
 golang.org/x/crypto/pkcs12
 golang.org/x/crypto/pkcs12/internal/rc2
-# golang.org/x/exp v0.0.0-20260527015227-08cc5374adb3
-## explicit; go 1.25.0
+golang.org/x/crypto/scrypt
+# golang.org/x/exp v0.0.0-20261014143641-f0251eb4aa3e
+## explicit; go 1.26.0
 golang.org/x/exp/constraints
 golang.org/x/exp/maps
 golang.org/x/exp/slices
-# golang.org/x/mod v0.41.0
-## explicit; go 1.26.0
-golang.org/x/mod/semver
-# golang.org/x/net v0.62.0
+# golang.org/x/net v0.63.0
 ## explicit; go 1.26.0
 golang.org/x/net/bpf
 golang.org/x/net/html
@@ -3156,8 +3297,8 @@ golang.org/x/net/netutil
 golang.org/x/net/proxy
 golang.org/x/net/publicsuffix
 golang.org/x/net/trace
-# golang.org/x/oauth2 v0.36.0
-## explicit; go 1.25.0
+# golang.org/x/oauth2 v0.38.0
+## explicit; go 1.26.0
 golang.org/x/oauth2
 golang.org/x/oauth2/authhandler
 golang.org/x/oauth2/clientcredentials
@@ -3169,12 +3310,12 @@ golang.org/x/oauth2/google/internal/stsexchange
 golang.org/x/oauth2/internal
 golang.org/x/oauth2/jws
 golang.org/x/oauth2/jwt
-# golang.org/x/sync v0.24.0
+# golang.org/x/sync v0.25.0
 ## explicit; go 1.26.0
 golang.org/x/sync/errgroup
 golang.org/x/sync/semaphore
 golang.org/x/sync/singleflight
-# golang.org/x/sys v0.49.0
+# golang.org/x/sys v0.50.0
 ## explicit; go 1.26.0
 golang.org/x/sys/cpu
 golang.org/x/sys/plan9
@@ -3184,12 +3325,13 @@ golang.org/x/sys/windows/registry
 golang.org/x/sys/windows/svc
 golang.org/x/sys/windows/svc/eventlog
 golang.org/x/sys/windows/svc/mgr
-# golang.org/x/term v0.47.0
+# golang.org/x/term v0.48.0
 ## explicit; go 1.26.0
 golang.org/x/term
-# golang.org/x/text v0.43.0
+# golang.org/x/text v0.44.0
 ## explicit; go 1.26.0
 golang.org/x/text/cases
+golang.org/x/text/currency
 golang.org/x/text/encoding
 golang.org/x/text/encoding/charmap
 golang.org/x/text/encoding/htmlindex
@@ -3202,8 +3344,11 @@ golang.org/x/text/encoding/simplifiedchinese
 golang.org/x/text/encoding/traditionalchinese
 golang.org/x/text/encoding/unicode
 golang.org/x/text/internal
+golang.org/x/text/internal/format
 golang.org/x/text/internal/language
 golang.org/x/text/internal/language/compact
+golang.org/x/text/internal/number
+golang.org/x/text/internal/stringset
 golang.org/x/text/internal/tag
 golang.org/x/text/internal/utf8internal
 golang.org/x/text/language
@@ -3212,28 +3357,9 @@ golang.org/x/text/secure/bidirule
 golang.org/x/text/transform
 golang.org/x/text/unicode/bidi
 golang.org/x/text/unicode/norm
-# golang.org/x/time v0.15.0
-## explicit; go 1.25.0
-golang.org/x/time/rate
-# golang.org/x/tools v0.51.0
+# golang.org/x/time v0.16.0
 ## explicit; go 1.26.0
-golang.org/x/tools/go/ast/edge
-golang.org/x/tools/go/ast/inspector
-golang.org/x/tools/go/gcexportdata
-golang.org/x/tools/go/packages
-golang.org/x/tools/go/types/objectpath
-golang.org/x/tools/internal/event
-golang.org/x/tools/internal/event/core
-golang.org/x/tools/internal/event/keys
-golang.org/x/tools/internal/event/label
-golang.org/x/tools/internal/gcimporter
-golang.org/x/tools/internal/gocommand
-golang.org/x/tools/internal/moremaps
-golang.org/x/tools/internal/packagesinternal
-golang.org/x/tools/internal/pkgbits
-golang.org/x/tools/internal/stdlib
-golang.org/x/tools/internal/typesinternal
-golang.org/x/tools/internal/versions
+golang.org/x/time/rate
 # gonum.org/v1/gonum v0.17.0
 ## explicit; go 1.24.0
 gonum.org/v1/gonum/blas
@@ -3272,8 +3398,8 @@ gonum.org/v1/gonum/lapack/lapack64
 gonum.org/v1/gonum/mat
 gonum.org/v1/gonum/optimize/convex/lp
 gonum.org/v1/gonum/stat
-# google.golang.org/api v0.278.0
-## explicit; go 1.25.0
+# google.golang.org/api v0.305.0
+## explicit; go 1.26.0
 google.golang.org/api/compute/v1
 google.golang.org/api/googleapi
 google.golang.org/api/googleapi/transport
@@ -3287,21 +3413,21 @@ google.golang.org/api/iterator
 google.golang.org/api/option
 google.golang.org/api/option/internaloption
 google.golang.org/api/transport/http
-# google.golang.org/genproto v0.0.0-20260319201613-d00831a3d3e7
-## explicit; go 1.25.0
+# google.golang.org/genproto v0.0.0-20261012220534-4341edf3f941
+## explicit; go 1.26.0
 google.golang.org/genproto/googleapis/cloud/extendedops
-# google.golang.org/genproto/googleapis/api v0.0.0-20260615183401-62b3387ff324
-## explicit; go 1.25.0
+# google.golang.org/genproto/googleapis/api v0.0.0-20261019180522-ce908d29299b
+## explicit; go 1.26.0
 google.golang.org/genproto/googleapis/api
 google.golang.org/genproto/googleapis/api/annotations
 google.golang.org/genproto/googleapis/api/httpbody
-# google.golang.org/genproto/googleapis/rpc v0.0.0-20260618152121-87f3d3e198d3
-## explicit; go 1.25.0
+# google.golang.org/genproto/googleapis/rpc v0.0.0-20261019180522-ce908d29299b
+## explicit; go 1.26.0
 google.golang.org/genproto/googleapis/rpc/code
 google.golang.org/genproto/googleapis/rpc/errdetails
 google.golang.org/genproto/googleapis/rpc/status
-# google.golang.org/grpc v1.83.2
-## explicit; go 1.25.0
+# google.golang.org/grpc v1.85.0
+## explicit; go 1.26.0
 google.golang.org/grpc
 google.golang.org/grpc/attributes
 google.golang.org/grpc/backoff
@@ -3368,7 +3494,7 @@ google.golang.org/grpc/serviceconfig
 google.golang.org/grpc/stats
 google.golang.org/grpc/status
 google.golang.org/grpc/tap
-# google.golang.org/protobuf v1.36.12-0.20260116114154-8c4c4ae446ca
+# google.golang.org/protobuf v1.36.12
 ## explicit; go 1.23
 google.golang.org/protobuf/encoding/protodelim
 google.golang.org/protobuf/encoding/protojson
@@ -3430,13 +3556,12 @@ gopkg.in/yaml.v2
 # gopkg.in/yaml.v3 v3.0.1
 ## explicit
 gopkg.in/yaml.v3
-# k8s.io/api v0.35.4
-## explicit; go 1.25.0
+# k8s.io/api v0.37.2
+## explicit; go 1.26.0
 k8s.io/api/admissionregistration/v1
 k8s.io/api/admissionregistration/v1alpha1
 k8s.io/api/admissionregistration/v1beta1
 k8s.io/api/apidiscovery/v2
-k8s.io/api/apidiscovery/v2beta1
 k8s.io/api/apiserverinternal/v1alpha1
 k8s.io/api/apps/v1
 k8s.io/api/apps/v1beta1
@@ -3448,8 +3573,6 @@ k8s.io/api/authorization/v1
 k8s.io/api/authorization/v1beta1
 k8s.io/api/autoscaling/v1
 k8s.io/api/autoscaling/v2
-k8s.io/api/autoscaling/v2beta1
-k8s.io/api/autoscaling/v2beta2
 k8s.io/api/batch/v1
 k8s.io/api/batch/v1beta1
 k8s.io/api/certificates/v1
@@ -3468,6 +3591,7 @@ k8s.io/api/flowcontrol/v1
 k8s.io/api/flowcontrol/v1beta1
 k8s.io/api/flowcontrol/v1beta2
 k8s.io/api/flowcontrol/v1beta3
+k8s.io/api/lifecycle/v1alpha1
 k8s.io/api/networking/v1
 k8s.io/api/networking/v1beta1
 k8s.io/api/node/v1
@@ -3483,14 +3607,15 @@ k8s.io/api/resource/v1alpha3
 k8s.io/api/resource/v1beta1
 k8s.io/api/resource/v1beta2
 k8s.io/api/scheduling/v1
-k8s.io/api/scheduling/v1alpha1
+k8s.io/api/scheduling/v1alpha3
 k8s.io/api/scheduling/v1beta1
 k8s.io/api/storage/v1
 k8s.io/api/storage/v1alpha1
 k8s.io/api/storage/v1beta1
+k8s.io/api/storagemigration/v1
 k8s.io/api/storagemigration/v1beta1
-# k8s.io/apimachinery v0.35.6
-## explicit; go 1.25.0
+# k8s.io/apimachinery v0.37.2
+## explicit; go 1.26.0
 k8s.io/apimachinery/pkg/api/equality
 k8s.io/apimachinery/pkg/api/errors
 k8s.io/apimachinery/pkg/api/meta
@@ -3528,7 +3653,6 @@ k8s.io/apimachinery/pkg/selection
 k8s.io/apimachinery/pkg/types
 k8s.io/apimachinery/pkg/util/cache
 k8s.io/apimachinery/pkg/util/diff
-k8s.io/apimachinery/pkg/util/dump
 k8s.io/apimachinery/pkg/util/errors
 k8s.io/apimachinery/pkg/util/framer
 k8s.io/apimachinery/pkg/util/intstr
@@ -3550,8 +3674,8 @@ k8s.io/apimachinery/pkg/version
 k8s.io/apimachinery/pkg/watch
 k8s.io/apimachinery/third_party/forked/golang/json
 k8s.io/apimachinery/third_party/forked/golang/reflect
-# k8s.io/client-go v0.35.4
-## explicit; go 1.25.0
+# k8s.io/client-go v0.37.2
+## explicit; go 1.26.0
 k8s.io/client-go/applyconfigurations/admissionregistration/v1
 k8s.io/client-go/applyconfigurations/admissionregistration/v1alpha1
 k8s.io/client-go/applyconfigurations/admissionregistration/v1beta1
@@ -3561,8 +3685,6 @@ k8s.io/client-go/applyconfigurations/apps/v1beta1
 k8s.io/client-go/applyconfigurations/apps/v1beta2
 k8s.io/client-go/applyconfigurations/autoscaling/v1
 k8s.io/client-go/applyconfigurations/autoscaling/v2
-k8s.io/client-go/applyconfigurations/autoscaling/v2beta1
-k8s.io/client-go/applyconfigurations/autoscaling/v2beta2
 k8s.io/client-go/applyconfigurations/batch/v1
 k8s.io/client-go/applyconfigurations/batch/v1beta1
 k8s.io/client-go/applyconfigurations/certificates/v1
@@ -3582,6 +3704,7 @@ k8s.io/client-go/applyconfigurations/flowcontrol/v1beta1
 k8s.io/client-go/applyconfigurations/flowcontrol/v1beta2
 k8s.io/client-go/applyconfigurations/flowcontrol/v1beta3
 k8s.io/client-go/applyconfigurations/internal
+k8s.io/client-go/applyconfigurations/lifecycle/v1alpha1
 k8s.io/client-go/applyconfigurations/meta/v1
 k8s.io/client-go/applyconfigurations/networking/v1
 k8s.io/client-go/applyconfigurations/networking/v1beta1
@@ -3598,11 +3721,12 @@ k8s.io/client-go/applyconfigurations/resource/v1alpha3
 k8s.io/client-go/applyconfigurations/resource/v1beta1
 k8s.io/client-go/applyconfigurations/resource/v1beta2
 k8s.io/client-go/applyconfigurations/scheduling/v1
-k8s.io/client-go/applyconfigurations/scheduling/v1alpha1
+k8s.io/client-go/applyconfigurations/scheduling/v1alpha3
 k8s.io/client-go/applyconfigurations/scheduling/v1beta1
 k8s.io/client-go/applyconfigurations/storage/v1
 k8s.io/client-go/applyconfigurations/storage/v1alpha1
 k8s.io/client-go/applyconfigurations/storage/v1beta1
+k8s.io/client-go/applyconfigurations/storagemigration/v1
 k8s.io/client-go/applyconfigurations/storagemigration/v1beta1
 k8s.io/client-go/discovery
 k8s.io/client-go/dynamic
@@ -3622,8 +3746,6 @@ k8s.io/client-go/informers/apps/v1beta2
 k8s.io/client-go/informers/autoscaling
 k8s.io/client-go/informers/autoscaling/v1
 k8s.io/client-go/informers/autoscaling/v2
-k8s.io/client-go/informers/autoscaling/v2beta1
-k8s.io/client-go/informers/autoscaling/v2beta2
 k8s.io/client-go/informers/batch
 k8s.io/client-go/informers/batch/v1
 k8s.io/client-go/informers/batch/v1beta1
@@ -3651,6 +3773,8 @@ k8s.io/client-go/informers/flowcontrol/v1beta1
 k8s.io/client-go/informers/flowcontrol/v1beta2
 k8s.io/client-go/informers/flowcontrol/v1beta3
 k8s.io/client-go/informers/internalinterfaces
+k8s.io/client-go/informers/lifecycle
+k8s.io/client-go/informers/lifecycle/v1alpha1
 k8s.io/client-go/informers/networking
 k8s.io/client-go/informers/networking/v1
 k8s.io/client-go/informers/networking/v1beta1
@@ -3672,13 +3796,14 @@ k8s.io/client-go/informers/resource/v1beta1
 k8s.io/client-go/informers/resource/v1beta2
 k8s.io/client-go/informers/scheduling
 k8s.io/client-go/informers/scheduling/v1
-k8s.io/client-go/informers/scheduling/v1alpha1
+k8s.io/client-go/informers/scheduling/v1alpha3
 k8s.io/client-go/informers/scheduling/v1beta1
 k8s.io/client-go/informers/storage
 k8s.io/client-go/informers/storage/v1
 k8s.io/client-go/informers/storage/v1alpha1
 k8s.io/client-go/informers/storage/v1beta1
 k8s.io/client-go/informers/storagemigration
+k8s.io/client-go/informers/storagemigration/v1
 k8s.io/client-go/informers/storagemigration/v1beta1
 k8s.io/client-go/kubernetes
 k8s.io/client-go/kubernetes/scheme
@@ -3696,8 +3821,6 @@ k8s.io/client-go/kubernetes/typed/authorization/v1
 k8s.io/client-go/kubernetes/typed/authorization/v1beta1
 k8s.io/client-go/kubernetes/typed/autoscaling/v1
 k8s.io/client-go/kubernetes/typed/autoscaling/v2
-k8s.io/client-go/kubernetes/typed/autoscaling/v2beta1
-k8s.io/client-go/kubernetes/typed/autoscaling/v2beta2
 k8s.io/client-go/kubernetes/typed/batch/v1
 k8s.io/client-go/kubernetes/typed/batch/v1beta1
 k8s.io/client-go/kubernetes/typed/certificates/v1
@@ -3716,6 +3839,7 @@ k8s.io/client-go/kubernetes/typed/flowcontrol/v1
 k8s.io/client-go/kubernetes/typed/flowcontrol/v1beta1
 k8s.io/client-go/kubernetes/typed/flowcontrol/v1beta2
 k8s.io/client-go/kubernetes/typed/flowcontrol/v1beta3
+k8s.io/client-go/kubernetes/typed/lifecycle/v1alpha1
 k8s.io/client-go/kubernetes/typed/networking/v1
 k8s.io/client-go/kubernetes/typed/networking/v1beta1
 k8s.io/client-go/kubernetes/typed/node/v1
@@ -3731,11 +3855,12 @@ k8s.io/client-go/kubernetes/typed/resource/v1alpha3
 k8s.io/client-go/kubernetes/typed/resource/v1beta1
 k8s.io/client-go/kubernetes/typed/resource/v1beta2
 k8s.io/client-go/kubernetes/typed/scheduling/v1
-k8s.io/client-go/kubernetes/typed/scheduling/v1alpha1
+k8s.io/client-go/kubernetes/typed/scheduling/v1alpha3
 k8s.io/client-go/kubernetes/typed/scheduling/v1beta1
 k8s.io/client-go/kubernetes/typed/storage/v1
 k8s.io/client-go/kubernetes/typed/storage/v1alpha1
 k8s.io/client-go/kubernetes/typed/storage/v1beta1
+k8s.io/client-go/kubernetes/typed/storagemigration/v1
 k8s.io/client-go/kubernetes/typed/storagemigration/v1beta1
 k8s.io/client-go/listers
 k8s.io/client-go/listers/admissionregistration/v1
@@ -3747,8 +3872,6 @@ k8s.io/client-go/listers/apps/v1beta1
 k8s.io/client-go/listers/apps/v1beta2
 k8s.io/client-go/listers/autoscaling/v1
 k8s.io/client-go/listers/autoscaling/v2
-k8s.io/client-go/listers/autoscaling/v2beta1
-k8s.io/client-go/listers/autoscaling/v2beta2
 k8s.io/client-go/listers/batch/v1
 k8s.io/client-go/listers/batch/v1beta1
 k8s.io/client-go/listers/certificates/v1
@@ -3767,6 +3890,7 @@ k8s.io/client-go/listers/flowcontrol/v1
 k8s.io/client-go/listers/flowcontrol/v1beta1
 k8s.io/client-go/listers/flowcontrol/v1beta2
 k8s.io/client-go/listers/flowcontrol/v1beta3
+k8s.io/client-go/listers/lifecycle/v1alpha1
 k8s.io/client-go/listers/networking/v1
 k8s.io/client-go/listers/networking/v1beta1
 k8s.io/client-go/listers/node/v1
@@ -3782,11 +3906,12 @@ k8s.io/client-go/listers/resource/v1alpha3
 k8s.io/client-go/listers/resource/v1beta1
 k8s.io/client-go/listers/resource/v1beta2
 k8s.io/client-go/listers/scheduling/v1
-k8s.io/client-go/listers/scheduling/v1alpha1
+k8s.io/client-go/listers/scheduling/v1alpha3
 k8s.io/client-go/listers/scheduling/v1beta1
 k8s.io/client-go/listers/storage/v1
 k8s.io/client-go/listers/storage/v1alpha1
 k8s.io/client-go/listers/storage/v1beta1
+k8s.io/client-go/listers/storagemigration/v1
 k8s.io/client-go/listers/storagemigration/v1beta1
 k8s.io/client-go/metadata
 k8s.io/client-go/openapi
@@ -3834,36 +3959,43 @@ k8s.io/klog/v2/internal/dbg
 k8s.io/klog/v2/internal/serialize
 k8s.io/klog/v2/internal/severity
 k8s.io/klog/v2/internal/sloghandler
-# k8s.io/kube-openapi v0.0.0-20260330154417-16be699c7b31
-## explicit; go 1.23.0
+k8s.io/klog/v2/internal/verbosity
+k8s.io/klog/v2/textlogger
+# k8s.io/kube-openapi v0.0.0-20260821135717-be32def86098
+## explicit; go 1.25.0
 k8s.io/kube-openapi/pkg/cached
 k8s.io/kube-openapi/pkg/common
 k8s.io/kube-openapi/pkg/handler3
 k8s.io/kube-openapi/pkg/internal
 k8s.io/kube-openapi/pkg/internal/third_party/go-json-experiment/json
+k8s.io/kube-openapi/pkg/internal/third_party/go-json-experiment/json/internal
+k8s.io/kube-openapi/pkg/internal/third_party/go-json-experiment/json/internal/jsonflags
+k8s.io/kube-openapi/pkg/internal/third_party/go-json-experiment/json/internal/jsonopts
+k8s.io/kube-openapi/pkg/internal/third_party/go-json-experiment/json/internal/jsonwire
+k8s.io/kube-openapi/pkg/internal/third_party/go-json-experiment/json/jsontext
 k8s.io/kube-openapi/pkg/schemaconv
 k8s.io/kube-openapi/pkg/spec3
 k8s.io/kube-openapi/pkg/util
 k8s.io/kube-openapi/pkg/util/proto
 k8s.io/kube-openapi/pkg/validation/spec
-# k8s.io/utils v0.0.0-20260319190234-28399d86e0b5
-## explicit; go 1.23
+# k8s.io/utils v0.0.0-20260707023825-cf1189d6abe3
+## explicit; go 1.25
 k8s.io/utils/buffer
 k8s.io/utils/clock
+k8s.io/utils/dump
 k8s.io/utils/inotify
 k8s.io/utils/internal/third_party/forked/golang/golang-lru
 k8s.io/utils/internal/third_party/forked/golang/net
 k8s.io/utils/lru
 k8s.io/utils/net
 k8s.io/utils/ptr
-k8s.io/utils/strings/slices
 k8s.io/utils/trace
-# sigs.k8s.io/controller-runtime v0.23.3
-## explicit; go 1.25.0
+# sigs.k8s.io/controller-runtime v0.25.2
+## explicit; go 1.26.0
 sigs.k8s.io/controller-runtime/pkg/client/config
 sigs.k8s.io/controller-runtime/pkg/internal/log
 sigs.k8s.io/controller-runtime/pkg/log
-# sigs.k8s.io/json v0.0.0-20250730193827-2d320260d730
+# sigs.k8s.io/json v0.0.0-20260909141634-11ed52e25bc5
 ## explicit; go 1.23
 sigs.k8s.io/json
 sigs.k8s.io/json/internal/golang/encoding/json
@@ -3871,7 +4003,7 @@ sigs.k8s.io/json/internal/golang/encoding/json
 ## explicit; go 1.18
 sigs.k8s.io/randfill
 sigs.k8s.io/randfill/bytesource
-# sigs.k8s.io/structured-merge-diff/v6 v6.3.2
+# sigs.k8s.io/structured-merge-diff/v6 v6.4.2
 ## explicit; go 1.23
 sigs.k8s.io/structured-merge-diff/v6/fieldpath
 sigs.k8s.io/structured-merge-diff/v6/merge

@@ -4,9 +4,10 @@ package ecs
 
 import (
 	"context"
+	"github.com/aws/aws-sdk-go-v2/service/ecs/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/ecs/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Creates an Express service that simplifies deploying containerized web
@@ -61,6 +62,21 @@ type CreateExpressGatewayServiceInput struct {
 	// allocation for each task in the Express service. The default value for an
 	// Express service is 256 (.25 vCPU).
 	Cpu *string
+
+	// The CPU architecture that the task runs on. If you don't specify a value, the
+	// default is X86_64 .
+	//
+	// Valid values:
+	//
+	//   - X86_64 - The x86 64-bit architecture.
+	//
+	//   - ARM64 - The 64-bit ARM architecture.
+	//
+	// Ensure that the container image you specify supports the architecture you
+	// choose. The operating system family for an Express service is always LINUX .
+	//
+	// You can't specify cpuArchitecture together with taskDefinitionArn .
+	CpuArchitecture types.ExpressCpuArchitecture
 
 	// The Amazon Resource Name (ARN) of the task execution role that grants the
 	// Amazon ECS container agent permission to make Amazon Web Services API calls on
@@ -142,7 +158,7 @@ type CreateExpressGatewayServiceInput struct {
 	// also have FARGATE compatibility.
 	//
 	// If you provide a task definition ARN, you cannot also specify primaryContainer ,
-	// executionRoleArn , taskRoleArn , cpu , or memory .
+	// executionRoleArn , taskRoleArn , cpu , memory , or cpuArchitecture .
 	TaskDefinitionArn *string
 
 	// The Amazon Resource Name (ARN) of the IAM role that containers in this task can
@@ -159,6 +175,63 @@ type CreateExpressGatewayServiceInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CreateExpressGatewayServiceInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CreateExpressGatewayServiceRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CreateExpressGatewayServiceInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Cluster != nil {
+		s.WriteString(schemas.CreateExpressGatewayServiceRequest_cluster, *v.Cluster)
+	}
+	if v.Cpu != nil {
+		s.WriteString(schemas.CreateExpressGatewayServiceRequest_cpu, *v.Cpu)
+	}
+	if v.CpuArchitecture != "" {
+		s.WriteString(schemas.CreateExpressGatewayServiceRequest_cpuArchitecture, string(v.CpuArchitecture))
+	}
+	if v.ExecutionRoleArn != nil {
+		s.WriteString(schemas.CreateExpressGatewayServiceRequest_executionRoleArn, *v.ExecutionRoleArn)
+	}
+	if v.HealthCheckPath != nil {
+		s.WriteString(schemas.CreateExpressGatewayServiceRequest_healthCheckPath, *v.HealthCheckPath)
+	}
+	if v.InfrastructureRoleArn != nil {
+		s.WriteString(schemas.CreateExpressGatewayServiceRequest_infrastructureRoleArn, *v.InfrastructureRoleArn)
+	}
+	if v.Memory != nil {
+		s.WriteString(schemas.CreateExpressGatewayServiceRequest_memory, *v.Memory)
+	}
+	if v.NetworkConfiguration != nil {
+		s.WriteStruct(schemas.CreateExpressGatewayServiceRequest_networkConfiguration)
+		v.NetworkConfiguration.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.PrimaryContainer != nil {
+		s.WriteStruct(schemas.CreateExpressGatewayServiceRequest_primaryContainer)
+		v.PrimaryContainer.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.ScalingTarget != nil {
+		s.WriteStruct(schemas.CreateExpressGatewayServiceRequest_scalingTarget)
+		v.ScalingTarget.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.ServiceName != nil {
+		s.WriteString(schemas.CreateExpressGatewayServiceRequest_serviceName, *v.ServiceName)
+	}
+	if v.Tags != nil {
+		serializeTags(s, schemas.CreateExpressGatewayServiceRequest_tags, v.Tags)
+	}
+	if v.TaskDefinitionArn != nil {
+		s.WriteString(schemas.CreateExpressGatewayServiceRequest_taskDefinitionArn, *v.TaskDefinitionArn)
+	}
+	if v.TaskRoleArn != nil {
+		s.WriteString(schemas.CreateExpressGatewayServiceRequest_taskRoleArn, *v.TaskRoleArn)
+	}
+}
+
 type CreateExpressGatewayServiceOutput struct {
 
 	// The full description of your Express service following the create operation.
@@ -170,22 +243,37 @@ type CreateExpressGatewayServiceOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CreateExpressGatewayServiceOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CreateExpressGatewayServiceResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CreateExpressGatewayServiceOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Service != nil {
+		s.WriteStruct(schemas.CreateExpressGatewayServiceResponse_service)
+		v.Service.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *CreateExpressGatewayServiceOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CreateExpressGatewayServiceResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CreateExpressGatewayServiceResponse_service:
+			v.Service = &types.ECSExpressGatewayService{}
+			return v.Service.Deserialize(d)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationCreateExpressGatewayServiceMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	err = stack.Serialize.Add(&awsAwsjson11_serializeOpCreateExpressGatewayService{}, middleware.After)
-	if err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CreateExpressGatewayService, schemas.CreateExpressGatewayServiceRequest, schemas.CreateExpressGatewayServiceResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Deserialize.Add(&awsAwsjson11_deserializeOpCreateExpressGatewayService{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CreateExpressGatewayService, schemas.CreateExpressGatewayServiceRequest, schemas.CreateExpressGatewayServiceResponse), output: &CreateExpressGatewayServiceOutput{}}, middleware.After); err != nil {
 		return err
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
@@ -195,19 +283,10 @@ func (c *Client) addOperationCreateExpressGatewayServiceMiddlewares(stack *middl
 	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpCreateExpressGatewayServiceValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware(options.Region, "CreateExpressGatewayService"), middleware.Before); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {

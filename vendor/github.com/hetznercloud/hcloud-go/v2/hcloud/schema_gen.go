@@ -58,6 +58,7 @@ You can find a documentation of goverter here: https://goverter.jmattheis.de/
 // goverter:extend int64FromZone
 // goverter:extend floatingIPFromInt64
 // goverter:extend int64FromFloatingIP
+// goverter:extend int64FromPrimaryIP
 // goverter:extend storageBoxFromInt64
 // goverter:extend int64FromStorageBox
 // goverter:extend mapFromFloatingIPDNSPtrSchema
@@ -83,6 +84,9 @@ You can find a documentation of goverter here: https://goverter.jmattheis.de/
 // goverter:extend stringSlicePtrFromStringSlice
 // goverter:extend locationFromServerTypeLocationSchema
 // goverter:extend schemaPtrFromDatacenterServerTypes
+// goverter:extend deprecatedStrFromDeprecationSchema
+// goverter:extend deprecatedTimeFromDeprecationSchema
+// goverter:extend deprecatedTimePtrSchemaFromDeprecation
 type converter interface {
 
 	// goverter:map Error.Code ErrorCode
@@ -181,10 +185,14 @@ type converter interface {
 
 	ImageFromSchema(schema.Image) *Image
 
+	// goverter:map DeprecatableResource.Deprecation Deprecated | deprecatedTimeFromDeprecationSchema
+	intImageFromSchema(schema.Image) Image
+
 	SchemaFromImage(*Image) schema.Image
 
 	// Needed because of how goverter works internally, see https://github.com/jmattheis/goverter/issues/114
 	// goverter:map ImageSize | mapZeroFloat32ToNil
+	// goverter:map DeprecatableResource.Deprecation Deprecated | deprecatedTimePtrSchemaFromDeprecation
 	intSchemaFromImage(Image) schema.Image
 
 	// goverter:ignore Currency
@@ -211,6 +219,10 @@ type converter interface {
 
 	SchemaFromNetworkRoute(NetworkRoute) schema.NetworkRoute
 
+	NetworkMemberFromSchema(schema.NetworkMember) *NetworkMember
+
+	SchemaFromNetworkMember(*NetworkMember) schema.NetworkMember
+
 	LoadBalancerFromSchema(schema.LoadBalancer) *LoadBalancer
 
 	// goverter:map OutgoingTraffic | mapZeroUint64ToNil
@@ -218,6 +230,7 @@ type converter interface {
 	SchemaFromLoadBalancer(*LoadBalancer) schema.LoadBalancer
 
 	// goverter:map Prices Pricings
+	// goverter:map DeprecatableResource.Deprecation Deprecated | deprecatedStrFromDeprecationSchema
 	LoadBalancerTypeFromSchema(schema.LoadBalancerType) *LoadBalancerType
 
 	// goverter:map Pricings Prices
@@ -626,6 +639,13 @@ func floatingIPFromInt64(id int64) *FloatingIP {
 }
 
 func int64FromFloatingIP(f *FloatingIP) int64 {
+	if f == nil {
+		return 0
+	}
+	return f.ID
+}
+
+func int64FromPrimaryIP(f *PrimaryIP) int64 {
 	if f == nil {
 		return 0
 	}
@@ -1062,6 +1082,28 @@ func mapZeroFloat32ToNil(f float32) *float32 {
 
 func isDeprecationNotNil(d *DeprecationInfo) bool {
 	return d != nil
+}
+
+func deprecatedTimePtrSchemaFromDeprecation(d *DeprecationInfo) *time.Time {
+	if d != nil {
+		return &d.Announced
+	}
+	return nil
+}
+
+func deprecatedStrFromDeprecationSchema(d *schema.DeprecationInfo) *string {
+	if d != nil {
+		value := d.Announced.Format(time.RFC3339)
+		return &value
+	}
+	return nil
+}
+
+func deprecatedTimeFromDeprecationSchema(d *schema.DeprecationInfo) time.Time {
+	if d != nil {
+		return d.Announced
+	}
+	return time.Time{}
 }
 
 // int64SlicePtrFromCertificatePtrSlice is needed so that a nil slice is mapped to nil instead of &nil.

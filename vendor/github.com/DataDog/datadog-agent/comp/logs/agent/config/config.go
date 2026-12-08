@@ -15,6 +15,7 @@ import (
 	"strings"
 	"time"
 
+	"github.com/DataDog/datadog-agent/comp/logs-library/tagfilter"
 	pkgconfigmodel "github.com/DataDog/datadog-agent/pkg/config/model"
 	"github.com/DataDog/datadog-agent/pkg/config/structure"
 	pkgconfigutils "github.com/DataDog/datadog-agent/pkg/config/utils"
@@ -101,6 +102,17 @@ func GlobalProcessingRules(coreConfig pkgconfigmodel.Reader) ([]*ProcessingRule,
 	return rules, nil
 }
 
+// GlobalTagFilters compiles the global filters. Structural errors are returned;
+// malformed patterns are reported and otherwise ignored.
+func GlobalTagFilters(coreConfig pkgconfigmodel.Reader) (*tagfilter.Filters, tagfilter.Report, error) {
+	var tf TagFilters
+	if err := structure.UnmarshalKey(coreConfig, "logs_config.tag_filters", &tf, structure.EnableStringUnmarshal, structure.ErrorUnused); err != nil {
+		return nil, tagfilter.Report{}, err
+	}
+	filters, report := tf.Compile()
+	return filters, report, nil
+}
+
 // HasMultiLineRule returns true if the rule set contains a multi_line rule
 func HasMultiLineRule(rules []*ProcessingRule) bool {
 	for _, rule := range rules {
@@ -177,7 +189,23 @@ func GlobalFingerprintConfig(coreConfig pkgconfigmodel.Reader) (*types.Fingerpri
 		return nil, err
 	}
 
-	// Rectify the count value to the appropriate default value if not set.
+	// The unreliable-mount profile defaults to line fingerprints without replacing
+	// an explicitly configured strategy, including disabled. Direct I/O is a runtime
+	// policy of the fingerprinter, separate from these checksum parameters.
+	if UnreliableMountEnabled(coreConfig) {
+		if !coreConfig.IsConfigured("logs_config.fingerprint_config.fingerprint_strategy") {
+			config.FingerprintStrategy = types.FingerprintStrategyLineChecksum
+		}
+		// Direct reads fetch the whole window on every scan. Keep the default small,
+		// but preserve an explicit max_bytes value. Only line mode uses max_bytes.
+		if config.FingerprintStrategy == types.FingerprintStrategyLineChecksum &&
+			!coreConfig.IsConfigured("logs_config.fingerprint_config.max_bytes") {
+			config.MaxBytes = DefaultUnreliableMountFingerprintMaxBytes
+		}
+	}
+
+	// Rectify the count value to the appropriate default value if not set. Runs
+	// after the unreliable_mount block so it sees the strategy that block may set.
 	if !coreConfig.IsConfigured("logs_config.fingerprint_config.count") {
 		switch config.FingerprintStrategy {
 		case types.FingerprintStrategyLineChecksum:
@@ -187,6 +215,7 @@ func GlobalFingerprintConfig(coreConfig pkgconfigmodel.Reader) (*types.Fingerpri
 		default:
 		}
 	}
+
 	log.Debugf("GlobalFingerprintConfig: after unmarshaling - FingerprintStrategy: %s, Count: %d, CountToSkip: %d, MaxBytes: %d",
 		config.FingerprintStrategy, config.Count, config.CountToSkip, config.MaxBytes)
 
@@ -229,6 +258,41 @@ func ValidateFingerprintConfig(config *types.FingerprintConfig) error {
 	}
 
 	return nil
+}
+
+// DefaultUnreliableMountDrainTimeout is the fallback drain window used when
+// unreliable_mount is enabled but rotation_drain_timeout is not set. It matches
+// the documented close_timeout default so the two knobs behave the same out of
+// the box.
+const DefaultUnreliableMountDrainTimeout = 60 * time.Second
+
+// DefaultUnreliableMountFingerprintMaxBytes is the line-mode max_bytes applied
+// when unreliable_mount is enabled and the operator did not set one. Direct
+// reads fetch the whole window on every scan, so the default is kept small.
+const DefaultUnreliableMountFingerprintMaxBytes = 4096
+
+// UnreliableMountEnabled reports whether the node-wide profile for unreliable
+// mounts is enabled. It selects direct fingerprint reads on Linux, line-checksum
+// defaults, a separate rotation drain timeout, and a sequential handoff after
+// fingerprint-detected rotations. Other platforms read buffered.
+func UnreliableMountEnabled(coreConfig pkgconfigmodel.Reader) bool {
+	return coreConfig.GetBool("logs_config.unreliable_mount.enabled")
+}
+
+// UnreliableMountDrainTimeout is the longest a tailer keeps reading a rotated file
+// before closing it when unreliable_mount is enabled. A sequential-handoff drain
+// ends earlier, once the file has gone 30 seconds without new reads. A fresh open can fail while
+// the existing descriptor still drains, so this is separate from close_timeout.
+// Returns 0 when unreliable_mount is disabled so callers fall back to close_timeout.
+func UnreliableMountDrainTimeout(coreConfig pkgconfigmodel.Reader) time.Duration {
+	if !UnreliableMountEnabled(coreConfig) {
+		return 0
+	}
+	timeout := coreConfig.GetDuration("logs_config.unreliable_mount.rotation_drain_timeout") * time.Second
+	if timeout <= 0 {
+		return DefaultUnreliableMountDrainTimeout
+	}
+	return timeout
 }
 
 func buildTCPEndpoints(coreConfig pkgconfigmodel.Reader, logsConfig *LogsConfigKeys, registerCallback bool) (*Endpoints, error) {
@@ -364,36 +428,100 @@ func buildHTTPEndpoints(coreConfig pkgconfigmodel.Reader, logsConfig *LogsConfig
 		main.CompressionLevel = compressionOptions.CompressionLevel
 	}
 
-	if vectorURL, vectorURLDefined := logsConfig.getObsPipelineURL(); logsConfig.obsPipelineWorkerEnabled() && vectorURLDefined {
+	// opwAdditionals collects any OPW dual-ship endpoint before the user-configured
+	// additional_endpoints so they are included in the final endpoint list.
+	var opwAdditionals []Endpoint
+
+	if logsConfig.obsPipelineWorkerDualShipReliable() && !logsConfig.obsPipelineWorkerDualShip() {
+		log.Warn("observability_pipelines_worker.logs.dual_ship_reliable=true has no effect because observability_pipelines_worker.logs.dual_ship is false")
+	}
+
+	vectorURL, vectorURLDefined := logsConfig.getObsPipelineURL()
+	opwEnabled := logsConfig.obsPipelineWorkerEnabled() && vectorURLDefined
+	if logsConfig.obsPipelineWorkerDualShip() && !opwEnabled {
+		log.Warn("observability_pipelines_worker.logs.dual_ship=true has no effect because OPW is not enabled or its url is empty")
+	}
+
+	if opwEnabled {
 		host, port, _, useSSL, err := parseAddressWithScheme(vectorURL, defaultNoSSL, parseAddress)
 		if err != nil {
 			return nil, fmt.Errorf("could not parse %s: %v", vectorURL, err)
 		}
-		main.Host = host
-		main.Port = port
-		main.useSSL = useSSL
-	} else if logsDDURL, logsDDURLDefined := logsConfig.logsDDURL(); logsDDURLDefined {
-		host, port, pathPrefix, useSSL, err := parseAddressWithScheme(logsDDURL, defaultNoSSL, parseAddress)
-		if err != nil {
-			return nil, fmt.Errorf("could not parse %s: %v", logsDDURL, err)
+		if logsConfig.obsPipelineWorkerDualShip() {
+			// dual_ship=true: Datadog remains the primary endpoint; OPW is appended as
+			// an additional endpoint. The primary DD host is resolved below via the
+			// normal logsDDURL / GetMainEndpoint path.
+			//
+			// OPW is best-effort (unreliable) by default so that an unhealthy OPW
+			// cannot apply backpressure to the main pipeline and stall delivery to
+			// Datadog. Operators who want OPW to participate in flow control can opt
+			// in via observability_pipelines_worker.logs.dual_ship_reliable.
+			//
+			// Inherit the v2-API metadata (Version, TrackType, Protocol, Origin) from
+			// the main endpoint so OPW receives the same URL path (/api/v2/logs) and
+			// DD-PROTOCOL/DD-EVP-ORIGIN headers as the primary Datadog destination —
+			// matching how user-supplied additional_endpoints inherit these fields.
+			opwEndpoint := newHTTPEndpoint(logsConfig, registerCallback)
+			opwEndpoint.Host = host
+			opwEndpoint.Port = port
+			opwEndpoint.useSSL = useSSL
+			opwEndpoint.isAdditionalEndpoint = true
+			opwEndpoint.isReliable = logsConfig.obsPipelineWorkerDualShipReliable()
+			opwEndpoint.Version = main.Version
+			opwEndpoint.TrackType = main.TrackType
+			opwEndpoint.Protocol = main.Protocol
+			opwEndpoint.Origin = main.Origin
+			// Mirror the fields that loadHTTPAdditionalEndpoints copies from main so that
+			// any compression override applied to main (e.g. via BuildHTTPEndpointsWithCompressionOverride)
+			// and all backoff/recovery settings are consistent between the two endpoints.
+			opwEndpoint.UseCompression = main.UseCompression
+			opwEndpoint.CompressionKind = main.CompressionKind
+			opwEndpoint.CompressionLevel = main.CompressionLevel
+			opwEndpoint.BackoffFactor = main.BackoffFactor
+			opwEndpoint.BackoffBase = main.BackoffBase
+			opwEndpoint.BackoffMax = main.BackoffMax
+			opwEndpoint.RecoveryInterval = main.RecoveryInterval
+			opwEndpoint.RecoveryReset = main.RecoveryReset
+			opwEndpoint.ConnectionResetInterval = main.ConnectionResetInterval
+			opwAdditionals = append(opwAdditionals, opwEndpoint)
+		} else {
+			// Default behaviour: OPW replaces the primary Datadog endpoint and is the only
+			// destination logs are shipped to. dual_ship is the opt-in for users who want
+			// to evaluate OPW alongside an unchanged flow of telemetry to Datadog.
+			main.Host = host
+			main.Port = port
+			main.useSSL = useSSL
 		}
-		main.Host = host
-		main.Port = port
-		main.PathPrefix = pathPrefix
-		main.useSSL = useSSL
-	} else {
-		addr := pkgconfigutils.GetMainEndpoint(coreConfig, endpointPrefix, logsConfig.getConfigKey("dd_url"))
-		host, port, _, useSSL, err := parseAddressWithScheme(addr, logsConfig.devModeNoSSL(), parseAddressAsHost)
-		if err != nil {
-			return nil, fmt.Errorf("could not parse %s: %v", logsDDURL, err)
-		}
+	}
 
-		main.Host = host
-		main.Port = port
-		main.useSSL = useSSL
+	// Resolve the primary Datadog endpoint when it has not been replaced by OPW.
+	if main.Host == "" {
+		if logsDDURL, logsDDURLDefined := logsConfig.logsDDURL(); logsDDURLDefined {
+			host, port, pathPrefix, useSSL, err := parseAddressWithScheme(logsDDURL, defaultNoSSL, parseAddress)
+			if err != nil {
+				return nil, fmt.Errorf("could not parse %s: %v", logsDDURL, err)
+			}
+			main.Host = host
+			main.Port = port
+			main.PathPrefix = pathPrefix
+			main.useSSL = useSSL
+		} else {
+			addr := pkgconfigutils.GetMainEndpoint(coreConfig, endpointPrefix, logsConfig.getConfigKey("dd_url"))
+			host, port, _, useSSL, err := parseAddressWithScheme(addr, logsConfig.devModeNoSSL(), parseAddressAsHost)
+			if err != nil {
+				return nil, fmt.Errorf("could not parse %s: %v", addr, err)
+			}
+
+			main.Host = host
+			main.Port = port
+			main.useSSL = useSSL
+		}
 	}
 
 	additionals := loadHTTPAdditionalEndpoints(main, logsConfig, intakeTrackType, intakeProtocol, intakeOrigin, registerCallback)
+
+	// Prepend OPW dual-ship endpoints so they appear before user-configured additional_endpoints.
+	additionals = append(opwAdditionals, additionals...)
 
 	// Add in the MRF endpoint if MRF is enabled.
 	if coreConfig.GetBool("multi_region_failover.enabled") {
@@ -433,7 +561,7 @@ func buildHTTPEndpoints(coreConfig pkgconfigmodel.Reader, logsConfig *LogsConfig
 	batchMaxConcurrentSend := logsConfig.batchMaxConcurrentSend()
 	batchMaxSize := logsConfig.batchMaxSize()
 	batchMaxContentSize := logsConfig.batchMaxContentSize()
-	inputChanSize := logsConfig.inputChanSize()
+	inputChanSize := logsConfig.InputChanSize()
 
 	return NewEndpointsWithBatchSettings(main, additionals, false, true, batchWait, batchMaxConcurrentSend, batchMaxSize, batchMaxContentSize, inputChanSize), nil
 }

@@ -269,6 +269,25 @@ func (Affinity) Values() []Affinity {
 	}
 }
 
+type AggregationStatusEnum string
+
+// Enum values for AggregationStatusEnum
+const (
+	AggregationStatusEnumIncluded AggregationStatusEnum = "included"
+	AggregationStatusEnumExcluded AggregationStatusEnum = "excluded"
+)
+
+// Values returns all known values for AggregationStatusEnum. Note that this can
+// be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (AggregationStatusEnum) Values() []AggregationStatusEnum {
+	return []AggregationStatusEnum{
+		"included",
+		"excluded",
+	}
+}
+
 type AllocationState string
 
 // Enum values for AllocationState
@@ -479,6 +498,58 @@ func (ApplianceModeSupportValue) Values() []ApplianceModeSupportValue {
 	}
 }
 
+type ApplicationStatusCheckEnum string
+
+// Enum values for ApplicationStatusCheckEnum
+const (
+	ApplicationStatusCheckEnumPassed           ApplicationStatusCheckEnum = "passed"
+	ApplicationStatusCheckEnumFailed           ApplicationStatusCheckEnum = "failed"
+	ApplicationStatusCheckEnumInitializing     ApplicationStatusCheckEnum = "initializing"
+	ApplicationStatusCheckEnumInsufficientData ApplicationStatusCheckEnum = "insufficient-data"
+	ApplicationStatusCheckEnumNotApplicable    ApplicationStatusCheckEnum = "not-applicable"
+)
+
+// Values returns all known values for ApplicationStatusCheckEnum. Note that this
+// can be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (ApplicationStatusCheckEnum) Values() []ApplicationStatusCheckEnum {
+	return []ApplicationStatusCheckEnum{
+		"passed",
+		"failed",
+		"initializing",
+		"insufficient-data",
+		"not-applicable",
+	}
+}
+
+type ApplicationStatusEnum string
+
+// Enum values for ApplicationStatusEnum
+const (
+	ApplicationStatusEnumOk               ApplicationStatusEnum = "ok"
+	ApplicationStatusEnumImpaired         ApplicationStatusEnum = "impaired"
+	ApplicationStatusEnumInitializing     ApplicationStatusEnum = "initializing"
+	ApplicationStatusEnumInsufficientData ApplicationStatusEnum = "insufficient-data"
+	ApplicationStatusEnumNotApplicable    ApplicationStatusEnum = "not-applicable"
+	ApplicationStatusEnumSuppressed       ApplicationStatusEnum = "suppressed"
+)
+
+// Values returns all known values for ApplicationStatusEnum. Note that this can
+// be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (ApplicationStatusEnum) Values() []ApplicationStatusEnum {
+	return []ApplicationStatusEnum{
+		"ok",
+		"impaired",
+		"initializing",
+		"insufficient-data",
+		"not-applicable",
+		"suppressed",
+	}
+}
+
 type ApplyCancellationCharges string
 
 // Enum values for ApplyCancellationCharges
@@ -639,6 +710,25 @@ func (AssociationStatusCode) Values() []AssociationStatusCode {
 		"association-failed",
 		"disassociating",
 		"disassociated",
+	}
+}
+
+type AssociationTypeEnum string
+
+// Enum values for AssociationTypeEnum
+const (
+	AssociationTypeEnumTag        AssociationTypeEnum = "tag"
+	AssociationTypeEnumInstanceId AssociationTypeEnum = "instance-id"
+)
+
+// Values returns all known values for AssociationTypeEnum. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (AssociationTypeEnum) Values() []AssociationTypeEnum {
+	return []AssociationTypeEnum{
+		"tag",
+		"instance-id",
 	}
 }
 
@@ -954,6 +1044,23 @@ func (BlockPublicAccessMode) Values() []BlockPublicAccessMode {
 		"off",
 		"block-bidirectional",
 		"block-ingress",
+	}
+}
+
+type BootModeOverrideValues string
+
+// Enum values for BootModeOverrideValues
+const (
+	BootModeOverrideValuesUefi BootModeOverrideValues = "uefi"
+)
+
+// Values returns all known values for BootModeOverrideValues. Note that this can
+// be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (BootModeOverrideValues) Values() []BootModeOverrideValues {
+	return []BootModeOverrideValues{
+		"uefi",
 	}
 }
 
@@ -1292,6 +1399,28 @@ func (CapacityManagerStatus) Values() []CapacityManagerStatus {
 	}
 }
 
+type CapacityReservationAdjustmentStatus string
+
+// Enum values for CapacityReservationAdjustmentStatus
+const (
+	CapacityReservationAdjustmentStatusRequested CapacityReservationAdjustmentStatus = "requested"
+	CapacityReservationAdjustmentStatusApplied   CapacityReservationAdjustmentStatus = "applied"
+	CapacityReservationAdjustmentStatusRejected  CapacityReservationAdjustmentStatus = "rejected"
+)
+
+// Values returns all known values for CapacityReservationAdjustmentStatus. Note
+// that this can be expanded in the future, and so it is only as up to date as the
+// client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (CapacityReservationAdjustmentStatus) Values() []CapacityReservationAdjustmentStatus {
+	return []CapacityReservationAdjustmentStatus{
+		"requested",
+		"applied",
+		"rejected",
+	}
+}
+
 type CapacityReservationBillingRequestStatus string
 
 // Enum values for CapacityReservationBillingRequestStatus
@@ -1448,6 +1577,46 @@ func (CapacityReservationInstancePlatform) Values() []CapacityReservationInstanc
 	}
 }
 
+type CapacityReservationLaunchStatus string
+
+// Enum values for CapacityReservationLaunchStatus
+const (
+	CapacityReservationLaunchStatusLaunchable   CapacityReservationLaunchStatus = "launchable"
+	CapacityReservationLaunchStatusUnlaunchable CapacityReservationLaunchStatus = "unlaunchable"
+)
+
+// Values returns all known values for CapacityReservationLaunchStatus. Note that
+// this can be expanded in the future, and so it is only as up to date as the
+// client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (CapacityReservationLaunchStatus) Values() []CapacityReservationLaunchStatus {
+	return []CapacityReservationLaunchStatus{
+		"launchable",
+		"unlaunchable",
+	}
+}
+
+type CapacityReservationModificationQuoteState string
+
+// Enum values for CapacityReservationModificationQuoteState
+const (
+	CapacityReservationModificationQuoteStateActive  CapacityReservationModificationQuoteState = "active"
+	CapacityReservationModificationQuoteStateExpired CapacityReservationModificationQuoteState = "expired"
+)
+
+// Values returns all known values for CapacityReservationModificationQuoteState.
+// Note that this can be expanded in the future, and so it is only as up to date as
+// the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (CapacityReservationModificationQuoteState) Values() []CapacityReservationModificationQuoteState {
+	return []CapacityReservationModificationQuoteState{
+		"active",
+		"expired",
+	}
+}
+
 type CapacityReservationPreference string
 
 // Enum values for CapacityReservationPreference
@@ -1568,6 +1737,25 @@ func (CapacityTenancy) Values() []CapacityTenancy {
 	}
 }
 
+type CapacityUnit string
+
+// Enum values for CapacityUnit
+const (
+	CapacityUnitVcpus     CapacityUnit = "vcpus"
+	CapacityUnitInstances CapacityUnit = "instances"
+)
+
+// Values returns all known values for CapacityUnit. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (CapacityUnit) Values() []CapacityUnit {
+	return []CapacityUnit{
+		"vcpus",
+		"instances",
+	}
+}
+
 type CarrierGatewayState string
 
 // Enum values for CarrierGatewayState
@@ -1588,6 +1776,25 @@ func (CarrierGatewayState) Values() []CarrierGatewayState {
 		"available",
 		"deleting",
 		"deleted",
+	}
+}
+
+type ChronologicalOrder string
+
+// Enum values for ChronologicalOrder
+const (
+	ChronologicalOrderForward ChronologicalOrder = "forward"
+	ChronologicalOrderReverse ChronologicalOrder = "reverse"
+)
+
+// Values returns all known values for ChronologicalOrder. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (ChronologicalOrder) Values() []ChronologicalOrder {
+	return []ChronologicalOrder{
+		"forward",
+		"reverse",
 	}
 }
 
@@ -1629,6 +1836,52 @@ func (ClientVpnAuthenticationType) Values() []ClientVpnAuthenticationType {
 		"certificate-authentication",
 		"directory-service-authentication",
 		"federated-authentication",
+	}
+}
+
+type ClientVpnAuthorizationPolicyShadowMode string
+
+// Enum values for ClientVpnAuthorizationPolicyShadowMode
+const (
+	ClientVpnAuthorizationPolicyShadowModeEnabled  ClientVpnAuthorizationPolicyShadowMode = "enabled"
+	ClientVpnAuthorizationPolicyShadowModeDisabled ClientVpnAuthorizationPolicyShadowMode = "disabled"
+)
+
+// Values returns all known values for ClientVpnAuthorizationPolicyShadowMode.
+// Note that this can be expanded in the future, and so it is only as up to date as
+// the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (ClientVpnAuthorizationPolicyShadowMode) Values() []ClientVpnAuthorizationPolicyShadowMode {
+	return []ClientVpnAuthorizationPolicyShadowMode{
+		"enabled",
+		"disabled",
+	}
+}
+
+type ClientVpnAuthorizationPolicyStatus string
+
+// Enum values for ClientVpnAuthorizationPolicyStatus
+const (
+	ClientVpnAuthorizationPolicyStatusCreating ClientVpnAuthorizationPolicyStatus = "creating"
+	ClientVpnAuthorizationPolicyStatusUpdating ClientVpnAuthorizationPolicyStatus = "updating"
+	ClientVpnAuthorizationPolicyStatusActive   ClientVpnAuthorizationPolicyStatus = "active"
+	ClientVpnAuthorizationPolicyStatusFailed   ClientVpnAuthorizationPolicyStatus = "failed"
+	ClientVpnAuthorizationPolicyStatusDeleting ClientVpnAuthorizationPolicyStatus = "deleting"
+)
+
+// Values returns all known values for ClientVpnAuthorizationPolicyStatus. Note
+// that this can be expanded in the future, and so it is only as up to date as the
+// client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (ClientVpnAuthorizationPolicyStatus) Values() []ClientVpnAuthorizationPolicyStatus {
+	return []ClientVpnAuthorizationPolicyStatus{
+		"creating",
+		"updating",
+		"active",
+		"failed",
+		"deleting",
 	}
 }
 
@@ -1677,6 +1930,28 @@ func (ClientVpnConnectionStatusCode) Values() []ClientVpnConnectionStatusCode {
 		"failed-to-terminate",
 		"terminating",
 		"terminated",
+	}
+}
+
+type ClientVpnDeviceTrustProviderType string
+
+// Enum values for ClientVpnDeviceTrustProviderType
+const (
+	ClientVpnDeviceTrustProviderTypeCrowdstrike ClientVpnDeviceTrustProviderType = "crowdstrike"
+	ClientVpnDeviceTrustProviderTypeJamf        ClientVpnDeviceTrustProviderType = "jamf"
+	ClientVpnDeviceTrustProviderTypeJumpcloud   ClientVpnDeviceTrustProviderType = "jumpcloud"
+)
+
+// Values returns all known values for ClientVpnDeviceTrustProviderType. Note that
+// this can be expanded in the future, and so it is only as up to date as the
+// client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (ClientVpnDeviceTrustProviderType) Values() []ClientVpnDeviceTrustProviderType {
+	return []ClientVpnDeviceTrustProviderType{
+		"crowdstrike",
+		"jamf",
+		"jumpcloud",
 	}
 }
 
@@ -3059,6 +3334,8 @@ type FleetReservationType string
 
 // Enum values for FleetReservationType
 const (
+	FleetReservationTypeOnDemandCapacityReservation      FleetReservationType = "on-demand-capacity-reservation"
+	FleetReservationTypeCapacityBlock                    FleetReservationType = "capacity-block"
 	FleetReservationTypeInterruptibleCapacityReservation FleetReservationType = "interruptible-capacity-reservation"
 )
 
@@ -3068,6 +3345,8 @@ const (
 // The ordering of this slice is not guaranteed to be stable across updates.
 func (FleetReservationType) Values() []FleetReservationType {
 	return []FleetReservationType{
+		"on-demand-capacity-reservation",
+		"capacity-block",
 		"interruptible-capacity-reservation",
 	}
 }
@@ -3122,6 +3401,120 @@ func (FleetType) Values() []FleetType {
 	}
 }
 
+type FlexCostAllocationAssociationMode string
+
+// Enum values for FlexCostAllocationAssociationMode
+const (
+	FlexCostAllocationAssociationModeDirect FlexCostAllocationAssociationMode = "direct"
+	FlexCostAllocationAssociationModeScope  FlexCostAllocationAssociationMode = "scope"
+)
+
+// Values returns all known values for FlexCostAllocationAssociationMode. Note
+// that this can be expanded in the future, and so it is only as up to date as the
+// client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (FlexCostAllocationAssociationMode) Values() []FlexCostAllocationAssociationMode {
+	return []FlexCostAllocationAssociationMode{
+		"direct",
+		"scope",
+	}
+}
+
+type FlexCostAllocationCostDimension string
+
+// Enum values for FlexCostAllocationCostDimension
+const (
+	FlexCostAllocationCostDimensionDataTransfer   FlexCostAllocationCostDimension = "data-transfer"
+	FlexCostAllocationCostDimensionDataProcessing FlexCostAllocationCostDimension = "data-processing"
+)
+
+// Values returns all known values for FlexCostAllocationCostDimension. Note that
+// this can be expanded in the future, and so it is only as up to date as the
+// client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (FlexCostAllocationCostDimension) Values() []FlexCostAllocationCostDimension {
+	return []FlexCostAllocationCostDimension{
+		"data-transfer",
+		"data-processing",
+	}
+}
+
+type FlexCostAllocationNetworkResourceScopeType string
+
+// Enum values for FlexCostAllocationNetworkResourceScopeType
+const (
+	FlexCostAllocationNetworkResourceScopeTypeAccount FlexCostAllocationNetworkResourceScopeType = "account"
+	FlexCostAllocationNetworkResourceScopeTypeVpc     FlexCostAllocationNetworkResourceScopeType = "vpc"
+	FlexCostAllocationNetworkResourceScopeTypeSubnet  FlexCostAllocationNetworkResourceScopeType = "subnet"
+)
+
+// Values returns all known values for FlexCostAllocationNetworkResourceScopeType.
+// Note that this can be expanded in the future, and so it is only as up to date as
+// the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (FlexCostAllocationNetworkResourceScopeType) Values() []FlexCostAllocationNetworkResourceScopeType {
+	return []FlexCostAllocationNetworkResourceScopeType{
+		"account",
+		"vpc",
+		"subnet",
+	}
+}
+
+type FlexCostAllocationNetworkResourceType string
+
+// Enum values for FlexCostAllocationNetworkResourceType
+const (
+	FlexCostAllocationNetworkResourceTypeNatgw FlexCostAllocationNetworkResourceType = "natgw"
+	FlexCostAllocationNetworkResourceTypePcx   FlexCostAllocationNetworkResourceType = "pcx"
+	FlexCostAllocationNetworkResourceTypeEc2   FlexCostAllocationNetworkResourceType = "ec2"
+)
+
+// Values returns all known values for FlexCostAllocationNetworkResourceType. Note
+// that this can be expanded in the future, and so it is only as up to date as the
+// client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (FlexCostAllocationNetworkResourceType) Values() []FlexCostAllocationNetworkResourceType {
+	return []FlexCostAllocationNetworkResourceType{
+		"natgw",
+		"pcx",
+		"ec2",
+	}
+}
+
+type FlexCostAllocationReportingGranularity string
+
+// Enum values for FlexCostAllocationReportingGranularity
+const (
+	FlexCostAllocationReportingGranularityEni       FlexCostAllocationReportingGranularity = "eni"
+	FlexCostAllocationReportingGranularityEc2       FlexCostAllocationReportingGranularity = "ec2"
+	FlexCostAllocationReportingGranularitySubnet    FlexCostAllocationReportingGranularity = "subnet"
+	FlexCostAllocationReportingGranularityVpc       FlexCostAllocationReportingGranularity = "vpc"
+	FlexCostAllocationReportingGranularityAccount   FlexCostAllocationReportingGranularity = "account"
+	FlexCostAllocationReportingGranularityPeeringId FlexCostAllocationReportingGranularity = "peering-id"
+	FlexCostAllocationReportingGranularityCidr      FlexCostAllocationReportingGranularity = "cidr"
+)
+
+// Values returns all known values for FlexCostAllocationReportingGranularity.
+// Note that this can be expanded in the future, and so it is only as up to date as
+// the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (FlexCostAllocationReportingGranularity) Values() []FlexCostAllocationReportingGranularity {
+	return []FlexCostAllocationReportingGranularity{
+		"eni",
+		"ec2",
+		"subnet",
+		"vpc",
+		"account",
+		"peering-id",
+		"cidr",
+	}
+}
+
 type FlexibleEnaQueuesSupport string
 
 // Enum values for FlexibleEnaQueuesSupport
@@ -3151,6 +3544,9 @@ const (
 	FlowLogsResourceTypeTransitGateway           FlowLogsResourceType = "TransitGateway"
 	FlowLogsResourceTypeTransitGatewayAttachment FlowLogsResourceType = "TransitGatewayAttachment"
 	FlowLogsResourceTypeRegionalNatGateway       FlowLogsResourceType = "RegionalNatGateway"
+	FlowLogsResourceTypeCoreNetwork              FlowLogsResourceType = "CoreNetwork"
+	FlowLogsResourceTypeCoreNetworkEdge          FlowLogsResourceType = "CoreNetworkEdge"
+	FlowLogsResourceTypeCoreNetworkAttachment    FlowLogsResourceType = "CoreNetworkAttachment"
 )
 
 // Values returns all known values for FlowLogsResourceType. Note that this can be
@@ -3165,6 +3561,9 @@ func (FlowLogsResourceType) Values() []FlowLogsResourceType {
 		"TransitGateway",
 		"TransitGatewayAttachment",
 		"RegionalNatGateway",
+		"CoreNetwork",
+		"CoreNetworkEdge",
+		"CoreNetworkAttachment",
 	}
 }
 
@@ -3934,6 +4333,7 @@ const (
 	InstanceLifecycleSpot                             InstanceLifecycle = "spot"
 	InstanceLifecycleOnDemand                         InstanceLifecycle = "on-demand"
 	InstanceLifecycleInterruptibleCapacityReservation InstanceLifecycle = "interruptible-capacity-reservation"
+	InstanceLifecycleCapacityBlock                    InstanceLifecycle = "capacity-block"
 )
 
 // Values returns all known values for InstanceLifecycle. Note that this can be
@@ -3945,6 +4345,7 @@ func (InstanceLifecycle) Values() []InstanceLifecycle {
 		"spot",
 		"on-demand",
 		"interruptible-capacity-reservation",
+		"capacity-block",
 	}
 }
 
@@ -5545,6 +5946,38 @@ const (
 	InstanceTypeC9gd24xlarge       InstanceType = "c9gd.24xlarge"
 	InstanceTypeC9gd48xlarge       InstanceType = "c9gd.48xlarge"
 	InstanceTypeC9gdMetal48xl      InstanceType = "c9gd.metal-48xl"
+	InstanceTypeR9gMedium          InstanceType = "r9g.medium"
+	InstanceTypeR9gLarge           InstanceType = "r9g.large"
+	InstanceTypeR9gXlarge          InstanceType = "r9g.xlarge"
+	InstanceTypeR9g2xlarge         InstanceType = "r9g.2xlarge"
+	InstanceTypeR9g4xlarge         InstanceType = "r9g.4xlarge"
+	InstanceTypeR9g8xlarge         InstanceType = "r9g.8xlarge"
+	InstanceTypeR9g12xlarge        InstanceType = "r9g.12xlarge"
+	InstanceTypeR9g16xlarge        InstanceType = "r9g.16xlarge"
+	InstanceTypeR9g24xlarge        InstanceType = "r9g.24xlarge"
+	InstanceTypeR9g48xlarge        InstanceType = "r9g.48xlarge"
+	InstanceTypeR9gMetal48xl       InstanceType = "r9g.metal-48xl"
+	InstanceTypeR9gdMedium         InstanceType = "r9gd.medium"
+	InstanceTypeR9gdLarge          InstanceType = "r9gd.large"
+	InstanceTypeR9gdXlarge         InstanceType = "r9gd.xlarge"
+	InstanceTypeR9gd2xlarge        InstanceType = "r9gd.2xlarge"
+	InstanceTypeR9gd4xlarge        InstanceType = "r9gd.4xlarge"
+	InstanceTypeR9gd8xlarge        InstanceType = "r9gd.8xlarge"
+	InstanceTypeR9gd12xlarge       InstanceType = "r9gd.12xlarge"
+	InstanceTypeR9gd16xlarge       InstanceType = "r9gd.16xlarge"
+	InstanceTypeR9gd24xlarge       InstanceType = "r9gd.24xlarge"
+	InstanceTypeR9gd48xlarge       InstanceType = "r9gd.48xlarge"
+	InstanceTypeR9gdMetal48xl      InstanceType = "r9gd.metal-48xl"
+	InstanceTypeM9gMedium          InstanceType = "m9g.medium"
+	InstanceTypeT8iNano            InstanceType = "t8i.nano"
+	InstanceTypeT8iMicro           InstanceType = "t8i.micro"
+	InstanceTypeT8iSmall           InstanceType = "t8i.small"
+	InstanceTypeT8iMedium          InstanceType = "t8i.medium"
+	InstanceTypeI8gMetal48xl       InstanceType = "i8g.metal-48xl"
+	InstanceTypeR8gb48xlarge       InstanceType = "r8gb.48xlarge"
+	InstanceTypeR8gbMetal48xl      InstanceType = "r8gb.metal-48xl"
+	InstanceTypeM9gdMedium         InstanceType = "m9gd.medium"
+	InstanceTypeTrn2u48xlarge      InstanceType = "trn2u.48xlarge"
 )
 
 // Values returns all known values for InstanceType. Note that this can be
@@ -6958,6 +7391,38 @@ func (InstanceType) Values() []InstanceType {
 		"c9gd.24xlarge",
 		"c9gd.48xlarge",
 		"c9gd.metal-48xl",
+		"r9g.medium",
+		"r9g.large",
+		"r9g.xlarge",
+		"r9g.2xlarge",
+		"r9g.4xlarge",
+		"r9g.8xlarge",
+		"r9g.12xlarge",
+		"r9g.16xlarge",
+		"r9g.24xlarge",
+		"r9g.48xlarge",
+		"r9g.metal-48xl",
+		"r9gd.medium",
+		"r9gd.large",
+		"r9gd.xlarge",
+		"r9gd.2xlarge",
+		"r9gd.4xlarge",
+		"r9gd.8xlarge",
+		"r9gd.12xlarge",
+		"r9gd.16xlarge",
+		"r9gd.24xlarge",
+		"r9gd.48xlarge",
+		"r9gd.metal-48xl",
+		"m9g.medium",
+		"t8i.nano",
+		"t8i.micro",
+		"t8i.small",
+		"t8i.medium",
+		"i8g.metal-48xl",
+		"r8gb.48xlarge",
+		"r8gb.metal-48xl",
+		"m9gd.medium",
+		"trn2u.48xlarge",
 	}
 }
 
@@ -7171,6 +7636,60 @@ func (IpamAssociatedResourceDiscoveryStatus) Values() []IpamAssociatedResourceDi
 	}
 }
 
+type IpamByoipAdvertisementType string
+
+// Enum values for IpamByoipAdvertisementType
+const (
+	IpamByoipAdvertisementTypeRegional IpamByoipAdvertisementType = "regional"
+	IpamByoipAdvertisementTypeGlobal   IpamByoipAdvertisementType = "global"
+)
+
+// Values returns all known values for IpamByoipAdvertisementType. Note that this
+// can be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (IpamByoipAdvertisementType) Values() []IpamByoipAdvertisementType {
+	return []IpamByoipAdvertisementType{
+		"regional",
+		"global",
+	}
+}
+
+type IpamByoipCidrState string
+
+// Enum values for IpamByoipCidrState
+const (
+	IpamByoipCidrStateAdvertised                         IpamByoipCidrState = "advertised"
+	IpamByoipCidrStateDeprovisioned                      IpamByoipCidrState = "deprovisioned"
+	IpamByoipCidrStateFailedDeprovision                  IpamByoipCidrState = "failed-deprovision"
+	IpamByoipCidrStateFailedProvision                    IpamByoipCidrState = "failed-provision"
+	IpamByoipCidrStatePendingAdvertising                 IpamByoipCidrState = "pending-advertising"
+	IpamByoipCidrStatePendingDeprovision                 IpamByoipCidrState = "pending-deprovision"
+	IpamByoipCidrStatePendingProvision                   IpamByoipCidrState = "pending-provision"
+	IpamByoipCidrStatePendingWithdrawal                  IpamByoipCidrState = "pending-withdrawal"
+	IpamByoipCidrStateProvisioned                        IpamByoipCidrState = "provisioned"
+	IpamByoipCidrStateProvisionedNotPubliclyAdvertisable IpamByoipCidrState = "provisioned-not-publicly-advertisable"
+)
+
+// Values returns all known values for IpamByoipCidrState. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (IpamByoipCidrState) Values() []IpamByoipCidrState {
+	return []IpamByoipCidrState{
+		"advertised",
+		"deprovisioned",
+		"failed-deprovision",
+		"failed-provision",
+		"pending-advertising",
+		"pending-deprovision",
+		"pending-provision",
+		"pending-withdrawal",
+		"provisioned",
+		"provisioned-not-publicly-advertisable",
+	}
+}
+
 type IpamComplianceStatus string
 
 // Enum values for IpamComplianceStatus
@@ -7237,6 +7756,46 @@ func (IpamExternalResourceVerificationTokenState) Values() []IpamExternalResourc
 		"create-in-progress",
 		"create-complete",
 		"create-failed",
+		"delete-in-progress",
+		"delete-complete",
+		"delete-failed",
+	}
+}
+
+type IpamInternetRegistryAssociationState string
+
+// Enum values for IpamInternetRegistryAssociationState
+const (
+	IpamInternetRegistryAssociationStatePendingEnable     IpamInternetRegistryAssociationState = "pending-enable"
+	IpamInternetRegistryAssociationStateCreateInProgress  IpamInternetRegistryAssociationState = "create-in-progress"
+	IpamInternetRegistryAssociationStateCreateFailed      IpamInternetRegistryAssociationState = "create-failed"
+	IpamInternetRegistryAssociationStateEnableInProgress  IpamInternetRegistryAssociationState = "enable-in-progress"
+	IpamInternetRegistryAssociationStateEnableComplete    IpamInternetRegistryAssociationState = "enable-complete"
+	IpamInternetRegistryAssociationStateEnableFailed      IpamInternetRegistryAssociationState = "enable-failed"
+	IpamInternetRegistryAssociationStateDisableInProgress IpamInternetRegistryAssociationState = "disable-in-progress"
+	IpamInternetRegistryAssociationStateDisableComplete   IpamInternetRegistryAssociationState = "disable-complete"
+	IpamInternetRegistryAssociationStateDisableFailed     IpamInternetRegistryAssociationState = "disable-failed"
+	IpamInternetRegistryAssociationStateDeleteInProgress  IpamInternetRegistryAssociationState = "delete-in-progress"
+	IpamInternetRegistryAssociationStateDeleteComplete    IpamInternetRegistryAssociationState = "delete-complete"
+	IpamInternetRegistryAssociationStateDeleteFailed      IpamInternetRegistryAssociationState = "delete-failed"
+)
+
+// Values returns all known values for IpamInternetRegistryAssociationState. Note
+// that this can be expanded in the future, and so it is only as up to date as the
+// client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (IpamInternetRegistryAssociationState) Values() []IpamInternetRegistryAssociationState {
+	return []IpamInternetRegistryAssociationState{
+		"pending-enable",
+		"create-in-progress",
+		"create-failed",
+		"enable-in-progress",
+		"enable-complete",
+		"enable-failed",
+		"disable-in-progress",
+		"disable-complete",
+		"disable-failed",
 		"delete-in-progress",
 		"delete-complete",
 		"delete-failed",
@@ -7937,6 +8496,100 @@ func (IpamResourceType) Values() []IpamResourceType {
 	}
 }
 
+type IpamRoutingPolicyRegistrationDeltaState string
+
+// Enum values for IpamRoutingPolicyRegistrationDeltaState
+const (
+	IpamRoutingPolicyRegistrationDeltaStatePending   IpamRoutingPolicyRegistrationDeltaState = "pending"
+	IpamRoutingPolicyRegistrationDeltaStatePublished IpamRoutingPolicyRegistrationDeltaState = "published"
+	IpamRoutingPolicyRegistrationDeltaStateFailed    IpamRoutingPolicyRegistrationDeltaState = "failed"
+)
+
+// Values returns all known values for IpamRoutingPolicyRegistrationDeltaState.
+// Note that this can be expanded in the future, and so it is only as up to date as
+// the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (IpamRoutingPolicyRegistrationDeltaState) Values() []IpamRoutingPolicyRegistrationDeltaState {
+	return []IpamRoutingPolicyRegistrationDeltaState{
+		"pending",
+		"published",
+		"failed",
+	}
+}
+
+type IpamRoutingPolicyRegistrationState string
+
+// Enum values for IpamRoutingPolicyRegistrationState
+const (
+	IpamRoutingPolicyRegistrationStatePendingActivate  IpamRoutingPolicyRegistrationState = "pending-activate"
+	IpamRoutingPolicyRegistrationStateActivateFailed   IpamRoutingPolicyRegistrationState = "activate-failed"
+	IpamRoutingPolicyRegistrationStateCreateInProgress IpamRoutingPolicyRegistrationState = "create-in-progress"
+	IpamRoutingPolicyRegistrationStateCreateComplete   IpamRoutingPolicyRegistrationState = "create-complete"
+	IpamRoutingPolicyRegistrationStateUpdateInProgress IpamRoutingPolicyRegistrationState = "update-in-progress"
+	IpamRoutingPolicyRegistrationStateUpdateComplete   IpamRoutingPolicyRegistrationState = "update-complete"
+	IpamRoutingPolicyRegistrationStateDeleteInProgress IpamRoutingPolicyRegistrationState = "delete-in-progress"
+	IpamRoutingPolicyRegistrationStateDeleteComplete   IpamRoutingPolicyRegistrationState = "delete-complete"
+)
+
+// Values returns all known values for IpamRoutingPolicyRegistrationState. Note
+// that this can be expanded in the future, and so it is only as up to date as the
+// client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (IpamRoutingPolicyRegistrationState) Values() []IpamRoutingPolicyRegistrationState {
+	return []IpamRoutingPolicyRegistrationState{
+		"pending-activate",
+		"activate-failed",
+		"create-in-progress",
+		"create-complete",
+		"update-in-progress",
+		"update-complete",
+		"delete-in-progress",
+		"delete-complete",
+	}
+}
+
+type IpamRpkiStatus string
+
+// Enum values for IpamRpkiStatus
+const (
+	IpamRpkiStatusValid   IpamRpkiStatus = "valid"
+	IpamRpkiStatusInvalid IpamRpkiStatus = "invalid"
+	IpamRpkiStatusUnknown IpamRpkiStatus = "unknown"
+)
+
+// Values returns all known values for IpamRpkiStatus. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (IpamRpkiStatus) Values() []IpamRpkiStatus {
+	return []IpamRpkiStatus{
+		"valid",
+		"invalid",
+		"unknown",
+	}
+}
+
+type IpamRpkiStrength string
+
+// Enum values for IpamRpkiStrength
+const (
+	IpamRpkiStrengthStrict     IpamRpkiStrength = "strict"
+	IpamRpkiStrengthPermissive IpamRpkiStrength = "permissive"
+)
+
+// Values returns all known values for IpamRpkiStrength. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (IpamRpkiStrength) Values() []IpamRpkiStrength {
+	return []IpamRpkiStrength{
+		"strict",
+		"permissive",
+	}
+}
+
 type IpamScopeExternalAuthorityType string
 
 // Enum values for IpamScopeExternalAuthorityType
@@ -8071,6 +8724,23 @@ func (IpamTier) Values() []IpamTier {
 	}
 }
 
+type IpScopeEnum string
+
+// Enum values for IpScopeEnum
+const (
+	IpScopeEnumPrivate IpScopeEnum = "private"
+)
+
+// Values returns all known values for IpScopeEnum. Note that this can be expanded
+// in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (IpScopeEnum) Values() []IpScopeEnum {
+	return []IpScopeEnum{
+		"private",
+	}
+}
+
 type IpSource string
 
 // Enum values for IpSource
@@ -8127,6 +8797,25 @@ func (Ipv6SupportValue) Values() []Ipv6SupportValue {
 	return []Ipv6SupportValue{
 		"enable",
 		"disable",
+	}
+}
+
+type IpVersionEnum string
+
+// Enum values for IpVersionEnum
+const (
+	IpVersionEnumIpv4 IpVersionEnum = "ipv4"
+	IpVersionEnumIpv6 IpVersionEnum = "ipv6"
+)
+
+// Values returns all known values for IpVersionEnum. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (IpVersionEnum) Values() []IpVersionEnum {
+	return []IpVersionEnum{
+		"ipv4",
+		"ipv6",
 	}
 }
 
@@ -8708,6 +9397,7 @@ const (
 	MarketTypeSpot                             MarketType = "spot"
 	MarketTypeCapacityBlock                    MarketType = "capacity-block"
 	MarketTypeInterruptibleCapacityReservation MarketType = "interruptible-capacity-reservation"
+	MarketTypeOnDemand                         MarketType = "on-demand"
 )
 
 // Values returns all known values for MarketType. Note that this can be expanded
@@ -8719,6 +9409,7 @@ func (MarketType) Values() []MarketType {
 		"spot",
 		"capacity-block",
 		"interruptible-capacity-reservation",
+		"on-demand",
 	}
 }
 
@@ -8816,6 +9507,16 @@ const (
 	MetricSpotTotalCountVcpu                    Metric = "spot-total-count-vcpu"
 	MetricSpotInterruptionRateInst              Metric = "spot-interruption-rate-inst"
 	MetricSpotInterruptionRateVcpu              Metric = "spot-interruption-rate-vcpu"
+	MetricCapacityTotalRequestedVcpu            Metric = "capacity-total-requested-vcpu"
+	MetricCapacityTotalFulfilledVcpu            Metric = "capacity-total-fulfilled-vcpu"
+	MetricSpotCapacityTotalRequestedVcpu        Metric = "spot-capacity-total-requested-vcpu"
+	MetricSpotCapacityTotalFulfilledVcpu        Metric = "spot-capacity-total-fulfilled-vcpu"
+	MetricCapacityRequestFulfillmentRate        Metric = "capacity-request-fulfillment-rate"
+	MetricAvgInstAzCountPerRequestedVcpu        Metric = "avg-inst-az-count-per-requested-vcpu"
+	MetricInstAzFulfillmentRate                 Metric = "inst-az-fulfillment-rate"
+	MetricSpotCapacityRequestFulfillmentRate    Metric = "spot-capacity-request-fulfillment-rate"
+	MetricSpotAvgInstAzCountPerRequestedVcpu    Metric = "spot-avg-inst-az-count-per-requested-vcpu"
+	MetricSpotInstAzFulfillmentRate             Metric = "spot-inst-az-fulfillment-rate"
 )
 
 // Values returns all known values for Metric. Note that this can be expanded in
@@ -8873,6 +9574,16 @@ func (Metric) Values() []Metric {
 		"spot-total-count-vcpu",
 		"spot-interruption-rate-inst",
 		"spot-interruption-rate-vcpu",
+		"capacity-total-requested-vcpu",
+		"capacity-total-fulfilled-vcpu",
+		"spot-capacity-total-requested-vcpu",
+		"spot-capacity-total-fulfilled-vcpu",
+		"capacity-request-fulfillment-rate",
+		"avg-inst-az-count-per-requested-vcpu",
+		"inst-az-fulfillment-rate",
+		"spot-capacity-request-fulfillment-rate",
+		"spot-avg-inst-az-count-per-requested-vcpu",
+		"spot-inst-az-fulfillment-rate",
 	}
 }
 
@@ -9112,6 +9823,29 @@ func (NestedVirtualizationSpecification) Values() []NestedVirtualizationSpecific
 	}
 }
 
+type NetworkCardInterfaceType string
+
+// Enum values for NetworkCardInterfaceType
+const (
+	NetworkCardInterfaceTypeInterface NetworkCardInterfaceType = "interface"
+	NetworkCardInterfaceTypeEfa       NetworkCardInterfaceType = "efa"
+	NetworkCardInterfaceTypeEfaOnly   NetworkCardInterfaceType = "efa-only"
+	NetworkCardInterfaceTypeSecondary NetworkCardInterfaceType = "secondary"
+)
+
+// Values returns all known values for NetworkCardInterfaceType. Note that this
+// can be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (NetworkCardInterfaceType) Values() []NetworkCardInterfaceType {
+	return []NetworkCardInterfaceType{
+		"interface",
+		"efa",
+		"efa-only",
+		"secondary",
+	}
+}
+
 type NetworkInterfaceAttribute string
 
 // Enum values for NetworkInterfaceAttribute
@@ -9258,6 +9992,25 @@ func (NetworkInterfaceType) Values() []NetworkInterfaceType {
 		"gateway_load_balancer_endpoint",
 		"iot_rules_managed",
 		"aws_codestar_connections_managed",
+	}
+}
+
+type NetworkProtocolEnum string
+
+// Enum values for NetworkProtocolEnum
+const (
+	NetworkProtocolEnumHttp  NetworkProtocolEnum = "http"
+	NetworkProtocolEnumHttps NetworkProtocolEnum = "https"
+)
+
+// Values returns all known values for NetworkProtocolEnum. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (NetworkProtocolEnum) Values() []NetworkProtocolEnum {
+	return []NetworkProtocolEnum{
+		"http",
+		"https",
 	}
 }
 
@@ -9446,7 +10199,8 @@ type PayerResponsibilityScope string
 
 // Enum values for PayerResponsibilityScope
 const (
-	PayerResponsibilityScopeVpcEndpointCharges PayerResponsibilityScope = "vpc-endpoint-charges"
+	PayerResponsibilityScopeVpcEndpointCharges     PayerResponsibilityScope = "vpc-endpoint-charges"
+	PayerResponsibilityScopeResourceGatewayCharges PayerResponsibilityScope = "resource-gateway-charges"
 )
 
 // Values returns all known values for PayerResponsibilityScope. Note that this
@@ -9456,6 +10210,7 @@ const (
 func (PayerResponsibilityScope) Values() []PayerResponsibilityScope {
 	return []PayerResponsibilityScope{
 		"vpc-endpoint-charges",
+		"resource-gateway-charges",
 	}
 }
 
@@ -9464,6 +10219,7 @@ type PayerResponsibilityType string
 // Enum values for PayerResponsibilityType
 const (
 	PayerResponsibilityTypeVpcEndpointAccount        PayerResponsibilityType = "vpc-endpoint-account"
+	PayerResponsibilityTypeResourceGatewayAccount    PayerResponsibilityType = "resource-gateway-account"
 	PayerResponsibilityTypeVpcEndpointServiceAccount PayerResponsibilityType = "vpc-endpoint-service-account"
 )
 
@@ -9474,6 +10230,7 @@ const (
 func (PayerResponsibilityType) Values() []PayerResponsibilityType {
 	return []PayerResponsibilityType{
 		"vpc-endpoint-account",
+		"resource-gateway-account",
 		"vpc-endpoint-service-account",
 	}
 }
@@ -10020,6 +10777,42 @@ func (ReservationType) Values() []ReservationType {
 	}
 }
 
+type ReservedCapacityAllocationStrategy string
+
+// Enum values for ReservedCapacityAllocationStrategy
+const (
+	ReservedCapacityAllocationStrategyPrioritized ReservedCapacityAllocationStrategy = "prioritized"
+)
+
+// Values returns all known values for ReservedCapacityAllocationStrategy. Note
+// that this can be expanded in the future, and so it is only as up to date as the
+// client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (ReservedCapacityAllocationStrategy) Values() []ReservedCapacityAllocationStrategy {
+	return []ReservedCapacityAllocationStrategy{
+		"prioritized",
+	}
+}
+
+type ReservedCapacityFallbackMarketType string
+
+// Enum values for ReservedCapacityFallbackMarketType
+const (
+	ReservedCapacityFallbackMarketTypeOnDemand ReservedCapacityFallbackMarketType = "on-demand"
+)
+
+// Values returns all known values for ReservedCapacityFallbackMarketType. Note
+// that this can be expanded in the future, and so it is only as up to date as the
+// client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (ReservedCapacityFallbackMarketType) Values() []ReservedCapacityFallbackMarketType {
+	return []ReservedCapacityFallbackMarketType{
+		"on-demand",
+	}
+}
+
 type ReservedInstanceState string
 
 // Enum values for ReservedInstanceState
@@ -10098,6 +10891,7 @@ const (
 	ResourceTypeElasticGpu                                             ResourceType = "elastic-gpu"
 	ResourceTypeExportImageTask                                        ResourceType = "export-image-task"
 	ResourceTypeExportInstanceTask                                     ResourceType = "export-instance-task"
+	ResourceTypeFcaPolicy                                              ResourceType = "fca-policy"
 	ResourceTypeFleet                                                  ResourceType = "fleet"
 	ResourceTypeFpgaImage                                              ResourceType = "fpga-image"
 	ResourceTypeHostReservation                                        ResourceType = "host-reservation"
@@ -10187,6 +10981,7 @@ const (
 	ResourceTypeIpamPrefixListResolver                                 ResourceType = "ipam-prefix-list-resolver"
 	ResourceTypeIpamPolicy                                             ResourceType = "ipam-policy"
 	ResourceTypeIpamPrefixListResolverTarget                           ResourceType = "ipam-prefix-list-resolver-target"
+	ResourceTypeIpamInternetRegistryAssociation                        ResourceType = "ipam-internet-registry-association"
 	ResourceTypeSecondaryInterface                                     ResourceType = "secondary-interface"
 	ResourceTypeSecondaryNetwork                                       ResourceType = "secondary-network"
 	ResourceTypeSecondarySubnet                                        ResourceType = "secondary-subnet"
@@ -10194,6 +10989,9 @@ const (
 	ResourceTypeVpnConcentrator                                        ResourceType = "vpn-concentrator"
 	ResourceTypeIpamPoolAllocation                                     ResourceType = "ipam-pool-allocation"
 	ResourceTypeCapacityReservationCancellationQuote                   ResourceType = "capacity-reservation-cancellation-quote"
+	ResourceTypeApplicationStatusCheck                                 ResourceType = "application-status-check"
+	ResourceTypeCapacityReservationModificationQuote                   ResourceType = "capacity-reservation-modification-quote"
+	ResourceTypeMetricCategory                                         ResourceType = "metric-category"
 )
 
 // Values returns all known values for ResourceType. Note that this can be
@@ -10215,6 +11013,7 @@ func (ResourceType) Values() []ResourceType {
 		"elastic-gpu",
 		"export-image-task",
 		"export-instance-task",
+		"fca-policy",
 		"fleet",
 		"fpga-image",
 		"host-reservation",
@@ -10304,6 +11103,7 @@ func (ResourceType) Values() []ResourceType {
 		"ipam-prefix-list-resolver",
 		"ipam-policy",
 		"ipam-prefix-list-resolver-target",
+		"ipam-internet-registry-association",
 		"secondary-interface",
 		"secondary-network",
 		"secondary-subnet",
@@ -10311,6 +11111,9 @@ func (ResourceType) Values() []ResourceType {
 		"vpn-concentrator",
 		"ipam-pool-allocation",
 		"capacity-reservation-cancellation-quote",
+		"application-status-check",
+		"capacity-reservation-modification-quote",
+		"metric-category",
 	}
 }
 
@@ -10334,6 +11137,31 @@ func (RIProductDescription) Values() []RIProductDescription {
 		"Linux/UNIX (Amazon VPC)",
 		"Windows",
 		"Windows (Amazon VPC)",
+	}
+}
+
+type Rir string
+
+// Enum values for Rir
+const (
+	RirRipe   Rir = "ripe"
+	RirApnic  Rir = "apnic"
+	RirArin   Rir = "arin"
+	RirLacnic Rir = "lacnic"
+	RirNicbr  Rir = "nicbr"
+)
+
+// Values returns all known values for Rir. Note that this can be expanded in the
+// future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (Rir) Values() []Rir {
+	return []Rir{
+		"ripe",
+		"apnic",
+		"arin",
+		"lacnic",
+		"nicbr",
 	}
 }
 
@@ -11092,6 +11920,31 @@ func (ServiceType) Values() []ServiceType {
 	}
 }
 
+type SeverityLabel string
+
+// Enum values for SeverityLabel
+const (
+	SeverityLabelInformational SeverityLabel = "informational"
+	SeverityLabelLow           SeverityLabel = "low"
+	SeverityLabelMedium        SeverityLabel = "medium"
+	SeverityLabelHigh          SeverityLabel = "high"
+	SeverityLabelCritical      SeverityLabel = "critical"
+)
+
+// Values returns all known values for SeverityLabel. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (SeverityLabel) Values() []SeverityLabel {
+	return []SeverityLabel{
+		"informational",
+		"low",
+		"medium",
+		"high",
+		"critical",
+	}
+}
+
 type ShutdownBehavior string
 
 // Enum values for ShutdownBehavior
@@ -11618,6 +12471,48 @@ func (SummaryStatus) Values() []SummaryStatus {
 	}
 }
 
+type SupportabilityMarketType string
+
+// Enum values for SupportabilityMarketType
+const (
+	SupportabilityMarketTypeOnDemand SupportabilityMarketType = "on-demand"
+	SupportabilityMarketTypeSpot     SupportabilityMarketType = "spot"
+)
+
+// Values returns all known values for SupportabilityMarketType. Note that this
+// can be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (SupportabilityMarketType) Values() []SupportabilityMarketType {
+	return []SupportabilityMarketType{
+		"on-demand",
+		"spot",
+	}
+}
+
+type SupportabilityScore string
+
+// Enum values for SupportabilityScore
+const (
+	SupportabilityScoreHigh        SupportabilityScore = "high"
+	SupportabilityScoreMedium      SupportabilityScore = "medium"
+	SupportabilityScoreLow         SupportabilityScore = "low"
+	SupportabilityScoreUnsupported SupportabilityScore = "unsupported"
+)
+
+// Values returns all known values for SupportabilityScore. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (SupportabilityScore) Values() []SupportabilityScore {
+	return []SupportabilityScore{
+		"high",
+		"medium",
+		"low",
+		"unsupported",
+	}
+}
+
 type SupportedAdditionalProcessorFeature string
 
 // Enum values for SupportedAdditionalProcessorFeature
@@ -12012,6 +12907,70 @@ func (TransitGatewayAssociationState) Values() []TransitGatewayAssociationState 
 	}
 }
 
+type TransitGatewayAttachmentNatGatewaySupportState string
+
+// Enum values for TransitGatewayAttachmentNatGatewaySupportState
+const (
+	TransitGatewayAttachmentNatGatewaySupportStateEnabled   TransitGatewayAttachmentNatGatewaySupportState = "enabled"
+	TransitGatewayAttachmentNatGatewaySupportStateDisabled  TransitGatewayAttachmentNatGatewaySupportState = "disabled"
+	TransitGatewayAttachmentNatGatewaySupportStateEnabling  TransitGatewayAttachmentNatGatewaySupportState = "enabling"
+	TransitGatewayAttachmentNatGatewaySupportStateDisabling TransitGatewayAttachmentNatGatewaySupportState = "disabling"
+)
+
+// Values returns all known values for
+// TransitGatewayAttachmentNatGatewaySupportState. Note that this can be expanded
+// in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (TransitGatewayAttachmentNatGatewaySupportState) Values() []TransitGatewayAttachmentNatGatewaySupportState {
+	return []TransitGatewayAttachmentNatGatewaySupportState{
+		"enabled",
+		"disabled",
+		"enabling",
+		"disabling",
+	}
+}
+
+type TransitGatewayAttachmentNatGatewaySupportValue string
+
+// Enum values for TransitGatewayAttachmentNatGatewaySupportValue
+const (
+	TransitGatewayAttachmentNatGatewaySupportValueEnable  TransitGatewayAttachmentNatGatewaySupportValue = "enable"
+	TransitGatewayAttachmentNatGatewaySupportValueDisable TransitGatewayAttachmentNatGatewaySupportValue = "disable"
+)
+
+// Values returns all known values for
+// TransitGatewayAttachmentNatGatewaySupportValue. Note that this can be expanded
+// in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (TransitGatewayAttachmentNatGatewaySupportValue) Values() []TransitGatewayAttachmentNatGatewaySupportValue {
+	return []TransitGatewayAttachmentNatGatewaySupportValue{
+		"enable",
+		"disable",
+	}
+}
+
+type TransitGatewayAttachmentNatSystemRouteSupportValue string
+
+// Enum values for TransitGatewayAttachmentNatSystemRouteSupportValue
+const (
+	TransitGatewayAttachmentNatSystemRouteSupportValueEnable  TransitGatewayAttachmentNatSystemRouteSupportValue = "enable"
+	TransitGatewayAttachmentNatSystemRouteSupportValueDisable TransitGatewayAttachmentNatSystemRouteSupportValue = "disable"
+)
+
+// Values returns all known values for
+// TransitGatewayAttachmentNatSystemRouteSupportValue. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (TransitGatewayAttachmentNatSystemRouteSupportValue) Values() []TransitGatewayAttachmentNatSystemRouteSupportValue {
+	return []TransitGatewayAttachmentNatSystemRouteSupportValue{
+		"enable",
+		"disable",
+	}
+}
+
 type TransitGatewayAttachmentResourceType string
 
 // Enum values for TransitGatewayAttachmentResourceType
@@ -12262,6 +13221,29 @@ func (TransitGatewayMulticastDomainState) Values() []TransitGatewayMulticastDoma
 	}
 }
 
+type TransitGatewayNatRuleState string
+
+// Enum values for TransitGatewayNatRuleState
+const (
+	TransitGatewayNatRuleStatePending     TransitGatewayNatRuleState = "pending"
+	TransitGatewayNatRuleStateActivated   TransitGatewayNatRuleState = "activated"
+	TransitGatewayNatRuleStateDeactivated TransitGatewayNatRuleState = "deactivated"
+	TransitGatewayNatRuleStateDeleting    TransitGatewayNatRuleState = "deleting"
+)
+
+// Values returns all known values for TransitGatewayNatRuleState. Note that this
+// can be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (TransitGatewayNatRuleState) Values() []TransitGatewayNatRuleState {
+	return []TransitGatewayNatRuleState{
+		"pending",
+		"activated",
+		"deactivated",
+		"deleting",
+	}
+}
+
 type TransitGatewayPolicyTableEntryState string
 
 // Enum values for TransitGatewayPolicyTableEntryState
@@ -12457,6 +13439,7 @@ type TransitGatewayRouteType string
 const (
 	TransitGatewayRouteTypeStatic     TransitGatewayRouteType = "static"
 	TransitGatewayRouteTypePropagated TransitGatewayRouteType = "propagated"
+	TransitGatewayRouteTypeSystem     TransitGatewayRouteType = "system"
 )
 
 // Values returns all known values for TransitGatewayRouteType. Note that this can
@@ -12467,6 +13450,7 @@ func (TransitGatewayRouteType) Values() []TransitGatewayRouteType {
 	return []TransitGatewayRouteType{
 		"static",
 		"propagated",
+		"system",
 	}
 }
 
@@ -12560,6 +13544,7 @@ const (
 	UnlimitedSupportedInstanceFamilyT3  UnlimitedSupportedInstanceFamily = "t3"
 	UnlimitedSupportedInstanceFamilyT3a UnlimitedSupportedInstanceFamily = "t3a"
 	UnlimitedSupportedInstanceFamilyT4g UnlimitedSupportedInstanceFamily = "t4g"
+	UnlimitedSupportedInstanceFamilyT8i UnlimitedSupportedInstanceFamily = "t8i"
 )
 
 // Values returns all known values for UnlimitedSupportedInstanceFamily. Note that
@@ -12573,6 +13558,7 @@ func (UnlimitedSupportedInstanceFamily) Values() []UnlimitedSupportedInstanceFam
 		"t3",
 		"t3a",
 		"t4g",
+		"t8i",
 	}
 }
 
@@ -13184,6 +14170,7 @@ const (
 	VpcEndpointTypeGatewayLoadBalancer VpcEndpointType = "GatewayLoadBalancer"
 	VpcEndpointTypeResource            VpcEndpointType = "Resource"
 	VpcEndpointTypeServiceNetwork      VpcEndpointType = "ServiceNetwork"
+	VpcEndpointTypeTunnel              VpcEndpointType = "Tunnel"
 )
 
 // Values returns all known values for VpcEndpointType. Note that this can be
@@ -13197,6 +14184,7 @@ func (VpcEndpointType) Values() []VpcEndpointType {
 		"GatewayLoadBalancer",
 		"Resource",
 		"ServiceNetwork",
+		"Tunnel",
 	}
 }
 
@@ -13240,6 +14228,7 @@ type VpcState string
 const (
 	VpcStatePending   VpcState = "pending"
 	VpcStateAvailable VpcState = "available"
+	VpcStateDeleting  VpcState = "deleting"
 )
 
 // Values returns all known values for VpcState. Note that this can be expanded in
@@ -13250,6 +14239,7 @@ func (VpcState) Values() []VpcState {
 	return []VpcState{
 		"pending",
 		"available",
+		"deleting",
 	}
 }
 
@@ -13429,5 +14419,24 @@ func (WeekDay) Values() []WeekDay {
 		"thursday",
 		"friday",
 		"saturday",
+	}
+}
+
+type ZeroSizePreference string
+
+// Enum values for ZeroSizePreference
+const (
+	ZeroSizePreferenceRetain  ZeroSizePreference = "retain"
+	ZeroSizePreferenceDefault ZeroSizePreference = "default"
+)
+
+// Values returns all known values for ZeroSizePreference. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (ZeroSizePreference) Values() []ZeroSizePreference {
+	return []ZeroSizePreference{
+		"retain",
+		"default",
 	}
 }

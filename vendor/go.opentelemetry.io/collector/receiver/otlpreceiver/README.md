@@ -41,6 +41,27 @@ The following settings are configurable:
   [security best practices doc](https://opentelemetry.io/docs/security/config-best-practices/#protect-against-denial-of-service-attacks)
   to understand how to set the endpoint in different environments.
 
+## Profiles Development Version
+
+This implements the Profiles development-version mechanism defined in the
+[OTLP specification](https://github.com/open-telemetry/opentelemetry-proto/blob/1b0835ea26b8499510eae45a1ffa13a2b51d30c6/docs/specification.md#profiles-development-version).
+The Profiles receiver supports only the development version corresponding to
+its compiled-in schema, exposed as
+[`pprofileotlp.DevelopmentVersion`](../../pdata/pprofile/pprofileotlp/version.go).
+It is not configurable.
+
+Missing version metadata identifies the initial development version. Malformed,
+repeated, or unsupported `otlp-profiles-development-version` gRPC metadata or
+`OTLP-Profiles-Development-Version` HTTP headers are rejected before decoding,
+with gRPC `INVALID_ARGUMENT` or HTTP `400 Bad Request` respectively.
+
+The Collector decodes and processes incoming data, then serializes new export
+requests. Its OTLP exporters set the version for their own schema; the incoming
+version metadata does not need to be preserved through the pipeline. There is
+no version negotiation or conversion between development versions. When a
+future build adopts a new development version, senders and receivers must use
+compatible schemas; a newer receiver will not automatically accept older versions.
+
 ## Advanced Configuration
 
 Several helper files are leveraged to provide additional capabilities automatically:
@@ -57,15 +78,15 @@ gRPC. The HTTP/JSON address is the same as gRPC as the protocol is recognized
 and processed accordingly. Note the serialization format needs to be [OTLP JSON](https://opentelemetry.io/docs/specs/otlp/#json-protobuf-encoding).
 
 The HTTP/JSON configuration also provides `traces_url_path`,
-`metrics_url_path`, `logs_url_path`, and `profiles_url_path` configurations to
-allow the URL paths that signal data needs to be sent to be modified per signal
-type.  These default to `/v1/traces`, `/v1/metrics`, `/v1/logs`, and
-`/v1/profiles` respectively.
+`metrics_url_path`, and `logs_url_path` configurations to allow the URL paths
+for trace, metric, and log data to be modified. These default to `/v1/traces`,
+`/v1/metrics`, and `/v1/logs` respectively. While the profiles signal is in
+development, the receiver serves it at the fixed path `/v1development/profiles`.
 
-To write traces with HTTP/JSON, `POST` to `[address]/[traces_url_path]` for
+To write data with HTTP/JSON, `POST` to `[address]/[traces_url_path]` for
 traces, to `[address]/[metrics_url_path]` for metrics, to
-`[address]/[logs_url_path]` for logs, and to `[address]/[profiles_url_path]` for
-profiles.
+`[address]/[logs_url_path]` for logs, and to
+`[address]/v1development/profiles` for profiles.
 The default port is `4318`.  When using the `otlphttpexporter` peer to
 communicate with this component, use the `traces_endpoint`,
 `metrics_endpoint`, `logs_endpoint`, and `profiles_endpoint` settings in the

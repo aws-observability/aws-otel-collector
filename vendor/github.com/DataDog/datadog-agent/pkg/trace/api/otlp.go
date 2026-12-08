@@ -50,6 +50,22 @@ import (
 // computed for the resource spans.
 const keyStatsComputed = "_dd.stats_computed"
 
+// resolveClientComputedStats determines whether APM stats have already been computed for
+// the given resource spans. The _dd.stats_computed resource attribute takes precedence over
+// the HTTP header when explicitly set:
+//   - true / any non-empty, non-"false" value → stats already computed (concentrator skips them)
+//   - false (bool or string "false")           → force stats computation via concentrator
+//
+// When the attribute is absent, fromHeader (derived from Datadog-Client-Computed-Stats) is used.
+func resolveClientComputedStats(attrs pcommon.Map, fromHeader bool) bool {
+	_, ok := attrs.Get(keyStatsComputed)
+	if !ok {
+		return fromHeader
+	}
+	s := transform.GetOTelAttrVal(attrs, true, keyStatsComputed)
+	return s != "" && s != "false"
+}
+
 var _ (ptraceotlp.GRPCServer) = (*OTLPReceiver)(nil)
 
 // OTLPReceiver implements an OpenTelemetry Collector receiver which accepts incoming
@@ -99,6 +115,11 @@ func NewOTLPReceiver(out chan<- *Payload, cfg *config.AgentConfig, statsd statsd
 		enableReceiveResourceSpansV2Val = 0.0
 	}
 	_ = statsd.Gauge("datadog.trace_agent.otlp.enable_receive_resource_spans_v2", enableReceiveResourceSpansV2Val, nil, 1)
+	enableContainerTagsV2Val := 1.0
+	if cfg.HasFeature("disable_otlp_container_tags_v2") {
+		enableContainerTagsV2Val = 0.0
+	}
+	_ = statsd.Gauge("datadog.trace_agent.otlp.enable_container_tags_v2", enableContainerTagsV2Val, nil, 1)
 	grpcMaxRecvMsgSize := 10 * 1024 * 1024
 	if cfg.OTLPReceiver.GrpcMaxRecvMsgSizeMib > 0 {
 		grpcMaxRecvMsgSize = cfg.OTLPReceiver.GrpcMaxRecvMsgSizeMib * 1024 * 1024
@@ -280,7 +301,7 @@ func (o *OTLPReceiver) receiveResourceSpansV2(ctx context.Context, rspans ptrace
 	if srcok {
 		switch src.Kind {
 		case source.HostnameKind:
-			hostname = src.Identifier
+			hostname = src.Identifier //nolint:staticcheck // SA1019: intentional during Step 1 of the Source.Identifier migration (datadog-agent#51116); this call site migrates to SourceIdentifier.Primary in Step 2
 		default:
 			// We are not on a hostname (serverless), hence the hostname is empty
 			hostname = ""
@@ -288,7 +309,11 @@ func (o *OTLPReceiver) receiveResourceSpansV2(ctx context.Context, rspans ptrace
 	} else {
 		// fallback hostname
 		hostname = o.conf.Hostname
-		src = source.Source{Kind: source.HostnameKind, Identifier: hostname}
+		src = source.Source{
+			Kind:             source.HostnameKind,
+			Identifier:       hostname, //nolint:staticcheck // SA1019: intentional during Step 1 of the Source.Identifier migration (datadog-agent#51116); this call site migrates to SourceIdentifier.Primary in Step 2
+			SourceIdentifier: source.SourceIdentifier{Primary: hostname},
+		}
 	}
 
 	// Create a single accessor for all resource-level semantic lookups below, avoiding
@@ -297,7 +322,7 @@ func (o *OTLPReceiver) receiveResourceSpansV2(ctx context.Context, rspans ptrace
 
 	// Get container ID from OTel semantic conventions
 	containerID := transform.LookupSemanticStringWithAccessor(resAccessor, semantics.ConceptContainerID, true)
-	if containerID == "" && !o.conf.HasFeature("enable_otlp_container_tags_v2") {
+	if containerID == "" && o.conf.HasFeature("disable_otlp_container_tags_v2") {
 		containerID = transform.LookupSemanticStringWithAccessor(resAccessor, semantics.ConceptK8sPodUID, true)
 	}
 
@@ -307,7 +332,7 @@ func (o *OTLPReceiver) receiveResourceSpansV2(ctx context.Context, rspans ptrace
 	// Get container tags from OTel semantic conventions
 	var containerTags string
 	var builder *strings.Builder
-	if o.conf.HasFeature("enable_otlp_container_tags_v2") {
+	if !o.conf.HasFeature("disable_otlp_container_tags_v2") {
 		// As part of extracting container tags, we remove some of the corresponding resource attributes
 		// from otelres so that OtelSpanToDDSpan does not duplicate them as span attributes.
 		// Because otelres is immutable when this function is called from the Datadog exporter,
@@ -367,7 +392,7 @@ func (o *OTLPReceiver) receiveResourceSpansV2(ctx context.Context, rspans ptrace
 	_ = o.statsd.Count("datadog.trace_agent.otlp.traces", int64(len(tracesByID)), tags, 1)
 	p := Payload{
 		Source:                 tagstats,
-		ClientComputedStats:    transform.GetOTelAttrVal(otelres.Attributes(), true, keyStatsComputed) != "" || clientComputedStats,
+		ClientComputedStats:    resolveClientComputedStats(otelres.Attributes(), clientComputedStats),
 		ClientComputedTopLevel: o.conf.HasFeature("enable_otlp_compute_top_level_by_span_kind"),
 		TracerPayload: &pb.TracerPayload{
 			Hostname:      hostname,
@@ -396,7 +421,11 @@ func (o *OTLPReceiver) receiveResourceSpansV1(ctx context.Context, rspans ptrace
 	hostFromMap := func(m map[string]string, key string) {
 		// hostFromMap sets the hostname to m[key] if it is set.
 		if v, ok := m[key]; ok {
-			src = source.Source{Kind: source.HostnameKind, Identifier: v}
+			src = source.Source{
+				Kind:             source.HostnameKind,
+				Identifier:       v, //nolint:staticcheck // SA1019: intentional during Step 1 of the Source.Identifier migration (datadog-agent#51116); this call site migrates to SourceIdentifier.Primary in Step 2
+				SourceIdentifier: source.SourceIdentifier{Primary: v},
+			}
 			srcok = true
 		}
 	}
@@ -482,7 +511,7 @@ func (o *OTLPReceiver) receiveResourceSpansV1(ctx context.Context, rspans ptrace
 	if srcok {
 		switch src.Kind {
 		case source.HostnameKind:
-			hostname = src.Identifier
+			hostname = src.Identifier //nolint:staticcheck // SA1019: intentional during Step 1 of the Source.Identifier migration (datadog-agent#51116); this call site migrates to SourceIdentifier.Primary in Step 2
 		default:
 			// We are not on a hostname (serverless), hence the hostname is empty
 			hostname = ""
@@ -490,7 +519,11 @@ func (o *OTLPReceiver) receiveResourceSpansV1(ctx context.Context, rspans ptrace
 	} else {
 		// fallback hostname
 		hostname = o.conf.Hostname
-		src = source.Source{Kind: source.HostnameKind, Identifier: hostname}
+		src = source.Source{
+			Kind:             source.HostnameKind,
+			Identifier:       hostname, //nolint:staticcheck // SA1019: intentional during Step 1 of the Source.Identifier migration (datadog-agent#51116); this call site migrates to SourceIdentifier.Primary in Step 2
+			SourceIdentifier: source.SourceIdentifier{Primary: hostname},
+		}
 	}
 	p.TracerPayload = &pb.TracerPayload{
 		Hostname:        hostname,
@@ -567,9 +600,15 @@ func (o *OTLPReceiver) createChunks(tracesByID map[uint64]pb.Trace, prioritiesBy
 		var samplingPriorty sampler.SamplingPriority
 		var decisionMaker string
 		if p, ok := prioritiesByID[k]; ok {
-			// a manual decision has been made by the user
 			samplingPriorty = p
-			decisionMaker = "-4"
+			if dm, ok := tracerDecisionMaker(spans); ok {
+				// the sampling decision was made upstream by a Datadog SDK exporting OTLP
+				// (e.g. remote or adaptive sampling rules); preserve its decision maker.
+				decisionMaker = dm
+			} else {
+				// a manual decision has been made by the user
+				decisionMaker = "-4"
+			}
 		} else {
 			// we use the probabilistic sampler to decide
 			samplingPriorty = o.sample(k)
@@ -584,6 +623,58 @@ func (o *OTLPReceiver) createChunks(tracesByID map[uint64]pb.Trace, prioritiesBy
 		traceChunks = append(traceChunks, chunk)
 	}
 	return traceChunks
+}
+
+// tracerDecisionMaker returns the sampling decision maker set upstream by the tracer on
+// any span of the chunk, either as a `_dd.p.dm` attribute or, failing that, as the `t.dm`
+// field of the `dd` member of the W3C tracestate. Only well-formed values are returned.
+func tracerDecisionMaker(spans pb.Trace) (string, bool) {
+	for _, s := range spans {
+		if dm, ok := s.Meta["_dd.p.dm"]; ok && isValidDecisionMaker(dm) {
+			return dm, true
+		}
+	}
+	for _, s := range spans {
+		if dm, ok := decisionMakerFromTracestate(s.Meta["w3c.tracestate"]); ok {
+			return dm, true
+		}
+	}
+	return "", false
+}
+
+// decisionMakerFromTracestate extracts `t.dm` from the `dd` member of a W3C tracestate,
+// e.g. "dd=s:2;t.dm:-12,other=value" yields "-12".
+func decisionMakerFromTracestate(ts string) (string, bool) {
+	for ts != "" {
+		var member string
+		member, ts, _ = strings.Cut(ts, ",")
+		key, value, ok := strings.Cut(strings.TrimSpace(member), "=")
+		if !ok || key != "dd" {
+			continue
+		}
+		for value != "" {
+			var field string
+			field, value, _ = strings.Cut(value, ";")
+			if dm, ok := strings.CutPrefix(field, "t.dm:"); ok && isValidDecisionMaker(dm) {
+				return dm, true
+			}
+		}
+		return "", false
+	}
+	return "", false
+}
+
+// isValidDecisionMaker reports whether dm looks like a sampling decision maker: "-" followed by digits.
+func isValidDecisionMaker(dm string) bool {
+	if len(dm) < 2 || dm[0] != '-' {
+		return false
+	}
+	for i := 1; i < len(dm); i++ {
+		if dm[i] < '0' || dm[i] > '9' {
+			return false
+		}
+	}
+	return true
 }
 
 // convertSpan converts the span in to a Datadog span, and uses the res resource and the lib instrumentation
@@ -631,8 +722,10 @@ func (o *OTLPReceiver) convertSpan(res pcommon.Resource, lib pcommon.Instrumenta
 		switch v.Type() {
 		case pcommon.ValueTypeDouble:
 			transform.SetMetricOTLP(span, k, v.Double())
+			dropResourceMetaOverriddenBySpanMetric(span, res, k)
 		case pcommon.ValueTypeInt:
 			transform.SetMetricOTLP(span, k, float64(v.Int()))
+			dropResourceMetaOverriddenBySpanMetric(span, res, k)
 		default:
 			// Exclude Datadog APM conventions.
 			// These are handled below explicitly.
@@ -731,6 +824,15 @@ func (o *OTLPReceiver) convertSpan(res pcommon.Resource, lib pcommon.Instrumenta
 		span.Type = transform.SpanKind2Type(in, res)
 	}
 	return span
+}
+
+// dropResourceMetaOverriddenBySpanMetric removes the Meta entry copied from the resource attribute k
+// when a numeric span attribute with the same key has been stored in Metrics. Span attributes take
+// precedence over resource attributes, so the resource value must not linger as a duplicate tag.
+func dropResourceMetaOverriddenBySpanMetric(span *pb.Span, res pcommon.Resource, k string) {
+	if _, ok := res.Attributes().Get(k); ok {
+		delete(span.Meta, k)
+	}
 }
 
 // resourceFromTags attempts to deduce a more accurate span resource from the given list of tags meta.

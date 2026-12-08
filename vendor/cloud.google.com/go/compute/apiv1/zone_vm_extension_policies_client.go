@@ -87,7 +87,7 @@ func defaultZoneVmExtensionPoliciesRESTCallOptions() *ZoneVmExtensionPoliciesCal
 	}
 }
 
-// internalZoneVmExtensionPoliciesClient is an interface that defines the methods available from Google Compute Engine API.
+// internalZoneVmExtensionPoliciesClient is an interface that defines the methods available from Compute Engine API.
 type internalZoneVmExtensionPoliciesClient interface {
 	Close() error
 	setGoogleClientInfo(...string)
@@ -99,10 +99,12 @@ type internalZoneVmExtensionPoliciesClient interface {
 	Update(context.Context, *computepb.UpdateZoneVmExtensionPolicyRequest, ...gax.CallOption) (*Operation, error)
 }
 
-// ZoneVmExtensionPoliciesClient is a client for interacting with Google Compute Engine API.
+// ZoneVmExtensionPoliciesClient is a client for interacting with Compute Engine API.
 // Methods, except Close, may be called concurrently. However, fields must not be modified concurrently with method calls.
 //
 // The ZoneVmExtensionPolicies API.
+//
+// This client uses ZoneVmExtensionPolicies version 2026-09-01.
 type ZoneVmExtensionPoliciesClient struct {
 	// The internal transport-dependent client.
 	internalClient internalZoneVmExtensionPoliciesClient
@@ -113,7 +115,7 @@ type ZoneVmExtensionPoliciesClient struct {
 
 // Wrapper methods routed to the internal client.
 
-// Close closes the connection to the API service. The user should invoke this when
+// Close closes the connection to the API service. **Always** call Close() when
 // the client is no longer required.
 func (c *ZoneVmExtensionPoliciesClient) Close() error {
 	return c.internalClient.Close()
@@ -134,12 +136,12 @@ func (c *ZoneVmExtensionPoliciesClient) Connection() *grpc.ClientConn {
 	return c.internalClient.Connection()
 }
 
-// Delete deletes a specified zone VM extension policy.
+// Delete deletes a specified zone VM extension policy within a project.
 func (c *ZoneVmExtensionPoliciesClient) Delete(ctx context.Context, req *computepb.DeleteZoneVmExtensionPolicyRequest, opts ...gax.CallOption) (*Operation, error) {
 	return c.internalClient.Delete(ctx, req, opts...)
 }
 
-// Get retrieves details of a specific zone VM extension policy.
+// Get retrieves details of a specific zone VM extension policy within a project.
 func (c *ZoneVmExtensionPoliciesClient) Get(ctx context.Context, req *computepb.GetZoneVmExtensionPolicyRequest, opts ...gax.CallOption) (*computepb.VmExtensionPolicy, error) {
 	return c.internalClient.Get(ctx, req, opts...)
 }
@@ -154,7 +156,7 @@ func (c *ZoneVmExtensionPoliciesClient) List(ctx context.Context, req *computepb
 	return c.internalClient.List(ctx, req, opts...)
 }
 
-// Update modifies an existing zone VM extension policy.
+// Update modifies an existing zone VM extension policy within a project.
 func (c *ZoneVmExtensionPoliciesClient) Update(ctx context.Context, req *computepb.UpdateZoneVmExtensionPolicyRequest, opts ...gax.CallOption) (*Operation, error) {
 	return c.internalClient.Update(ctx, req, opts...)
 }
@@ -226,6 +228,41 @@ func NewZoneVmExtensionPoliciesRESTClient(ctx context.Context, opts ...option.Cl
 		callOpts.List = append(callOpts.List, gax.WithClientMetrics(metrics))
 		callOpts.Update = append(callOpts.Update, gax.WithClientMetrics(metrics))
 	}
+	if gax.IsFeatureEnabled("TRACING") {
+		tracing := gax.NewClientTracing(
+			gax.WithTracingAttributes(map[string]string{
+				gax.ClientService:  "compute",
+				gax.ClientVersion:  getVersionClient(),
+				gax.ClientArtifact: "cloud.google.com/go/compute/apiv1",
+				gax.RPCSystem:      "http",
+				gax.URLDomain:      "compute.googleapis.com",
+			}),
+		)
+
+		callOpts.Delete = append(callOpts.Delete, gax.WithClientTracing(tracing))
+		callOpts.Get = append(callOpts.Get, gax.WithClientTracing(tracing))
+		callOpts.Insert = append(callOpts.Insert, gax.WithClientTracing(tracing))
+		callOpts.List = append(callOpts.List, gax.WithClientTracing(tracing))
+		callOpts.Update = append(callOpts.Update, gax.WithClientTracing(tracing))
+	}
+	if gax.IsFeatureEnabled("LOGGING") {
+		logging := gax.NewClientLogging(
+			gax.WithLoggerProvider(c.logger),
+			gax.WithLoggingAttributes(map[string]string{
+				gax.ClientService:  "compute",
+				gax.ClientVersion:  getVersionClient(),
+				gax.ClientArtifact: "cloud.google.com/go/compute/apiv1",
+				gax.RPCSystem:      "http",
+				gax.URLDomain:      "compute.googleapis.com",
+			}),
+		)
+
+		callOpts.Delete = append(callOpts.Delete, gax.WithClientLogging(logging))
+		callOpts.Get = append(callOpts.Get, gax.WithClientLogging(logging))
+		callOpts.Insert = append(callOpts.Insert, gax.WithClientLogging(logging))
+		callOpts.List = append(callOpts.List, gax.WithClientLogging(logging))
+		callOpts.Update = append(callOpts.Update, gax.WithClientLogging(logging))
+	}
 
 	o := []option.ClientOption{
 		option.WithHTTPClient(httpClient),
@@ -260,10 +297,11 @@ func (c *zoneVmExtensionPoliciesRESTClient) setGoogleClientInfo(keyval ...string
 	kv = append(kv, "gapic", getVersionClient(), "gax", gax.Version, "rest", "UNKNOWN", "pb", protoVersion)
 	c.xGoogHeaders = []string{
 		"x-goog-api-client", gax.XGoogHeader(kv...),
+		"x-goog-api-version", "2026-09-01",
 	}
 }
 
-// Close closes the connection to the API service. The user should invoke this when
+// Close closes the connection to the API service. **Always** call Close() when
 // the client is no longer required.
 func (c *zoneVmExtensionPoliciesRESTClient) Close() error {
 	// Replace httpClient with nil to force cleanup.
@@ -281,10 +319,17 @@ func (c *zoneVmExtensionPoliciesRESTClient) Connection() *grpc.ClientConn {
 	return nil
 }
 
-// Delete deletes a specified zone VM extension policy.
+// Delete deletes a specified zone VM extension policy within a project.
 func (c *zoneVmExtensionPoliciesRESTClient) Delete(ctx context.Context, req *computepb.DeleteZoneVmExtensionPolicyRequest, opts ...gax.CallOption) (*Operation, error) {
 	baseUrl, err := url.Parse(c.endpoint)
 	if err != nil {
+		return nil, err
+	}
+	if err = gax.ValidatePathExpressions(
+		req.GetProject(),
+		req.GetZone(),
+		req.GetVmExtensionPolicy(),
+	); err != nil {
 		return nil, err
 	}
 	baseUrl.Path += fmt.Sprintf("/compute/v1/projects/%v/zones/%v/vmExtensionPolicies/%v", req.GetProject(), req.GetZone(), req.GetVmExtensionPolicy())
@@ -302,9 +347,6 @@ func (c *zoneVmExtensionPoliciesRESTClient) Delete(ctx context.Context, req *com
 	hds = append(c.xGoogHeaders, hds...)
 	hds = append(hds, "Content-Type", "application/json")
 	headers := gax.BuildHeaders(ctx, hds...)
-	if gax.IsFeatureEnabled("TRACING") || gax.IsFeatureEnabled("LOGGING") {
-		ctx = callctx.WithTelemetryContext(ctx, "resource_name", fmt.Sprintf("//compute.googleapis.com/projects/%v/zones/%v/vmExtensionPolicies/%v", req.GetProject(), req.GetZone(), req.GetVmExtensionPolicy()))
-	}
 	if gax.IsFeatureEnabled("METRICS") || gax.IsFeatureEnabled("TRACING") || gax.IsFeatureEnabled("LOGGING") {
 		ctx = callctx.WithTelemetryContext(ctx, "rpc_method", "google.cloud.compute.v1.ZoneVmExtensionPolicies/Delete")
 		ctx = callctx.WithTelemetryContext(ctx, "url_template", "/compute/v1/projects/{project}/zones/{zone}/vmExtensionPolicies/{vm_extension_policy}")
@@ -348,10 +390,17 @@ func (c *zoneVmExtensionPoliciesRESTClient) Delete(ctx context.Context, req *com
 	return op, nil
 }
 
-// Get retrieves details of a specific zone VM extension policy.
+// Get retrieves details of a specific zone VM extension policy within a project.
 func (c *zoneVmExtensionPoliciesRESTClient) Get(ctx context.Context, req *computepb.GetZoneVmExtensionPolicyRequest, opts ...gax.CallOption) (*computepb.VmExtensionPolicy, error) {
 	baseUrl, err := url.Parse(c.endpoint)
 	if err != nil {
+		return nil, err
+	}
+	if err = gax.ValidatePathExpressions(
+		req.GetProject(),
+		req.GetZone(),
+		req.GetVmExtensionPolicy(),
+	); err != nil {
 		return nil, err
 	}
 	baseUrl.Path += fmt.Sprintf("/compute/v1/projects/%v/zones/%v/vmExtensionPolicies/%v", req.GetProject(), req.GetZone(), req.GetVmExtensionPolicy())
@@ -362,9 +411,6 @@ func (c *zoneVmExtensionPoliciesRESTClient) Get(ctx context.Context, req *comput
 	hds = append(c.xGoogHeaders, hds...)
 	hds = append(hds, "Content-Type", "application/json")
 	headers := gax.BuildHeaders(ctx, hds...)
-	if gax.IsFeatureEnabled("TRACING") || gax.IsFeatureEnabled("LOGGING") {
-		ctx = callctx.WithTelemetryContext(ctx, "resource_name", fmt.Sprintf("//compute.googleapis.com/projects/%v/zones/%v/vmExtensionPolicies/%v", req.GetProject(), req.GetZone(), req.GetVmExtensionPolicy()))
-	}
 	if gax.IsFeatureEnabled("METRICS") || gax.IsFeatureEnabled("TRACING") || gax.IsFeatureEnabled("LOGGING") {
 		ctx = callctx.WithTelemetryContext(ctx, "rpc_method", "google.cloud.compute.v1.ZoneVmExtensionPolicies/Get")
 		ctx = callctx.WithTelemetryContext(ctx, "url_template", "/compute/v1/projects/{project}/zones/{zone}/vmExtensionPolicies/{vm_extension_policy}")
@@ -413,6 +459,12 @@ func (c *zoneVmExtensionPoliciesRESTClient) Insert(ctx context.Context, req *com
 	if err != nil {
 		return nil, err
 	}
+	if err = gax.ValidatePathExpressions(
+		req.GetProject(),
+		req.GetZone(),
+	); err != nil {
+		return nil, err
+	}
 	baseUrl.Path += fmt.Sprintf("/compute/v1/projects/%v/zones/%v/vmExtensionPolicies", req.GetProject(), req.GetZone())
 
 	params := url.Values{}
@@ -428,9 +480,6 @@ func (c *zoneVmExtensionPoliciesRESTClient) Insert(ctx context.Context, req *com
 	hds = append(c.xGoogHeaders, hds...)
 	hds = append(hds, "Content-Type", "application/json")
 	headers := gax.BuildHeaders(ctx, hds...)
-	if gax.IsFeatureEnabled("TRACING") || gax.IsFeatureEnabled("LOGGING") {
-		ctx = callctx.WithTelemetryContext(ctx, "resource_name", fmt.Sprintf("//compute.googleapis.com/projects/%v/zones/%v", req.GetProject(), req.GetZone()))
-	}
 	if gax.IsFeatureEnabled("METRICS") || gax.IsFeatureEnabled("TRACING") || gax.IsFeatureEnabled("LOGGING") {
 		ctx = callctx.WithTelemetryContext(ctx, "rpc_method", "google.cloud.compute.v1.ZoneVmExtensionPolicies/Insert")
 		ctx = callctx.WithTelemetryContext(ctx, "url_template", "/compute/v1/projects/{project}/zones/{zone}/vmExtensionPolicies")
@@ -477,7 +526,7 @@ func (c *zoneVmExtensionPoliciesRESTClient) Insert(ctx context.Context, req *com
 // List lists all VM extension policies within a specific zone for a project.
 func (c *zoneVmExtensionPoliciesRESTClient) List(ctx context.Context, req *computepb.ListZoneVmExtensionPoliciesRequest, opts ...gax.CallOption) *VmExtensionPolicyIterator {
 	it := &VmExtensionPolicyIterator{}
-	req = proto.Clone(req).(*computepb.ListZoneVmExtensionPoliciesRequest)
+	req = proto.CloneOf(req)
 	unm := protojson.UnmarshalOptions{AllowPartial: true, DiscardUnknown: true}
 	it.InternalFetch = func(pageSize int, pageToken string) ([]*computepb.VmExtensionPolicy, string, error) {
 		resp := &computepb.VmExtensionPolicyList{}
@@ -491,6 +540,12 @@ func (c *zoneVmExtensionPoliciesRESTClient) List(ctx context.Context, req *compu
 		}
 		baseUrl, err := url.Parse(c.endpoint)
 		if err != nil {
+			return nil, "", err
+		}
+		if err = gax.ValidatePathExpressions(
+			req.GetProject(),
+			req.GetZone(),
+		); err != nil {
 			return nil, "", err
 		}
 		baseUrl.Path += fmt.Sprintf("/compute/v1/projects/%v/zones/%v/vmExtensionPolicies", req.GetProject(), req.GetZone())
@@ -507,9 +562,6 @@ func (c *zoneVmExtensionPoliciesRESTClient) List(ctx context.Context, req *compu
 		}
 		if req != nil && req.PageToken != nil {
 			params.Add("pageToken", fmt.Sprintf("%v", req.GetPageToken()))
-		}
-		if req != nil && req.ReturnPartialSuccess != nil {
-			params.Add("returnPartialSuccess", fmt.Sprintf("%v", req.GetReturnPartialSuccess()))
 		}
 
 		baseUrl.RawQuery = params.Encode()
@@ -560,7 +612,7 @@ func (c *zoneVmExtensionPoliciesRESTClient) List(ctx context.Context, req *compu
 	return it
 }
 
-// Update modifies an existing zone VM extension policy.
+// Update modifies an existing zone VM extension policy within a project.
 func (c *zoneVmExtensionPoliciesRESTClient) Update(ctx context.Context, req *computepb.UpdateZoneVmExtensionPolicyRequest, opts ...gax.CallOption) (*Operation, error) {
 	m := protojson.MarshalOptions{AllowPartial: true}
 	body := req.GetVmExtensionPolicyResource()
@@ -571,6 +623,13 @@ func (c *zoneVmExtensionPoliciesRESTClient) Update(ctx context.Context, req *com
 
 	baseUrl, err := url.Parse(c.endpoint)
 	if err != nil {
+		return nil, err
+	}
+	if err = gax.ValidatePathExpressions(
+		req.GetProject(),
+		req.GetZone(),
+		req.GetVmExtensionPolicy(),
+	); err != nil {
 		return nil, err
 	}
 	baseUrl.Path += fmt.Sprintf("/compute/v1/projects/%v/zones/%v/vmExtensionPolicies/%v", req.GetProject(), req.GetZone(), req.GetVmExtensionPolicy())
@@ -588,9 +647,6 @@ func (c *zoneVmExtensionPoliciesRESTClient) Update(ctx context.Context, req *com
 	hds = append(c.xGoogHeaders, hds...)
 	hds = append(hds, "Content-Type", "application/json")
 	headers := gax.BuildHeaders(ctx, hds...)
-	if gax.IsFeatureEnabled("TRACING") || gax.IsFeatureEnabled("LOGGING") {
-		ctx = callctx.WithTelemetryContext(ctx, "resource_name", fmt.Sprintf("//compute.googleapis.com/projects/%v/zones/%v/vmExtensionPolicies/%v", req.GetProject(), req.GetZone(), req.GetVmExtensionPolicy()))
-	}
 	if gax.IsFeatureEnabled("METRICS") || gax.IsFeatureEnabled("TRACING") || gax.IsFeatureEnabled("LOGGING") {
 		ctx = callctx.WithTelemetryContext(ctx, "rpc_method", "google.cloud.compute.v1.ZoneVmExtensionPolicies/Update")
 		ctx = callctx.WithTelemetryContext(ctx, "url_template", "/compute/v1/projects/{project}/zones/{zone}/vmExtensionPolicies/{vm_extension_policy}")

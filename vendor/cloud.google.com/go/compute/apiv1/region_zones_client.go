@@ -60,7 +60,7 @@ func defaultRegionZonesRESTCallOptions() *RegionZonesCallOptions {
 	}
 }
 
-// internalRegionZonesClient is an interface that defines the methods available from Google Compute Engine API.
+// internalRegionZonesClient is an interface that defines the methods available from Compute Engine API.
 type internalRegionZonesClient interface {
 	Close() error
 	setGoogleClientInfo(...string)
@@ -68,10 +68,12 @@ type internalRegionZonesClient interface {
 	List(context.Context, *computepb.ListRegionZonesRequest, ...gax.CallOption) *ZoneIterator
 }
 
-// RegionZonesClient is a client for interacting with Google Compute Engine API.
+// RegionZonesClient is a client for interacting with Compute Engine API.
 // Methods, except Close, may be called concurrently. However, fields must not be modified concurrently with method calls.
 //
 // The RegionZones API.
+//
+// This client uses RegionZones version 2026-09-01.
 type RegionZonesClient struct {
 	// The internal transport-dependent client.
 	internalClient internalRegionZonesClient
@@ -82,7 +84,7 @@ type RegionZonesClient struct {
 
 // Wrapper methods routed to the internal client.
 
-// Close closes the connection to the API service. The user should invoke this when
+// Close closes the connection to the API service. **Always** call Close() when
 // the client is no longer required.
 func (c *RegionZonesClient) Close() error {
 	return c.internalClient.Close()
@@ -169,6 +171,33 @@ func NewRegionZonesRESTClient(ctx context.Context, opts ...option.ClientOption) 
 
 		callOpts.List = append(callOpts.List, gax.WithClientMetrics(metrics))
 	}
+	if gax.IsFeatureEnabled("TRACING") {
+		tracing := gax.NewClientTracing(
+			gax.WithTracingAttributes(map[string]string{
+				gax.ClientService:  "compute",
+				gax.ClientVersion:  getVersionClient(),
+				gax.ClientArtifact: "cloud.google.com/go/compute/apiv1",
+				gax.RPCSystem:      "http",
+				gax.URLDomain:      "compute.googleapis.com",
+			}),
+		)
+
+		callOpts.List = append(callOpts.List, gax.WithClientTracing(tracing))
+	}
+	if gax.IsFeatureEnabled("LOGGING") {
+		logging := gax.NewClientLogging(
+			gax.WithLoggerProvider(c.logger),
+			gax.WithLoggingAttributes(map[string]string{
+				gax.ClientService:  "compute",
+				gax.ClientVersion:  getVersionClient(),
+				gax.ClientArtifact: "cloud.google.com/go/compute/apiv1",
+				gax.RPCSystem:      "http",
+				gax.URLDomain:      "compute.googleapis.com",
+			}),
+		)
+
+		callOpts.List = append(callOpts.List, gax.WithClientLogging(logging))
+	}
 
 	return &RegionZonesClient{internalClient: c, CallOptions: callOpts}, nil
 }
@@ -193,10 +222,11 @@ func (c *regionZonesRESTClient) setGoogleClientInfo(keyval ...string) {
 	kv = append(kv, "gapic", getVersionClient(), "gax", gax.Version, "rest", "UNKNOWN", "pb", protoVersion)
 	c.xGoogHeaders = []string{
 		"x-goog-api-client", gax.XGoogHeader(kv...),
+		"x-goog-api-version", "2026-09-01",
 	}
 }
 
-// Close closes the connection to the API service. The user should invoke this when
+// Close closes the connection to the API service. **Always** call Close() when
 // the client is no longer required.
 func (c *regionZonesRESTClient) Close() error {
 	// Replace httpClient with nil to force cleanup.
@@ -215,7 +245,7 @@ func (c *regionZonesRESTClient) Connection() *grpc.ClientConn {
 // the specified project.
 func (c *regionZonesRESTClient) List(ctx context.Context, req *computepb.ListRegionZonesRequest, opts ...gax.CallOption) *ZoneIterator {
 	it := &ZoneIterator{}
-	req = proto.Clone(req).(*computepb.ListRegionZonesRequest)
+	req = proto.CloneOf(req)
 	unm := protojson.UnmarshalOptions{AllowPartial: true, DiscardUnknown: true}
 	it.InternalFetch = func(pageSize int, pageToken string) ([]*computepb.Zone, string, error) {
 		resp := &computepb.ZoneList{}
@@ -229,6 +259,12 @@ func (c *regionZonesRESTClient) List(ctx context.Context, req *computepb.ListReg
 		}
 		baseUrl, err := url.Parse(c.endpoint)
 		if err != nil {
+			return nil, "", err
+		}
+		if err = gax.ValidatePathExpressions(
+			req.GetProject(),
+			req.GetRegion(),
+		); err != nil {
 			return nil, "", err
 		}
 		baseUrl.Path += fmt.Sprintf("/compute/v1/projects/%v/regions/%v/zones", req.GetProject(), req.GetRegion())
@@ -245,9 +281,6 @@ func (c *regionZonesRESTClient) List(ctx context.Context, req *computepb.ListReg
 		}
 		if req != nil && req.PageToken != nil {
 			params.Add("pageToken", fmt.Sprintf("%v", req.GetPageToken()))
-		}
-		if req != nil && req.ReturnPartialSuccess != nil {
-			params.Add("returnPartialSuccess", fmt.Sprintf("%v", req.GetReturnPartialSuccess()))
 		}
 
 		baseUrl.RawQuery = params.Encode()
