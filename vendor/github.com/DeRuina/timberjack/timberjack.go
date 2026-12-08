@@ -40,8 +40,6 @@ import (
 	"sync"
 	"sync/atomic"
 	"time"
-
-	"github.com/klauspost/compress/zstd"
 )
 
 const (
@@ -127,6 +125,7 @@ type Logger struct {
 
 	// Compression selects the algorithm. If empty, legacy Compress is used.
 	// Allowed values: "none", "gzip", "zstd". Unknown => "none" (with a warning).
+	// When built with -tags timberjack_nozstd, "zstd" => "gzip" (with a warning).
 	Compression string `json:"compression,omitempty" yaml:"compression,omitempty"`
 
 	// RotationInterval is the maximum duration between log rotations.
@@ -207,10 +206,10 @@ type Logger struct {
 	isClosed                   uint32
 
 	// snapshots of globals to avoid races
-	resolvedTimeNow func() time.Time
-	resolvedStat    func(string) (os.FileInfo, error)
-	resolvedRename  func(string, string) error
-	resolvedRemove  func(string) error
+	resolvedTimeNow  func() time.Time
+	resolvedStat     func(string) (os.FileInfo, error)
+	resolvedRename   func(string, string) error
+	resolvedRemove   func(string) error
 	resolvedOpenFile func(string, int, os.FileMode) (*os.File, error)
 }
 
@@ -229,6 +228,11 @@ var (
 	osRename = os.Rename
 
 	osRemove = os.Remove
+
+	// maxBackupNameAttempts bounds how many "_N" suffixes openNew tries when a
+	// backup name is already taken before giving up with an error. It is a
+	// variable so tests can lower it.
+	maxBackupNameAttempts = 10000
 
 	osOpenFile = os.OpenFile
 
@@ -494,6 +498,29 @@ func (l *Logger) ensureScheduledRotationLoopRunning() {
 	})
 }
 
+// nextScheduledRotation returns the earliest slot in loc that is strictly after now.
+// slots must be non-empty.
+//
+// Candidates are built per calendar day (today and tomorrow) rather than by adding
+// hours, because local days are not always 24 hours long: on the day DST ends a
+// 00:00 slot is 25 hours after the previous one. Every slot exists again tomorrow,
+// so two days always contain the answer. The minimum is taken instead of the first
+// match in sorted order because time.Date normalizes slots that fall in a DST gap
+// (e.g. 02:30 becomes 03:30), which can move them past later slots.
+func nextScheduledRotation(now time.Time, slots []rotateAt, loc *time.Location) time.Time {
+	nowInLocation := now.In(loc)
+	var next time.Time
+	for dayOffset := range 2 {
+		for _, mark := range slots {
+			candidate := time.Date(nowInLocation.Year(), nowInLocation.Month(), nowInLocation.Day()+dayOffset, mark[0], mark[1], 0, 0, loc)
+			if candidate.After(now) && (next.IsZero() || candidate.Before(next)) {
+				next = candidate
+			}
+		}
+	}
+	return next
+}
+
 // runScheduledRotations is the main loop for handling rotations at specific minute marks
 // as defined in RotateAtMinutes. It runs in a separate goroutine.
 func (l *Logger) runScheduledRotations(quit <-chan struct{}, slots []rotateAt, loc *time.Location, nowFn func() time.Time, filename string) {
@@ -511,41 +538,7 @@ func (l *Logger) runScheduledRotations(quit <-chan struct{}, slots []rotateAt, l
 
 	for {
 		now := nowFn()
-		nowInLocation := now.In(loc)
-		nextRotationAbsoluteTime := time.Time{}
-		foundNextSlot := false
-
-	determineNextSlot:
-		// Calculate the next rotation time based on the current time and processedRotateAt.
-		// Iterate through the current hour, then subsequent hours (up to 24h ahead for robustness
-		// against system sleep or large clock jumps).
-		for hourOffset := 0; hourOffset <= 24; hourOffset++ {
-			// Base time for the hour we are checking (e.g., if now is 10:35, current hour base is 10:00)
-			hourToCheck := time.Date(nowInLocation.Year(), nowInLocation.Month(), nowInLocation.Day(), nowInLocation.Hour(), 0, 0, 0, loc).Add(time.Duration(hourOffset) * time.Hour)
-
-			for _, mark := range slots {
-				candidateTime := time.Date(hourToCheck.Year(), hourToCheck.Month(), hourToCheck.Day(), mark[0], mark[1], 0, 0, loc)
-
-				if candidateTime.After(now) { // Found the earliest future slot
-					nextRotationAbsoluteTime = candidateTime
-					foundNextSlot = true
-					break determineNextSlot // Exit both loops
-				}
-			}
-		}
-
-		if !foundNextSlot {
-			// This should ideally not happen if processedRotateAt is valid and non-empty.
-			// Could occur if currentTime() is unreliable or jumps massively backward.
-			// Log an error and retry calculation after a fallback delay.
-			fmt.Fprintf(os.Stderr, "timberjack: [%s] Could not determine next scheduled rotation time for %v with marks %v. Retrying calculation in 1 minute.\n", filename, nowInLocation, slots)
-			select {
-			case <-time.After(time.Minute): // Wait a bit before retrying calculation
-				continue // Restart the outer loop to recalculate
-			case <-quit:
-				return
-			}
-		}
+		nextRotationAbsoluteTime := nextScheduledRotation(now, slots, loc)
 
 		sleepDuration := nextRotationAbsoluteTime.Sub(now)
 		timer.Reset(sleepDuration)
@@ -725,6 +718,47 @@ func backupNameWithResolved(name string, local bool, reason string, t time.Time,
 	return filepath.Join(dir, fmt.Sprintf("%s-%s-%s%s", prefix, ts, reason, ext))
 }
 
+// uniqueBackupName returns the backup path for a rotation of name at time t with
+// the given reason, guaranteeing that no file already occupies it.
+//
+// os.Rename replaces an existing destination on every platform, so two rotations
+// that format to the same timestamp with the same reason (for example two size
+// rotations within one second under a second-precision BackupTimeFormat) would
+// otherwise silently destroy the earlier backup. When the natural name is taken
+// the reason is suffixed with "_1", "_2", ... until a free name is found. The
+// suffix lives inside the reason segment, so timeFromName still parses the
+// timestamp and cleanup keeps working. A compressed backup (".gz"/".zst") also
+// counts as occupying its base name so the mill never has to overwrite one.
+//
+// If maxBackupNameAttempts candidates are all taken an error is returned; losing
+// a rotation is preferable to losing a backup.
+// It expects l.mu to be held by the caller and the config to be resolved.
+func (l *Logger) uniqueBackupName(name, reason string, t time.Time) (string, error) {
+	candidate := backupNameWithResolved(name, l.resolvedLocalTime, reason, t, l.resolvedBackupLayout, l.resolvedAppendAfterExt)
+	if !l.backupPathTaken(candidate) {
+		return candidate, nil
+	}
+	for i := 1; i <= maxBackupNameAttempts; i++ {
+		suffixed := backupNameWithResolved(name, l.resolvedLocalTime, fmt.Sprintf("%s_%d", reason, i), t, l.resolvedBackupLayout, l.resolvedAppendAfterExt)
+		if !l.backupPathTaken(suffixed) {
+			return suffixed, nil
+		}
+	}
+	return "", fmt.Errorf("can't find a unique backup name for %s: %q and %d suffixed variants already exist", name, candidate, maxBackupNameAttempts)
+}
+
+// backupPathTaken reports whether path, or a compressed variant of it, exists.
+// Only a successful stat counts as taken; any error (including permission
+// problems) leaves the decision to the subsequent rename, which will surface it.
+func (l *Logger) backupPathTaken(path string) bool {
+	for _, p := range []string{path, path + compressSuffix, path + zstdSuffix} {
+		if _, err := l.resolvedStat(p); err == nil {
+			return true
+		}
+	}
+	return false
+}
+
 // openNew creates a new log file for writing.
 // If an old log file already exists, it is moved aside by renaming it with a timestamp.
 // This method assumes that l.mu is held and the old file (if any) has already been closed.
@@ -755,15 +789,13 @@ func (l *Logger) openNew(reasonForBackup string) error {
 
 		rotationTimeForBackup := l.resolvedTimeNow()
 
-		// Build the rotated name from the immutable snapshot (no public field writes).
-		newname = backupNameWithResolved(
-			name,
-			l.resolvedLocalTime,
-			reasonForBackup,
-			rotationTimeForBackup,
-			l.resolvedBackupLayout,
-			l.resolvedAppendAfterExt,
-		)
+		// Build the rotated name from the immutable snapshot (no public field writes),
+		// making sure it does not clobber a backup from an earlier rotation that
+		// formatted to the same timestamp and reason (issue #123).
+		newname, err = l.uniqueBackupName(name, reasonForBackup, rotationTimeForBackup)
+		if err != nil {
+			return err
+		}
 
 		if errRename := l.resolvedRename(name, newname); errRename != nil {
 			return fmt.Errorf("can't rename log file: %s", errRename)
@@ -1280,7 +1312,7 @@ func (l *Logger) compressLogFile(src, dst string) error {
 	// Choose compression algorithm based on dst suffix.
 	// Default to gzip if no recognized suffix.
 	if strings.HasSuffix(dst, zstdSuffix) {
-		enc, err := zstd.NewWriter(dstFile)
+		enc, err := newZstdWriter(dstFile)
 		if err != nil { // Error creating zstd writer
 			_ = dstFile.Close()
 			_ = os.Remove(tmpDst)
@@ -1347,10 +1379,17 @@ func (l *Logger) compressLogFile(src, dst string) error {
 // effectiveCompression returns "none" | "gzip" | "zstd".
 // Rule: if Compression is set, it wins; if empty, fallback to legacy Compress.
 // Unknown strings default to "none" (and warn once).
+// "zstd" falls back to "gzip" (with a warning) when built with timberjack_nozstd.
 func (l *Logger) effectiveCompression() string {
 	alg := strings.ToLower(strings.TrimSpace(l.Compression))
 	switch alg {
-	case "gzip", "zstd":
+	case "gzip":
+		return alg
+	case "zstd":
+		if !zstdAvailable {
+			fmt.Fprintf(os.Stderr, "timberjack: zstd not compiled in (timberjack_nozstd) — using gzip\n")
+			return "gzip"
+		}
 		return alg
 	case "none", "":
 		if alg == "" && l.Compress {

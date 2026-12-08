@@ -1,4 +1,42 @@
 # Change Log
+## [3.33.2](https://github.com/vultr/govultr/compare/v3.33.1...v3.33.2) (2026-10-07)
+### Bug Fixes
+* Handle generic JSON error body during request [PR 477](https://github.com/vultr/govultr/pull/477)
+* Close HTTP response reader after reading body [PR 478](https://github.com/vultr/govultr/pull/478)
+* Handle nil response when closing body [PR 480](https://github.com/vultr/govultr/pull/480)
+
+## [3.33.1](https://github.com/vultr/govultr/compare/v3.33.0...v3.33.1) (2026-10-02)
+### Bug Fixes
+* Bare Metal Server: Allow empty user data update/delete  [PR 475](https://github.com/vultr/govultr/pull/475)
+* Instance: Allow empty user data update/delete  [PR 475](https://github.com/vultr/govultr/pull/475)
+
+## [3.33.0](https://github.com/vultr/govultr/compare/v3.32.0...v3.33.0) (2026-09-01)
+### Enhancements
+* Snapshot: Add update for description [PR 472](https://github.com/vultr/govultr/pull/472)
+
+### Bug Fixes
+* Fix nil interface check on API response body [PR 468](https://github.com/vultr/govultr/pull/468)
+* Load Balancer: Move global regions to struct [PR 469](https://github.com/vultr/govultr/pull/469)
+* Load Balancer: Add Node IPs [PR 471](https://github.com/vultr/govultr/pull/471)
+
+### Clean Up
+* Remove VPC2 data and functions [PR 470](https://github.com/vultr/govultr/pull/470)
+
+### New Contributors
+* @jmdesign3d made their first contribution in [PR 471](https://github.com/vultr/govultr/pull/471)
+
+## [3.32.0](https://github.com/vultr/govultr/compare/v3.31.2...v3.32.0) (2026-07-20)
+### Enhancements
+* Kubernetes: Add vpc_only to node pools [PR 465](https://github.com/vultr/govultr/pull/465)
+* Block Storage: Add snapshot functions [PR 466](https://github.com/vultr/govultr/pull/466)
+* VPC: Add list attachments function [PR 462](https://github.com/vultr/govultr/pull/462)
+
+### Bug Fixes
+* Fix invalid nil interface check on NewRequest [PR 464](https://github.com/vultr/govultr/pull/464)
+
+### New Contributors
+* @lucasaffonso0 made their first contribution in [PR 465](https://github.com/vultr/govultr/pull/465)
+
 ## [3.31.2](https://github.com/vultr/govultr/compare/v3.31.1...v3.31.2) (2026-05-12)
 ### Bug Fixes
 * Organization: Remove member count on group [PR 458](https://github.com/vultr/govultr/pull/458)

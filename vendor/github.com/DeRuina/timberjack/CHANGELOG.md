@@ -1,5 +1,31 @@
 # Changelog
 
+## [1.4.10](https://github.com/DeRuina/timberjack/compare/v1.4.9...v1.4.10) (2026-11-08)
+
+### Bug Fixes
+
+* `RotateAt` now finds the next slot on days that are not 24 hours long; on the day DST ends, a 00:xx rotation no longer prints "Could not determine next scheduled rotation time" to stderr every minute until 01:00, and on the day DST starts a nonexistent slot (e.g. `02:30`) no longer delays a later one (e.g. `03:00`) ([#127](https://github.com/DeRuina/timberjack/issues/127), [#128](https://github.com/DeRuina/timberjack/pull/128)) ([e1238b0](https://github.com/DeRuina/timberjack/commit/e1238b0f61229b979a79e928b920a54c274547ec))
+
+## [1.4.9](https://github.com/DeRuina/timberjack/compare/v1.4.8...v1.4.9) (2026-10-17)
+
+### Features
+
+* add a `timberjack_nozstd` build tag; building with `-tags timberjack_nozstd` leaves `github.com/klauspost/compress` out of the binary, and `Compression: "zstd"` falls back to gzip with a warning ([#125](https://github.com/DeRuina/timberjack/issues/125), [#126](https://github.com/DeRuina/timberjack/pull/126)) ([87ba0f0](https://github.com/DeRuina/timberjack/commit/87ba0f0153ea474980e708bd6e3a948387284a28))
+
+## [1.4.8](https://github.com/DeRuina/timberjack/compare/v1.4.7...v1.4.8) (2026-09-24)
+
+### Bug Fixes
+
+* never overwrite an existing backup when two rotations share a timestamp and reason; the later backup now gets a `_1`, `_2`, ... suffix on its reason, and an already-compressed backup at the target name is respected ([#123](https://github.com/DeRuina/timberjack/issues/123), [#124](https://github.com/DeRuina/timberjack/pull/124)) ([dc255b3](https://github.com/DeRuina/timberjack/commit/dc255b30711ad45dfbb218e0aac212a16059acdd))
+
+## [1.4.7](https://github.com/DeRuina/timberjack/compare/v1.4.6...v1.4.7) (2026-08-24)
+
+### Bug Fixes
+
+* bump klauspost/compress to v1.18.7 to resolve GO-2026-5841 govulncheck noise ([#122](https://github.com/DeRuina/timberjack/issues/122)) ([aa922ff](https://github.com/DeRuina/timberjack/commit/aa922ff))
+
+> **Note:** this release raises the minimum required Go version from 1.21 to **1.24**, as all fixed versions of klauspost/compress require go >= 1.24. Consumers on Go 1.21–1.23 with the default `GOTOOLCHAIN=auto` will transparently download the newer toolchain; consumers who cannot upgrade can stay on v1.4.6.
+
 ## [1.4.6](https://github.com/DeRuina/timberjack/compare/v1.4.5...v1.4.6) (2026-07-31)
 
 ### Performance

@@ -4,10 +4,14 @@ $defs:
     type: object
     properties:
       check_interval:
-        description: CheckInterval is the time between measurements of memory usage for the purposes of avoiding going over the limits. Defaults to zero, so no checks will be performed.
+        description: CheckInterval is the time between measurements of memory usage for the purposes of avoiding going over the limits. Must be greater than zero.
         type: string
         x-customType: time.Duration
         format: duration
+      garbage_collector:
+        description: 'GarbageCollector configuration section. Use enabled: false to disable the memory limiter''s forced garbage collection.'
+        x-optional: true
+        $ref: garbage_collector_config
       limit_mib:
         description: MemoryLimitMiB is the maximum amount of memory, in MiB, targeted to be allocated by the process.
         type: integer

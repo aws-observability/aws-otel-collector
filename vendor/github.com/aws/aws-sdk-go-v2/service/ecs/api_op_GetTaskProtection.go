@@ -4,9 +4,10 @@ package ecs
 
 import (
 	"context"
+	"github.com/aws/aws-sdk-go-v2/service/ecs/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/ecs/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Retrieves the protection status of tasks in an Amazon ECS service.
@@ -39,6 +40,21 @@ type GetTaskProtectionInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *GetTaskProtectionInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GetTaskProtectionRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GetTaskProtectionInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Cluster != nil {
+		s.WriteString(schemas.GetTaskProtectionRequest_cluster, *v.Cluster)
+	}
+	if v.Tasks != nil {
+		serializeStringList(s, schemas.GetTaskProtectionRequest_tasks, v.Tasks)
+	}
+}
+
 type GetTaskProtectionOutput struct {
 
 	// Any failures associated with the call.
@@ -61,22 +77,39 @@ type GetTaskProtectionOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *GetTaskProtectionOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GetTaskProtectionResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GetTaskProtectionOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Failures != nil {
+		serializeFailures(s, schemas.GetTaskProtectionResponse_failures, v.Failures)
+	}
+	if v.ProtectedTasks != nil {
+		serializeProtectedTasks(s, schemas.GetTaskProtectionResponse_protectedTasks, v.ProtectedTasks)
+	}
+}
+func (v *GetTaskProtectionOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.GetTaskProtectionResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.GetTaskProtectionResponse_failures:
+			return deserializeFailures(d, schemas.GetTaskProtectionResponse_failures, &v.Failures)
+		case schemas.GetTaskProtectionResponse_protectedTasks:
+			return deserializeProtectedTasks(d, schemas.GetTaskProtectionResponse_protectedTasks, &v.ProtectedTasks)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationGetTaskProtectionMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	err = stack.Serialize.Add(&awsAwsjson11_serializeOpGetTaskProtection{}, middleware.After)
-	if err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.GetTaskProtection, schemas.GetTaskProtectionRequest, schemas.GetTaskProtectionResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Deserialize.Add(&awsAwsjson11_deserializeOpGetTaskProtection{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.GetTaskProtection, schemas.GetTaskProtectionRequest, schemas.GetTaskProtectionResponse), output: &GetTaskProtectionOutput{}}, middleware.After); err != nil {
 		return err
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
@@ -86,19 +119,10 @@ func (c *Client) addOperationGetTaskProtectionMiddlewares(stack *middleware.Stac
 	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpGetTaskProtectionValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware(options.Region, "GetTaskProtection"), middleware.Before); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {

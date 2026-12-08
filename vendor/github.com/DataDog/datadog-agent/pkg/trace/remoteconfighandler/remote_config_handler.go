@@ -6,16 +6,20 @@
 // Package remoteconfighandler holds the logic responsible for updating the samplers when the remote configuration changes.
 package remoteconfighandler
 
+//go:generate go run go.uber.org/mock/mockgen -source=$GOFILE -package=$GOPACKAGE -destination=mock_samplers.go -build_constraint test
+
 import (
 	"encoding/json"
 	"fmt"
 	"net/http"
-	"strconv"
+	"net/url"
+	"sort"
 
 	"github.com/DataDog/datadog-agent/pkg/remoteconfig/state"
 	"github.com/DataDog/datadog-agent/pkg/remoteconfig/state/products/apmsampling"
 	"github.com/DataDog/datadog-agent/pkg/trace/config"
 	"github.com/DataDog/datadog-agent/pkg/trace/log"
+	"github.com/DataDog/datadog-agent/pkg/trace/semantics"
 	pkglog "github.com/DataDog/datadog-agent/pkg/util/log"
 
 	"github.com/davecgh/go-spew/spew"
@@ -46,18 +50,22 @@ type RemoteConfigHandler struct {
 	configSetEndpointFormatString string
 }
 
-// New creates a new RemoteConfigHandler
+// New creates a new RemoteConfigHandler.
 func New(conf *config.AgentConfig, prioritySampler prioritySampler, rareSampler rareSampler, errorsSampler errorsSampler) *RemoteConfigHandler {
 	if conf.RemoteConfigClient == nil {
 		return nil
 	}
 
-	if conf.DebugServerPort == 0 {
-		log.Errorf("debug server(apm_config.debug.port) was disabled, server is required for remote config, RC is disabled.")
+	// The debug server is only required by AGENT_CONFIG (log-level writes).
+	// If it's disabled and no other RC product is enabled, the handler has
+	// nothing useful to do — disable RC. Otherwise we continue and skip just
+	// the AGENT_CONFIG subscription in Start().
+	if conf.DebugServerPort == 0 && !conf.RemoteConfigAPMSamplingEnabled && !conf.RemoteConfigAPMSemanticsEnabled {
+		log.Errorf("debug server(apm_config.debug.port) was disabled and no other RC product is enabled, RC is disabled.")
 		return nil
 	}
 
-	level, err := pkglog.GetLogLevel()
+	level, err := pkglog.GetLogLevelSpec()
 	if err != nil {
 		log.Errorf("couldn't get the default log level: %s", err)
 		return nil
@@ -71,14 +79,14 @@ func New(conf *config.AgentConfig, prioritySampler prioritySampler, rareSampler 
 		errorsSampler:   errorsSampler,
 		agentConfig:     conf,
 		configState: &state.AgentConfigState{
-			FallbackLogLevel: level.String(),
+			FallbackLogLevel: level,
 		},
 		configHTTPClient: &http.Client{
 			Transport: &http.Transport{
 				TLSClientConfig: conf.IPCTLSClientConfig,
 			},
 		},
-		configSetEndpointFormatString: "https://127.0.0.1:" + strconv.Itoa(conf.DebugServerPort) + "/config/set?log_level=%s",
+		configSetEndpointFormatString: "https://" + conf.DebugServerAddr() + "/config/set?log_level=%s",
 	}
 }
 
@@ -89,8 +97,22 @@ func (h *RemoteConfigHandler) Start() {
 	}
 
 	h.client.Start()
-	h.client.Subscribe(state.ProductAPMSampling, h.onUpdate)
-	h.client.Subscribe(state.ProductAgentConfig, h.onAgentConfigUpdate)
+	if h.agentConfig.RemoteConfigAPMSamplingEnabled {
+		h.client.Subscribe(state.ProductAPMSampling, h.onUpdate)
+	}
+	if h.agentConfig.RemoteConfigAgentConfigEnabled {
+		// AGENT_CONFIG writes (log level overrides) require the debug server.
+		// Skip the subscription if it isn't running so the rest of the handler
+		// still works — see New() for the construction-time policy.
+		if h.agentConfig.DebugServerPort == 0 {
+			log.Warnf("AGENT_CONFIG remote config requested but the debug server (apm_config.debug.port) is disabled; skipping subscription.")
+		} else {
+			h.client.Subscribe(state.ProductAgentConfig, h.onAgentConfigUpdate)
+		}
+	}
+	if h.agentConfig.RemoteConfigAPMSemanticsEnabled {
+		h.client.Subscribe(state.ProductAPMSemanticCoreDD, h.onSemanticCoreUpdate)
+	}
 	if h.mrfClient != nil {
 		h.mrfClient.Start()
 		h.mrfClient.Subscribe(state.ProductAgentFailover, h.mrfUpdateCallback)
@@ -147,10 +169,10 @@ func (h *RemoteConfigHandler) onAgentConfigUpdate(updates map[string]state.RawCo
 
 	if len(mergedConfig.LogLevel) > 0 {
 		// Get the current log level
-		var newFallback pkglog.LogLevel
-		newFallback, err = pkglog.GetLogLevel()
+		var newFallback string
+		newFallback, err = pkglog.GetLogLevelSpec()
 		if err == nil {
-			h.configState.FallbackLogLevel = newFallback.String()
+			h.configState.FallbackLogLevel = newFallback
 			var resp *http.Response
 			var req *http.Request
 			req, err = h.buildLogLevelRequest(mergedConfig.LogLevel)
@@ -165,9 +187,9 @@ func (h *RemoteConfigHandler) onAgentConfigUpdate(updates map[string]state.RawCo
 			}
 		}
 	} else {
-		var currentLogLevel pkglog.LogLevel
-		currentLogLevel, err = pkglog.GetLogLevel()
-		if err == nil && currentLogLevel.String() == h.configState.LatestLogLevel {
+		var currentLogLevel string
+		currentLogLevel, err = pkglog.GetLogLevelSpec()
+		if err == nil && currentLogLevel == h.configState.LatestLogLevel {
 			pkglog.Infof("Removing remote-config log level override of the trace-agent, falling back to %s", h.configState.FallbackLogLevel)
 			var resp *http.Response
 			var req *http.Request
@@ -200,7 +222,7 @@ func (h *RemoteConfigHandler) onAgentConfigUpdate(updates map[string]state.RawCo
 }
 
 func (h *RemoteConfigHandler) buildLogLevelRequest(newLevel string) (*http.Request, error) {
-	req, err := http.NewRequest(http.MethodPost, fmt.Sprintf(h.configSetEndpointFormatString, newLevel), nil)
+	req, err := http.NewRequest(http.MethodPost, fmt.Sprintf(h.configSetEndpointFormatString, url.QueryEscape(newLevel)), nil)
 	if err != nil {
 		pkglog.Infof("Failed to build request to change log level of the trace-agent to %s through remote config", newLevel)
 		return nil, err
@@ -270,4 +292,87 @@ func (h *RemoteConfigHandler) updateSamplers(config apmsampling.SamplerConfig) {
 		rareSamplerEnabled = h.agentConfig.RareSamplerEnabled
 	}
 	h.rareSampler.SetEnabled(rareSamplerEnabled)
+}
+
+// onSemanticCoreUpdate handles APM_SEMANTIC_CORE_DD configurations.
+//
+// v1 contract: the publisher pushes a single full-registry payload (no partial
+// updates). The RC protocol allows >1 config per product, so we defensively
+// handle that case by warning and picking the lex-last valid cfgPath. We do
+// not merge configs; that is intentional — RC payloads are full registries.
+//
+// Empty `concepts` payloads are rejected at parse time by NewRegistryFromJSON
+// (treated as a pipeline bug, not an intentional wipe). When that happens, the
+// previous registry stays live.
+func (h *RemoteConfigHandler) onSemanticCoreUpdate(
+	updates map[string]state.RawConfig,
+	applyStateCallback func(string, state.ApplyStatus),
+) {
+	if len(updates) == 0 {
+		// RC has nothing for us under this product: either the publisher has
+		// not pushed anything yet, or a previously-applied config was deleted
+		// or unassigned. In either case, revert to the embedded mappings so a
+		// backend rollback/untargeting is reflected immediately rather than
+		// leaving the agent stuck on the last RC payload until restart.
+		embedded, err := semantics.NewEmbeddedRegistry()
+		if err != nil {
+			// Should not happen — the embedded mappings.json is validated at
+			// process start. Log and leave the live registry in place.
+			pkglog.Errorf("semantic-core RC: failed to load embedded registry while reverting: %v", err)
+			return
+		}
+		live := semantics.DefaultRegistry()
+		if semantics.RegistryEqual(embedded, live) {
+			pkglog.Debug("semantic-core RC: embedded content already matches the live registry; nothing was swapped and the live registry source is unchanged")
+		} else {
+			semantics.UpdateRegistry(embedded)
+			pkglog.Infof("semantic-core RC: empty payload received; reverted to embedded registry: content_hash=%s, version=%s, source=%s", embedded.ContentHash(), embedded.Version(), embedded.Source())
+		}
+		return
+	}
+
+	cfgPaths := make([]string, 0, len(updates))
+	for p := range updates {
+		cfgPaths = append(cfgPaths, p)
+	}
+	sort.Strings(cfgPaths)
+
+	var chosen semantics.Registry
+	var chosenPath string
+	statuses := make(map[string]state.ApplyStatus, len(updates))
+	for _, cfgPath := range cfgPaths {
+		r, err := semantics.NewRegistryFromJSON(updates[cfgPath].Config)
+		if err != nil {
+			pkglog.Errorf("semantic-core RC update failed for %s: %v", cfgPath, err)
+			statuses[cfgPath] = state.ApplyStatus{State: state.ApplyStateError, Error: err.Error()}
+			continue
+		}
+		statuses[cfgPath] = state.ApplyStatus{State: state.ApplyStateAcknowledged}
+		// Last valid wins (cfgPaths is lex-sorted).
+		chosen = r
+		chosenPath = cfgPath
+	}
+
+	if len(cfgPaths) > 1 {
+		pkglog.Warnf("semantic-core RC update delivered %d configs; expected 1. Using lex-last valid cfgPath: %s", len(cfgPaths), chosenPath)
+	}
+
+	if chosen != nil {
+		live := semantics.DefaultRegistry()
+		if semantics.RegistryEqual(chosen, live) {
+			pkglog.Debugf("semantic-core RC payload %s carries the same content as the live registry; it was accepted but not swapped, and the live registry source is unchanged", chosenPath)
+		} else {
+			// Downstream consumers invalidate derived state by comparing against
+			// the live registry's fingerprint rather than by being notified of a
+			// registry replacement.
+			semantics.UpdateRegistry(chosen)
+			pkglog.Infof("semantic-core registry updated via RC: content_hash=%s, version=%s, source=%s, cfgPath=%s", chosen.ContentHash(), chosen.Version(), chosen.Source(), chosenPath)
+		}
+	}
+
+	// Emit per-cfgPath statuses in deterministic order so callers and tests
+	// see a stable sequence.
+	for _, cfgPath := range cfgPaths {
+		applyStateCallback(cfgPath, statuses[cfgPath])
+	}
 }

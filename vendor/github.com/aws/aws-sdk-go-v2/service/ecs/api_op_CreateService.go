@@ -4,9 +4,10 @@ package ecs
 
 import (
 	"context"
+	"github.com/aws/aws-sdk-go-v2/service/ecs/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/ecs/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Runs and maintains your desired number of tasks from a specified task
@@ -295,6 +296,10 @@ type CreateServiceInput struct {
 	// in the service tasks.
 	EnableExecuteCommand bool
 
+	// The gateway connectors that attach the service to a gateway ingress path. You
+	// can specify at most one gateway connector.
+	GatewayConnectors []types.GatewayConnector
+
 	// The period of time, in seconds, that the Amazon ECS service scheduler ignores
 	// unhealthy Elastic Load Balancing, VPC Lattice, and container health checks after
 	// a task has first started. If you do not specify a health check grace period
@@ -549,6 +554,109 @@ type CreateServiceInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CreateServiceInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CreateServiceRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CreateServiceInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AvailabilityZoneRebalancing != "" {
+		s.WriteString(schemas.CreateServiceRequest_availabilityZoneRebalancing, string(v.AvailabilityZoneRebalancing))
+	}
+	if v.CapacityProviderStrategy != nil {
+		serializeCapacityProviderStrategy(s, schemas.CreateServiceRequest_capacityProviderStrategy, v.CapacityProviderStrategy)
+	}
+	if v.ClientToken != nil {
+		s.WriteString(schemas.CreateServiceRequest_clientToken, *v.ClientToken)
+	}
+	if v.Cluster != nil {
+		s.WriteString(schemas.CreateServiceRequest_cluster, *v.Cluster)
+	}
+	if v.DeploymentConfiguration != nil {
+		s.WriteStruct(schemas.CreateServiceRequest_deploymentConfiguration)
+		v.DeploymentConfiguration.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.DeploymentController != nil {
+		s.WriteStruct(schemas.CreateServiceRequest_deploymentController)
+		v.DeploymentController.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.DesiredCount != nil {
+		s.WriteInt32(schemas.CreateServiceRequest_desiredCount, *v.DesiredCount)
+	}
+	if v.EnableECSManagedTags != false {
+		s.WriteBool(schemas.CreateServiceRequest_enableECSManagedTags, v.EnableECSManagedTags)
+	}
+	if v.EnableExecuteCommand != false {
+		s.WriteBool(schemas.CreateServiceRequest_enableExecuteCommand, v.EnableExecuteCommand)
+	}
+	if v.GatewayConnectors != nil {
+		serializeGatewayConnectorList(s, schemas.CreateServiceRequest_gatewayConnectors, v.GatewayConnectors)
+	}
+	if v.HealthCheckGracePeriodSeconds != nil {
+		s.WriteInt32(schemas.CreateServiceRequest_healthCheckGracePeriodSeconds, *v.HealthCheckGracePeriodSeconds)
+	}
+	if v.LaunchType != "" {
+		s.WriteString(schemas.CreateServiceRequest_launchType, string(v.LaunchType))
+	}
+	if v.LoadBalancers != nil {
+		serializeLoadBalancers(s, schemas.CreateServiceRequest_loadBalancers, v.LoadBalancers)
+	}
+	if v.Monitoring != nil {
+		s.WriteStruct(schemas.CreateServiceRequest_monitoring)
+		v.Monitoring.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.NetworkConfiguration != nil {
+		s.WriteStruct(schemas.CreateServiceRequest_networkConfiguration)
+		v.NetworkConfiguration.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.PlacementConstraints != nil {
+		serializePlacementConstraints(s, schemas.CreateServiceRequest_placementConstraints, v.PlacementConstraints)
+	}
+	if v.PlacementStrategy != nil {
+		serializePlacementStrategies(s, schemas.CreateServiceRequest_placementStrategy, v.PlacementStrategy)
+	}
+	if v.PlatformVersion != nil {
+		s.WriteString(schemas.CreateServiceRequest_platformVersion, *v.PlatformVersion)
+	}
+	if v.PropagateTags != "" {
+		s.WriteString(schemas.CreateServiceRequest_propagateTags, string(v.PropagateTags))
+	}
+	if v.Role != nil {
+		s.WriteString(schemas.CreateServiceRequest_role, *v.Role)
+	}
+	if v.SchedulingStrategy != "" {
+		s.WriteString(schemas.CreateServiceRequest_schedulingStrategy, string(v.SchedulingStrategy))
+	}
+	if v.ServiceConnectConfiguration != nil {
+		s.WriteStruct(schemas.CreateServiceRequest_serviceConnectConfiguration)
+		v.ServiceConnectConfiguration.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.ServiceName != nil {
+		s.WriteString(schemas.CreateServiceRequest_serviceName, *v.ServiceName)
+	}
+	if v.ServiceRegistries != nil {
+		serializeServiceRegistries(s, schemas.CreateServiceRequest_serviceRegistries, v.ServiceRegistries)
+	}
+	if v.Tags != nil {
+		serializeTags(s, schemas.CreateServiceRequest_tags, v.Tags)
+	}
+	if v.TaskDefinition != nil {
+		s.WriteString(schemas.CreateServiceRequest_taskDefinition, *v.TaskDefinition)
+	}
+	if v.VolumeConfigurations != nil {
+		serializeServiceVolumeConfigurations(s, schemas.CreateServiceRequest_volumeConfigurations, v.VolumeConfigurations)
+	}
+	if v.VpcLatticeConfigurations != nil {
+		serializeVpcLatticeConfigurations(s, schemas.CreateServiceRequest_vpcLatticeConfigurations, v.VpcLatticeConfigurations)
+	}
+}
+
 type CreateServiceOutput struct {
 
 	// The full description of your service following the create call.
@@ -577,22 +685,37 @@ type CreateServiceOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CreateServiceOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CreateServiceResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CreateServiceOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Service != nil {
+		s.WriteStruct(schemas.CreateServiceResponse_service)
+		v.Service.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *CreateServiceOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CreateServiceResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CreateServiceResponse_service:
+			v.Service = &types.Service{}
+			return v.Service.Deserialize(d)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationCreateServiceMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	err = stack.Serialize.Add(&awsAwsjson11_serializeOpCreateService{}, middleware.After)
-	if err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CreateService, schemas.CreateServiceRequest, schemas.CreateServiceResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Deserialize.Add(&awsAwsjson11_deserializeOpCreateService{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CreateService, schemas.CreateServiceRequest, schemas.CreateServiceResponse), output: &CreateServiceOutput{}}, middleware.After); err != nil {
 		return err
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
@@ -602,19 +725,10 @@ func (c *Client) addOperationCreateServiceMiddlewares(stack *middleware.Stack, o
 	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpCreateServiceValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware(options.Region, "CreateService"), middleware.Before); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {

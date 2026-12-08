@@ -36,8 +36,9 @@ The following settings can be optionally configured:
 - `metrics_endpoint` (no default): The target URL to send metric data to (e.g.: https://example.com:4318/v1/metrics).
    If this setting is present the `endpoint` setting is ignored for metrics.
 - `logs_endpoint` (no default): The target URL to send log data to (e.g.: https://example.com:4318/v1/logs).
-- `profiles_endpoint` (no default): The target URL to send profile data to (e.g.: https://example.com:4318/v1development/profiles).
    If this setting is present the `endpoint` setting is ignored for logs.
+- `profiles_endpoint` (no default): The target URL to send profile data to (e.g.: https://example.com:4318/v1development/profiles).
+   If this setting is present the `endpoint` setting is ignored for profiles.
 - `tls`: see [TLS Configuration Settings](../../config/configtls/README.md) for the full set of available options.
 - `timeout` (default = 30s): HTTP request time limit. For details see https://golang.org/pkg/net/http/#Client
 - `read_buffer_size` (default = 0): ReadBufferSize for HTTP client.
@@ -74,3 +75,14 @@ exporters:
 
 The full list of settings exposed for this exporter are documented [here](./config.go)
 with detailed sample configurations [here](./testdata/config.yaml).
+
+## Profiles Development Version
+
+The Profiles exporter sends exactly one `OTLP-Profiles-Development-Version`
+header for both Protobuf and JSON requests, using
+[`pprofileotlp.DevelopmentVersion`](../../pdata/pprofile/pprofileotlp/version.go)
+to identify its compiled-in schema. Any configured value for this header is
+overridden. The exporter does not forward incoming version metadata or negotiate
+a different version.
+See the [receiver documentation](../../receiver/otlpreceiver/README.md#profiles-development-version)
+for the protocol and compatibility considerations.

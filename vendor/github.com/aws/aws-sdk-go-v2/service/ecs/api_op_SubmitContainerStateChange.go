@@ -4,9 +4,10 @@ package ecs
 
 import (
 	"context"
+	"github.com/aws/aws-sdk-go-v2/service/ecs/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/ecs/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // This action is only used by the Amazon ECS agent, and it is not intended for
@@ -58,6 +59,39 @@ type SubmitContainerStateChangeInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *SubmitContainerStateChangeInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SubmitContainerStateChangeRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *SubmitContainerStateChangeInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Cluster != nil {
+		s.WriteString(schemas.SubmitContainerStateChangeRequest_cluster, *v.Cluster)
+	}
+	if v.ContainerName != nil {
+		s.WriteString(schemas.SubmitContainerStateChangeRequest_containerName, *v.ContainerName)
+	}
+	if v.ExitCode != nil {
+		s.WriteInt32(schemas.SubmitContainerStateChangeRequest_exitCode, *v.ExitCode)
+	}
+	if v.NetworkBindings != nil {
+		serializeNetworkBindings(s, schemas.SubmitContainerStateChangeRequest_networkBindings, v.NetworkBindings)
+	}
+	if v.Reason != nil {
+		s.WriteString(schemas.SubmitContainerStateChangeRequest_reason, *v.Reason)
+	}
+	if v.RuntimeId != nil {
+		s.WriteString(schemas.SubmitContainerStateChangeRequest_runtimeId, *v.RuntimeId)
+	}
+	if v.Status != nil {
+		s.WriteString(schemas.SubmitContainerStateChangeRequest_status, *v.Status)
+	}
+	if v.Task != nil {
+		s.WriteString(schemas.SubmitContainerStateChangeRequest_task, *v.Task)
+	}
+}
+
 type SubmitContainerStateChangeOutput struct {
 
 	// Acknowledgement of the state change.
@@ -69,22 +103,35 @@ type SubmitContainerStateChangeOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *SubmitContainerStateChangeOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SubmitContainerStateChangeResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *SubmitContainerStateChangeOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Acknowledgment != nil {
+		s.WriteString(schemas.SubmitContainerStateChangeResponse_acknowledgment, *v.Acknowledgment)
+	}
+}
+func (v *SubmitContainerStateChangeOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.SubmitContainerStateChangeResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.SubmitContainerStateChangeResponse_acknowledgment:
+			v.Acknowledgment = new(string)
+			return d.ReadString(schemas.SubmitContainerStateChangeResponse_acknowledgment, v.Acknowledgment)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationSubmitContainerStateChangeMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	err = stack.Serialize.Add(&awsAwsjson11_serializeOpSubmitContainerStateChange{}, middleware.After)
-	if err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.SubmitContainerStateChange, schemas.SubmitContainerStateChangeRequest, schemas.SubmitContainerStateChangeResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Deserialize.Add(&awsAwsjson11_deserializeOpSubmitContainerStateChange{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.SubmitContainerStateChange, schemas.SubmitContainerStateChangeRequest, schemas.SubmitContainerStateChangeResponse), output: &SubmitContainerStateChangeOutput{}}, middleware.After); err != nil {
 		return err
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
@@ -94,16 +141,7 @@ func (c *Client) addOperationSubmitContainerStateChangeMiddlewares(stack *middle
 	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
 	if err = addCredentialSource(stack, options); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware(options.Region, "SubmitContainerStateChange"), middleware.Before); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {

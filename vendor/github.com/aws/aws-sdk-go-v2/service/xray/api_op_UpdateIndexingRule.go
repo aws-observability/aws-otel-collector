@@ -4,9 +4,10 @@ package xray
 
 import (
 	"context"
+	"github.com/aws/aws-sdk-go-v2/service/xray/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/xray/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 //	Modifies an indexing rule’s configuration.
@@ -45,6 +46,21 @@ type UpdateIndexingRuleInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *UpdateIndexingRuleInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.UpdateIndexingRuleRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *UpdateIndexingRuleInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Name != nil {
+		s.WriteString(schemas.UpdateIndexingRuleRequest_Name, *v.Name)
+	}
+	if v.Rule != nil {
+		serializeIndexingRuleValueUpdate(s, schemas.UpdateIndexingRuleRequest_Rule, v.Rule)
+	}
+}
+
 type UpdateIndexingRuleOutput struct {
 
 	//  Updated indexing rule.
@@ -56,22 +72,37 @@ type UpdateIndexingRuleOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *UpdateIndexingRuleOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.UpdateIndexingRuleResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *UpdateIndexingRuleOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.IndexingRule != nil {
+		s.WriteStruct(schemas.UpdateIndexingRuleResult_IndexingRule)
+		v.IndexingRule.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *UpdateIndexingRuleOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.UpdateIndexingRuleResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.UpdateIndexingRuleResult_IndexingRule:
+			v.IndexingRule = &types.IndexingRule{}
+			return v.IndexingRule.Deserialize(d)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationUpdateIndexingRuleMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	err = stack.Serialize.Add(&awsRestjson1_serializeOpUpdateIndexingRule{}, middleware.After)
-	if err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.UpdateIndexingRule, schemas.UpdateIndexingRuleRequest, schemas.UpdateIndexingRuleResult)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Deserialize.Add(&awsRestjson1_deserializeOpUpdateIndexingRule{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.UpdateIndexingRule, schemas.UpdateIndexingRuleRequest, schemas.UpdateIndexingRuleResult), output: &UpdateIndexingRuleOutput{}}, middleware.After); err != nil {
 		return err
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
@@ -81,19 +112,10 @@ func (c *Client) addOperationUpdateIndexingRuleMiddlewares(stack *middleware.Sta
 	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpUpdateIndexingRuleValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware(options.Region, "UpdateIndexingRule"), middleware.Before); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
