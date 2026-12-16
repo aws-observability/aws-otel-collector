@@ -17,6 +17,7 @@ type WidgetDefinition struct {
 	CheckStatusWidgetDefinition            *CheckStatusWidgetDefinition
 	CohortWidgetDefinition                 *CohortWidgetDefinition
 	DistributionWidgetDefinition           *DistributionWidgetDefinition
+	EmbeddedAppWidgetDefinition            *EmbeddedAppWidgetDefinition
 	EventStreamWidgetDefinition            *EventStreamWidgetDefinition
 	EventTimelineWidgetDefinition          *EventTimelineWidgetDefinition
 	FreeTextWidgetDefinition               *FreeTextWidgetDefinition
@@ -24,6 +25,7 @@ type WidgetDefinition struct {
 	ProductAnalyticsFunnelWidgetDefinition *ProductAnalyticsFunnelWidgetDefinition
 	GeomapWidgetDefinition                 *GeomapWidgetDefinition
 	GroupWidgetDefinition                  *GroupWidgetDefinition
+	HeatgridWidgetDefinition               *HeatgridWidgetDefinition
 	HeatMapWidgetDefinition                *HeatMapWidgetDefinition
 	HostMapWidgetDefinition                *HostMapWidgetDefinition
 	IFrameWidgetDefinition                 *IFrameWidgetDefinition
@@ -91,6 +93,11 @@ func DistributionWidgetDefinitionAsWidgetDefinition(v *DistributionWidgetDefinit
 	return WidgetDefinition{DistributionWidgetDefinition: v}
 }
 
+// EmbeddedAppWidgetDefinitionAsWidgetDefinition is a convenience function that returns EmbeddedAppWidgetDefinition wrapped in WidgetDefinition.
+func EmbeddedAppWidgetDefinitionAsWidgetDefinition(v *EmbeddedAppWidgetDefinition) WidgetDefinition {
+	return WidgetDefinition{EmbeddedAppWidgetDefinition: v}
+}
+
 // EventStreamWidgetDefinitionAsWidgetDefinition is a convenience function that returns EventStreamWidgetDefinition wrapped in WidgetDefinition.
 func EventStreamWidgetDefinitionAsWidgetDefinition(v *EventStreamWidgetDefinition) WidgetDefinition {
 	return WidgetDefinition{EventStreamWidgetDefinition: v}
@@ -124,6 +131,11 @@ func GeomapWidgetDefinitionAsWidgetDefinition(v *GeomapWidgetDefinition) WidgetD
 // GroupWidgetDefinitionAsWidgetDefinition is a convenience function that returns GroupWidgetDefinition wrapped in WidgetDefinition.
 func GroupWidgetDefinitionAsWidgetDefinition(v *GroupWidgetDefinition) WidgetDefinition {
 	return WidgetDefinition{GroupWidgetDefinition: v}
+}
+
+// HeatgridWidgetDefinitionAsWidgetDefinition is a convenience function that returns HeatgridWidgetDefinition wrapped in WidgetDefinition.
+func HeatgridWidgetDefinitionAsWidgetDefinition(v *HeatgridWidgetDefinition) WidgetDefinition {
+	return WidgetDefinition{HeatgridWidgetDefinition: v}
 }
 
 // HeatMapWidgetDefinitionAsWidgetDefinition is a convenience function that returns HeatMapWidgetDefinition wrapped in WidgetDefinition.
@@ -384,6 +396,23 @@ func (obj *WidgetDefinition) UnmarshalJSON(data []byte) error {
 		obj.DistributionWidgetDefinition = nil
 	}
 
+	// try to unmarshal data into EmbeddedAppWidgetDefinition
+	err = datadog.Unmarshal(data, &obj.EmbeddedAppWidgetDefinition)
+	if err == nil {
+		if obj.EmbeddedAppWidgetDefinition != nil && obj.EmbeddedAppWidgetDefinition.UnparsedObject == nil {
+			jsonEmbeddedAppWidgetDefinition, _ := datadog.Marshal(obj.EmbeddedAppWidgetDefinition)
+			if string(jsonEmbeddedAppWidgetDefinition) == "{}" { // empty struct
+				obj.EmbeddedAppWidgetDefinition = nil
+			} else {
+				match++
+			}
+		} else {
+			obj.EmbeddedAppWidgetDefinition = nil
+		}
+	} else {
+		obj.EmbeddedAppWidgetDefinition = nil
+	}
+
 	// try to unmarshal data into EventStreamWidgetDefinition
 	err = datadog.Unmarshal(data, &obj.EventStreamWidgetDefinition)
 	if err == nil {
@@ -501,6 +530,23 @@ func (obj *WidgetDefinition) UnmarshalJSON(data []byte) error {
 		}
 	} else {
 		obj.GroupWidgetDefinition = nil
+	}
+
+	// try to unmarshal data into HeatgridWidgetDefinition
+	err = datadog.Unmarshal(data, &obj.HeatgridWidgetDefinition)
+	if err == nil {
+		if obj.HeatgridWidgetDefinition != nil && obj.HeatgridWidgetDefinition.UnparsedObject == nil {
+			jsonHeatgridWidgetDefinition, _ := datadog.Marshal(obj.HeatgridWidgetDefinition)
+			if string(jsonHeatgridWidgetDefinition) == "{}" { // empty struct
+				obj.HeatgridWidgetDefinition = nil
+			} else {
+				match++
+			}
+		} else {
+			obj.HeatgridWidgetDefinition = nil
+		}
+	} else {
+		obj.HeatgridWidgetDefinition = nil
 	}
 
 	// try to unmarshal data into HeatMapWidgetDefinition
@@ -916,7 +962,7 @@ func (obj *WidgetDefinition) UnmarshalJSON(data []byte) error {
 	if err == nil {
 		if obj.TopologyMapWidgetDefinition != nil && obj.TopologyMapWidgetDefinition.UnparsedObject == nil {
 			jsonTopologyMapWidgetDefinition, _ := datadog.Marshal(obj.TopologyMapWidgetDefinition)
-			if string(jsonTopologyMapWidgetDefinition) == "{}" { // empty struct
+			if string(jsonTopologyMapWidgetDefinition) == "{}" && string(data) != "{}" { // empty struct
 				obj.TopologyMapWidgetDefinition = nil
 			} else {
 				match++
@@ -962,6 +1008,36 @@ func (obj *WidgetDefinition) UnmarshalJSON(data []byte) error {
 		obj.WildcardWidgetDefinition = nil
 	}
 
+	if match > 1 {
+		// more than one variant matched, so tell them apart by the items of the arrays they hold
+		if obj.FunnelWidgetDefinition != nil {
+			allRequestsUnparsed := len(obj.FunnelWidgetDefinition.Requests) > 0
+			for _, item := range obj.FunnelWidgetDefinition.Requests {
+				if item.UnparsedObject == nil {
+					allRequestsUnparsed = false
+					break
+				}
+			}
+			if allRequestsUnparsed {
+				obj.FunnelWidgetDefinition = nil
+				match--
+			}
+		}
+		if obj.ProductAnalyticsFunnelWidgetDefinition != nil {
+			allRequestsUnparsed := len(obj.ProductAnalyticsFunnelWidgetDefinition.Requests) > 0
+			for _, item := range obj.ProductAnalyticsFunnelWidgetDefinition.Requests {
+				if item.UnparsedObject == nil {
+					allRequestsUnparsed = false
+					break
+				}
+			}
+			if allRequestsUnparsed {
+				obj.ProductAnalyticsFunnelWidgetDefinition = nil
+				match--
+			}
+		}
+	}
+
 	if match != 1 { // more than 1 match
 		// reset to nil
 		obj.AlertGraphWidgetDefinition = nil
@@ -971,6 +1047,7 @@ func (obj *WidgetDefinition) UnmarshalJSON(data []byte) error {
 		obj.CheckStatusWidgetDefinition = nil
 		obj.CohortWidgetDefinition = nil
 		obj.DistributionWidgetDefinition = nil
+		obj.EmbeddedAppWidgetDefinition = nil
 		obj.EventStreamWidgetDefinition = nil
 		obj.EventTimelineWidgetDefinition = nil
 		obj.FreeTextWidgetDefinition = nil
@@ -978,6 +1055,7 @@ func (obj *WidgetDefinition) UnmarshalJSON(data []byte) error {
 		obj.ProductAnalyticsFunnelWidgetDefinition = nil
 		obj.GeomapWidgetDefinition = nil
 		obj.GroupWidgetDefinition = nil
+		obj.HeatgridWidgetDefinition = nil
 		obj.HeatMapWidgetDefinition = nil
 		obj.HostMapWidgetDefinition = nil
 		obj.IFrameWidgetDefinition = nil
@@ -1040,6 +1118,10 @@ func (obj WidgetDefinition) MarshalJSON() ([]byte, error) {
 		return datadog.Marshal(&obj.DistributionWidgetDefinition)
 	}
 
+	if obj.EmbeddedAppWidgetDefinition != nil {
+		return datadog.Marshal(&obj.EmbeddedAppWidgetDefinition)
+	}
+
 	if obj.EventStreamWidgetDefinition != nil {
 		return datadog.Marshal(&obj.EventStreamWidgetDefinition)
 	}
@@ -1066,6 +1148,10 @@ func (obj WidgetDefinition) MarshalJSON() ([]byte, error) {
 
 	if obj.GroupWidgetDefinition != nil {
 		return datadog.Marshal(&obj.GroupWidgetDefinition)
+	}
+
+	if obj.HeatgridWidgetDefinition != nil {
+		return datadog.Marshal(&obj.HeatgridWidgetDefinition)
 	}
 
 	if obj.HeatMapWidgetDefinition != nil {
@@ -1212,6 +1298,10 @@ func (obj *WidgetDefinition) GetActualInstance() interface{} {
 		return obj.DistributionWidgetDefinition
 	}
 
+	if obj.EmbeddedAppWidgetDefinition != nil {
+		return obj.EmbeddedAppWidgetDefinition
+	}
+
 	if obj.EventStreamWidgetDefinition != nil {
 		return obj.EventStreamWidgetDefinition
 	}
@@ -1238,6 +1328,10 @@ func (obj *WidgetDefinition) GetActualInstance() interface{} {
 
 	if obj.GroupWidgetDefinition != nil {
 		return obj.GroupWidgetDefinition
+	}
+
+	if obj.HeatgridWidgetDefinition != nil {
+		return obj.HeatgridWidgetDefinition
 	}
 
 	if obj.HeatMapWidgetDefinition != nil {

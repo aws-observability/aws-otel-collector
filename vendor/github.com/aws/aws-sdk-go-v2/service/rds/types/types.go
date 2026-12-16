@@ -155,6 +155,25 @@ type AdditionalStorageVolumeOutput struct {
 	// storage of the additional storage volume.
 	MaxAllocatedStorage *int32
 
+	// The percentage of the in-progress storage operation on the additional storage
+	// volume that has completed, from 0 to 100 . This field appears only while a
+	// storage operation is in progress. It isn't present when no storage operation is
+	// active.
+	StorageOperationPercentProgress *int32
+
+	// The status of an in-progress storage operation on the additional storage
+	// volume. This field appears only while a storage operation is in progress. It
+	// isn't present when no storage operation is active. Possible values:
+	//
+	//   - Initializing - The volume is initializing from a snapshot, such as during a
+	//   snapshot restore, point-in-time restore, read replica creation, or blue/green
+	//   deployment. Performance can be lower than provisioned until initialization
+	//   completes.
+	//
+	//   - Optimizing - The volume is optimizing following a storage scaling or
+	//   modification operation.
+	StorageOperationStatus *string
+
 	// The storage throughput value for the additional storage volume, in mebibytes
 	// per second (MiBps).
 	StorageThroughput *int32
@@ -1179,6 +1198,23 @@ type DBCluster struct {
 
 	// The list of VPC security groups that the DB cluster belongs to.
 	VpcSecurityGroups []VpcSecurityGroupMembership
+
+	noSmithyDocumentSerde
+}
+
+// Contains information about an Amazon Web Services Identity and Access
+// Management (IAM) role to associate with a DB cluster. You can specify this
+// structure in the AssociatedRoles parameter of CreateDBCluster, RestoreDBClusterFromS3, RestoreDBClusterFromSnapshot, and RestoreDBClusterToPointInTime.
+type DBClusterAssociatedRole struct {
+
+	// The Amazon Resource Name (ARN) of the IAM role to associate with the DB cluster.
+	//
+	// This member is required.
+	RoleArn *string
+
+	// The name of the feature associated with the IAM role. For information about
+	// supported feature names, see DBEngineVersion.
+	FeatureName *string
 
 	noSmithyDocumentSerde
 }
@@ -2325,6 +2361,24 @@ type DBInstance struct {
 	//   Amazon Web Services managed KMS key.
 	StorageEncryptionType StorageEncryptionType
 
+	// The percentage of the in-progress storage operation on the DB instance that has
+	// completed, from 0 to 100 . This field appears only while a storage operation is
+	// in progress. It isn't present when no storage operation is active.
+	StorageOperationPercentProgress *int32
+
+	// The status of an in-progress storage operation on the DB instance. This field
+	// appears only while a storage operation is in progress. It isn't present when no
+	// storage operation is active. Possible values:
+	//
+	//   - Initializing - The volume is initializing from a snapshot, such as during a
+	//   snapshot restore, point-in-time restore, read replica creation, or blue/green
+	//   deployment. Performance can be lower than provisioned until initialization
+	//   completes.
+	//
+	//   - Optimizing - The volume is optimizing following a storage scaling or
+	//   modification operation.
+	StorageOperationStatus *string
+
 	// The storage throughput for the DB instance.
 	//
 	// This setting applies only to the gp3 storage type.
@@ -3205,6 +3259,13 @@ type DBSnapshot struct {
 
 	// Specifies the version of the database engine.
 	EngineVersion *string
+
+	// The full size of the DB snapshot, in bytes.
+	//
+	// This is not the incremental size of the snapshot. This is the full snapshot
+	// size and represents the size of all the blocks that were written to the source
+	// volume at the time the snapshot was created.
+	FullSnapshotSizeInBytes *int64
 
 	// Indicates whether mapping of Amazon Web Services Identity and Access Management
 	// (IAM) accounts to database accounts is enabled.
@@ -5713,6 +5774,47 @@ type TargetHealth struct {
 	//
 	// registering > unavailable > available > unavailable > available
 	State TargetState
+
+	noSmithyDocumentSerde
+}
+
+// The configuration for a single resource in the green environment of a
+// blue/green deployment.
+//
+// Use SourceArn to identify a resource in the blue environment. Amazon RDS
+// creates the corresponding resource in the green environment using this
+// configuration.
+//
+// This data type is a request parameter of the CreateBlueGreenDeployment
+// operation.
+type TargetResourceConfiguration struct {
+
+	// The Amazon Resource Name (ARN) of the DB cluster or DB instance in the blue
+	// environment to which this configuration applies.
+	//
+	// This member is required.
+	SourceArn *string
+
+	// The Amazon Web Services KMS key identifier for encryption of the corresponding
+	// resource in the green environment.
+	//
+	// The Amazon Web Services KMS key identifier is the key ARN, key ID, alias ARN,
+	// or alias name for the KMS key.
+	//
+	// Specify this setting in either of the following cases:
+	//
+	//   - You want the green resource to use a different KMS key than the blue
+	//   resource.
+	//
+	//   - The blue resource is unencrypted and you want to encrypt the green resource.
+	//
+	// For Aurora, encryption applies at the DB cluster level. Specify a DB cluster
+	// ARN in SourceArn . All DB instances in that cluster use the same KMS key.
+	//
+	// For RDS, encryption applies at the DB instance level. Specify a DB instance ARN
+	// in SourceArn . To encrypt read replicas, include a separate entry for each one.
+	// Each entry can specify a different KMS key.
+	TargetKmsKeyId *string
 
 	noSmithyDocumentSerde
 }

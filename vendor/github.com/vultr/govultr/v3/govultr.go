@@ -12,6 +12,7 @@ import (
 	"net"
 	"net/http"
 	"net/url"
+	"reflect"
 	"strings"
 	"time"
 
@@ -19,7 +20,7 @@ import (
 )
 
 const (
-	version     = "3.31.2"
+	version     = "3.33.2"
 	defaultBase = "https://api.vultr.com"
 	userAgent   = "govultr/" + version
 	rateLimit   = 500 * time.Millisecond
@@ -28,6 +29,12 @@ const (
 
 // RequestBody is used to create JSON bodies for one off calls
 type RequestBody map[string]interface{}
+
+// apiError is a generic JSON body found in some server error API responses
+type apiError struct {
+	Status  int    `json:"status"`
+	Message string `json:"error"`
+}
 
 // Client manages interaction with the Vultr API
 type Client struct {
@@ -75,8 +82,6 @@ type Client struct {
 	User                     UserService
 	VirtualFileSystemStorage VirtualFileSystemStorageService
 	VPC                      VPCService
-	// Deprecated: VPC2 is no longer supported
-	VPC2 VPC2Service
 
 	// Optional function called after every successful request made to the Vultr API
 	onRequestCompleted RequestCompletionCallback
@@ -93,7 +98,6 @@ func NewClient(httpClient *http.Client) *Client {
 				DialContext: (&net.Dialer{
 					Timeout:   90 * time.Second,
 					KeepAlive: 90 * time.Second,
-					DualStack: true,
 				}).DialContext,
 				MaxIdleConns:          100,
 				IdleConnTimeout:       90 * time.Second,
@@ -154,20 +158,19 @@ func NewClient(httpClient *http.Client) *Client {
 	client.User = &UserServiceHandler{client}
 	client.VirtualFileSystemStorage = &VirtualFileSystemStorageServiceHandler{client}
 	client.VPC = &VPCServiceHandler{client}
-	client.VPC2 = &VPC2ServiceHandler{client}
 
 	return client
 }
 
-// NewRequest creates an API Request
+// NewRequest creates an API request
 func (c *Client) NewRequest(ctx context.Context, method, uri string, body interface{}) (*http.Request, error) {
 	resolvedURL, err := c.BaseURL.Parse(uri)
 	if err != nil {
 		return nil, err
 	}
 
-	buf := new(bytes.Buffer)
-	if body != nil {
+	buf := &bytes.Buffer{}
+	if !isNilInterface(body) {
 		if err2 := json.NewEncoder(buf).Encode(body); err2 != nil {
 			return nil, err2
 		}
@@ -185,9 +188,10 @@ func (c *Client) NewRequest(ctx context.Context, method, uri string, body interf
 	return req, nil
 }
 
-// DoWithContext sends an API Request and returns back the response. The API response is checked  to see if it was
-// a successful call. A successful call is then checked to see if we need to unmarshal since some resources
-// have their own implements of unmarshal.
+// DoWithContext sends an API request and returns back the response. The API
+// response is checked to see if it was a successful call. A successful call is
+// then checked to see if we need to unmarshal since some resources have their
+// own implementations of unmarshal.
 func (c *Client) DoWithContext(ctx context.Context, r *http.Request, data interface{}) (*http.Response, error) {
 	rreq, err := retryablehttp.FromRequest(r)
 	if err != nil {
@@ -198,6 +202,10 @@ func (c *Client) DoWithContext(ctx context.Context, r *http.Request, data interf
 
 	res, errDo := c.client.Do(rreq)
 
+	defer func() {
+		err = errors.Join(err, closeResponseBody(res))
+	}()
+
 	if c.onRequestCompleted != nil {
 		c.onRequestCompleted(r, res)
 	}
@@ -206,29 +214,67 @@ func (c *Client) DoWithContext(ctx context.Context, r *http.Request, data interf
 		return nil, errDo
 	}
 
-	defer func() {
-		if rerr := res.Body.Close(); err == nil {
-			err = rerr
-		}
-	}()
-
-	body, err := io.ReadAll(res.Body)
-	if err != nil {
-		return nil, err
+	body, errRead := io.ReadAll(res.Body)
+	if errRead != nil {
+		return nil, errRead
 	}
 
-	res.Body = io.NopCloser(bytes.NewBuffer(body))
+	if errClose := res.Body.Close(); errClose != nil {
+		return nil, errClose
+	}
 
-	if res.StatusCode >= http.StatusOK && res.StatusCode <= http.StatusNoContent {
-		if data != nil {
+	// replace response body with in-memory bytes
+	res.Body = io.NopCloser(bytes.NewReader(body))
+
+	// the api can return a json error response so check that before continuing
+	if len(body) > 0 {
+		var responseError apiError
+		if err := json.Unmarshal(body, &responseError); err != nil {
+			return nil, fmt.Errorf("error unmarshaling response body : %v", err)
+		}
+
+		if responseError.Message != "" {
+			return nil, fmt.Errorf("error returned from api : %v", responseError.Message)
+		}
+	}
+
+	switch res.StatusCode {
+	case http.StatusOK, http.StatusCreated, http.StatusAccepted, http.StatusNonAuthoritativeInfo, http.StatusPartialContent:
+		if res.ContentLength == 0 || isNilInterface(data) {
+			return res, nil
+		}
+
+		switch res.Header.Get("Content-Type") { //nolint:gocritic
+		case "application/json":
 			if err := json.Unmarshal(body, data); err != nil {
 				return nil, err
 			}
 		}
+
 		return res, nil
+
+	case http.StatusNoContent, http.StatusResetContent:
+		return res, nil
+
+	default:
+		return nil, errors.New(string(body))
+	}
+}
+
+func closeResponseBody(res *http.Response) error {
+	if res == nil {
+		return fmt.Errorf("response is invalid, can not close")
 	}
 
-	return res, errors.New(string(body))
+	if _, err := res.Body.Read(nil); err != http.ErrBodyReadAfterClose {
+		return err
+	}
+
+	if err := res.Body.Close(); err != nil {
+		return fmt.Errorf("error closing response body : %w", err)
+	}
+
+	return nil
 }
 
 // SetBaseURL Overrides the default BaseUrl
@@ -278,6 +324,21 @@ func (c *Client) vultrErrorHandler(resp *http.Response, err error, numTries int)
 		return nil, fmt.Errorf("gave up after %d attempts, last error unavailable (error reading response body: %v)", numTries, err)
 	}
 	return nil, fmt.Errorf("gave up after %d attempts, last error: %#v", numTries, strings.TrimSpace(string(buf)))
+}
+
+func isNilInterface(i interface{}) bool {
+	v := reflect.ValueOf(i)
+
+	if !v.IsValid() {
+		return true
+	}
+
+	switch v.Kind() {
+	case reflect.Pointer, reflect.Slice, reflect.Map, reflect.Func, reflect.Interface:
+		return v.IsNil()
+	default:
+		return false
+	}
 }
 
 // BoolToBoolPtr helper function that returns a pointer from your bool value

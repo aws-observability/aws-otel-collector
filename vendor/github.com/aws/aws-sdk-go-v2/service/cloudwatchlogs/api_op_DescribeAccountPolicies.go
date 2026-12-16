@@ -4,9 +4,10 @@ package cloudwatchlogs
 
 import (
 	"context"
+	"github.com/aws/aws-sdk-go-v2/service/cloudwatchlogs/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/cloudwatchlogs/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Returns a list of all CloudWatch Logs account policies in the account.
@@ -25,6 +26,9 @@ import (
 //
 //   - To see field index policies, you must have the logs:DescribeIndexPolicies
 //     and logs:DescribeAccountPolicies permissions.
+//
+//   - To see retention policies, you must have the logs:DescribeAccountPolicies
+//     permission.
 func (c *Client) DescribeAccountPolicies(ctx context.Context, params *DescribeAccountPoliciesInput, optFns ...func(*Options)) (*DescribeAccountPoliciesOutput, error) {
 	if params == nil {
 		params = &DescribeAccountPoliciesInput{}
@@ -68,6 +72,27 @@ type DescribeAccountPoliciesInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *DescribeAccountPoliciesInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DescribeAccountPoliciesRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DescribeAccountPoliciesInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AccountIdentifiers != nil {
+		serializeAccountIds(s, schemas.DescribeAccountPoliciesRequest_accountIdentifiers, v.AccountIdentifiers)
+	}
+	if v.NextToken != nil {
+		s.WriteString(schemas.DescribeAccountPoliciesRequest_nextToken, *v.NextToken)
+	}
+	if v.PolicyName != nil {
+		s.WriteString(schemas.DescribeAccountPoliciesRequest_policyName, *v.PolicyName)
+	}
+	if v.PolicyType != "" {
+		s.WriteString(schemas.DescribeAccountPoliciesRequest_policyType, string(v.PolicyType))
+	}
+}
+
 type DescribeAccountPoliciesOutput struct {
 
 	// An array of structures that contain information about the CloudWatch Logs
@@ -84,22 +109,40 @@ type DescribeAccountPoliciesOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *DescribeAccountPoliciesOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DescribeAccountPoliciesResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DescribeAccountPoliciesOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AccountPolicies != nil {
+		serializeAccountPolicies(s, schemas.DescribeAccountPoliciesResponse_accountPolicies, v.AccountPolicies)
+	}
+	if v.NextToken != nil {
+		s.WriteString(schemas.DescribeAccountPoliciesResponse_nextToken, *v.NextToken)
+	}
+}
+func (v *DescribeAccountPoliciesOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DescribeAccountPoliciesResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.DescribeAccountPoliciesResponse_accountPolicies:
+			return deserializeAccountPolicies(d, schemas.DescribeAccountPoliciesResponse_accountPolicies, &v.AccountPolicies)
+		case schemas.DescribeAccountPoliciesResponse_nextToken:
+			v.NextToken = new(string)
+			return d.ReadString(schemas.DescribeAccountPoliciesResponse_nextToken, v.NextToken)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationDescribeAccountPoliciesMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	err = stack.Serialize.Add(&awsAwsjson11_serializeOpDescribeAccountPolicies{}, middleware.After)
-	if err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.DescribeAccountPolicies, schemas.DescribeAccountPoliciesRequest, schemas.DescribeAccountPoliciesResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Deserialize.Add(&awsAwsjson11_deserializeOpDescribeAccountPolicies{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.DescribeAccountPolicies, schemas.DescribeAccountPoliciesRequest, schemas.DescribeAccountPoliciesResponse), output: &DescribeAccountPoliciesOutput{}}, middleware.After); err != nil {
 		return err
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
@@ -109,19 +152,10 @@ func (c *Client) addOperationDescribeAccountPoliciesMiddlewares(stack *middlewar
 	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpDescribeAccountPoliciesValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware(options.Region, "DescribeAccountPolicies"), middleware.Before); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {

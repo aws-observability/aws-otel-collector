@@ -21,6 +21,9 @@ type ObservabilityPipelineAmazonS3Destination struct {
 	Bucket string `json:"bucket"`
 	// Configuration for buffer settings on destination components.
 	Buffer *ObservabilityPipelineBufferOptions `json:"buffer,omitempty"`
+	// Compression configuration for archived logs. When omitted, logs are compressed with gzip
+	// for backward compatibility.
+	Compression *ObservabilityPipelineAmazonS3DestinationCompression `json:"compression,omitempty"`
 	// Unique identifier for the destination component.
 	Id string `json:"id"`
 	// A list of component IDs whose output is used as the `input` for this component.
@@ -29,6 +32,11 @@ type ObservabilityPipelineAmazonS3Destination struct {
 	KeyPrefix *string `json:"key_prefix,omitempty"`
 	// AWS region of the S3 bucket.
 	Region string `json:"region"`
+	// Server-side encryption type for Amazon S3.
+	ServerSideEncryption *ObservabilityPipelineAmazonS3DestinationServerSideEncryption `json:"server_side_encryption,omitempty"`
+	// The AWS KMS key ID used for SSE-KMS encryption.
+	// Only applies when `server_side_encryption` is set to `aws:kms`.
+	SsekmsKeyId *string `json:"ssekms_key_id,omitempty"`
 	// S3 storage class.
 	StorageClass ObservabilityPipelineAmazonS3DestinationStorageClass `json:"storage_class"`
 	// Configuration for enabling TLS encryption between the pipeline component and external services.
@@ -144,6 +152,34 @@ func (o *ObservabilityPipelineAmazonS3Destination) SetBuffer(v ObservabilityPipe
 	o.Buffer = &v
 }
 
+// GetCompression returns the Compression field value if set, zero value otherwise.
+func (o *ObservabilityPipelineAmazonS3Destination) GetCompression() ObservabilityPipelineAmazonS3DestinationCompression {
+	if o == nil || o.Compression == nil {
+		var ret ObservabilityPipelineAmazonS3DestinationCompression
+		return ret
+	}
+	return *o.Compression
+}
+
+// GetCompressionOk returns a tuple with the Compression field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ObservabilityPipelineAmazonS3Destination) GetCompressionOk() (*ObservabilityPipelineAmazonS3DestinationCompression, bool) {
+	if o == nil || o.Compression == nil {
+		return nil, false
+	}
+	return o.Compression, true
+}
+
+// HasCompression returns a boolean if a field has been set.
+func (o *ObservabilityPipelineAmazonS3Destination) HasCompression() bool {
+	return o != nil && o.Compression != nil
+}
+
+// SetCompression gets a reference to the given ObservabilityPipelineAmazonS3DestinationCompression and assigns it to the Compression field.
+func (o *ObservabilityPipelineAmazonS3Destination) SetCompression(v ObservabilityPipelineAmazonS3DestinationCompression) {
+	o.Compression = &v
+}
+
 // GetId returns the Id field value.
 func (o *ObservabilityPipelineAmazonS3Destination) GetId() string {
 	if o == nil {
@@ -241,6 +277,62 @@ func (o *ObservabilityPipelineAmazonS3Destination) SetRegion(v string) {
 	o.Region = v
 }
 
+// GetServerSideEncryption returns the ServerSideEncryption field value if set, zero value otherwise.
+func (o *ObservabilityPipelineAmazonS3Destination) GetServerSideEncryption() ObservabilityPipelineAmazonS3DestinationServerSideEncryption {
+	if o == nil || o.ServerSideEncryption == nil {
+		var ret ObservabilityPipelineAmazonS3DestinationServerSideEncryption
+		return ret
+	}
+	return *o.ServerSideEncryption
+}
+
+// GetServerSideEncryptionOk returns a tuple with the ServerSideEncryption field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ObservabilityPipelineAmazonS3Destination) GetServerSideEncryptionOk() (*ObservabilityPipelineAmazonS3DestinationServerSideEncryption, bool) {
+	if o == nil || o.ServerSideEncryption == nil {
+		return nil, false
+	}
+	return o.ServerSideEncryption, true
+}
+
+// HasServerSideEncryption returns a boolean if a field has been set.
+func (o *ObservabilityPipelineAmazonS3Destination) HasServerSideEncryption() bool {
+	return o != nil && o.ServerSideEncryption != nil
+}
+
+// SetServerSideEncryption gets a reference to the given ObservabilityPipelineAmazonS3DestinationServerSideEncryption and assigns it to the ServerSideEncryption field.
+func (o *ObservabilityPipelineAmazonS3Destination) SetServerSideEncryption(v ObservabilityPipelineAmazonS3DestinationServerSideEncryption) {
+	o.ServerSideEncryption = &v
+}
+
+// GetSsekmsKeyId returns the SsekmsKeyId field value if set, zero value otherwise.
+func (o *ObservabilityPipelineAmazonS3Destination) GetSsekmsKeyId() string {
+	if o == nil || o.SsekmsKeyId == nil {
+		var ret string
+		return ret
+	}
+	return *o.SsekmsKeyId
+}
+
+// GetSsekmsKeyIdOk returns a tuple with the SsekmsKeyId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ObservabilityPipelineAmazonS3Destination) GetSsekmsKeyIdOk() (*string, bool) {
+	if o == nil || o.SsekmsKeyId == nil {
+		return nil, false
+	}
+	return o.SsekmsKeyId, true
+}
+
+// HasSsekmsKeyId returns a boolean if a field has been set.
+func (o *ObservabilityPipelineAmazonS3Destination) HasSsekmsKeyId() bool {
+	return o != nil && o.SsekmsKeyId != nil
+}
+
+// SetSsekmsKeyId gets a reference to the given string and assigns it to the SsekmsKeyId field.
+func (o *ObservabilityPipelineAmazonS3Destination) SetSsekmsKeyId(v string) {
+	o.SsekmsKeyId = &v
+}
+
 // GetStorageClass returns the StorageClass field value.
 func (o *ObservabilityPipelineAmazonS3Destination) GetStorageClass() ObservabilityPipelineAmazonS3DestinationStorageClass {
 	if o == nil {
@@ -328,12 +420,21 @@ func (o ObservabilityPipelineAmazonS3Destination) MarshalJSON() ([]byte, error) 
 	if o.Buffer != nil {
 		toSerialize["buffer"] = o.Buffer
 	}
+	if o.Compression != nil {
+		toSerialize["compression"] = o.Compression
+	}
 	toSerialize["id"] = o.Id
 	toSerialize["inputs"] = o.Inputs
 	if o.KeyPrefix != nil {
 		toSerialize["key_prefix"] = o.KeyPrefix
 	}
 	toSerialize["region"] = o.Region
+	if o.ServerSideEncryption != nil {
+		toSerialize["server_side_encryption"] = o.ServerSideEncryption
+	}
+	if o.SsekmsKeyId != nil {
+		toSerialize["ssekms_key_id"] = o.SsekmsKeyId
+	}
 	toSerialize["storage_class"] = o.StorageClass
 	if o.Tls != nil {
 		toSerialize["tls"] = o.Tls
@@ -349,16 +450,19 @@ func (o ObservabilityPipelineAmazonS3Destination) MarshalJSON() ([]byte, error) 
 // UnmarshalJSON deserializes the given payload.
 func (o *ObservabilityPipelineAmazonS3Destination) UnmarshalJSON(bytes []byte) (err error) {
 	all := struct {
-		Auth         *ObservabilityPipelineAwsAuth                         `json:"auth,omitempty"`
-		Bucket       *string                                               `json:"bucket"`
-		Buffer       *ObservabilityPipelineBufferOptions                   `json:"buffer,omitempty"`
-		Id           *string                                               `json:"id"`
-		Inputs       *[]string                                             `json:"inputs"`
-		KeyPrefix    *string                                               `json:"key_prefix,omitempty"`
-		Region       *string                                               `json:"region"`
-		StorageClass *ObservabilityPipelineAmazonS3DestinationStorageClass `json:"storage_class"`
-		Tls          *ObservabilityPipelineTls                             `json:"tls,omitempty"`
-		Type         *ObservabilityPipelineAmazonS3DestinationType         `json:"type"`
+		Auth                 *ObservabilityPipelineAwsAuth                                 `json:"auth,omitempty"`
+		Bucket               *string                                                       `json:"bucket"`
+		Buffer               *ObservabilityPipelineBufferOptions                           `json:"buffer,omitempty"`
+		Compression          *ObservabilityPipelineAmazonS3DestinationCompression          `json:"compression,omitempty"`
+		Id                   *string                                                       `json:"id"`
+		Inputs               *[]string                                                     `json:"inputs"`
+		KeyPrefix            *string                                                       `json:"key_prefix,omitempty"`
+		Region               *string                                                       `json:"region"`
+		ServerSideEncryption *ObservabilityPipelineAmazonS3DestinationServerSideEncryption `json:"server_side_encryption,omitempty"`
+		SsekmsKeyId          *string                                                       `json:"ssekms_key_id,omitempty"`
+		StorageClass         *ObservabilityPipelineAmazonS3DestinationStorageClass         `json:"storage_class"`
+		Tls                  *ObservabilityPipelineTls                                     `json:"tls,omitempty"`
+		Type                 *ObservabilityPipelineAmazonS3DestinationType                 `json:"type"`
 	}{}
 	if err = datadog.Unmarshal(bytes, &all); err != nil {
 		return datadog.Unmarshal(bytes, &o.UnparsedObject)
@@ -383,7 +487,7 @@ func (o *ObservabilityPipelineAmazonS3Destination) UnmarshalJSON(bytes []byte) (
 	}
 	additionalProperties := make(map[string]interface{})
 	if err = datadog.UnmarshalUseNumber(bytes, &additionalProperties); err == nil {
-		datadog.DeleteKeys(additionalProperties, &[]string{"auth", "bucket", "buffer", "id", "inputs", "key_prefix", "region", "storage_class", "tls", "type"})
+		datadog.DeleteKeys(additionalProperties, &[]string{"auth", "bucket", "buffer", "compression", "id", "inputs", "key_prefix", "region", "server_side_encryption", "ssekms_key_id", "storage_class", "tls", "type"})
 	} else {
 		return err
 	}
@@ -395,10 +499,17 @@ func (o *ObservabilityPipelineAmazonS3Destination) UnmarshalJSON(bytes []byte) (
 	o.Auth = all.Auth
 	o.Bucket = *all.Bucket
 	o.Buffer = all.Buffer
+	o.Compression = all.Compression
 	o.Id = *all.Id
 	o.Inputs = *all.Inputs
 	o.KeyPrefix = all.KeyPrefix
 	o.Region = *all.Region
+	if all.ServerSideEncryption != nil && !all.ServerSideEncryption.IsValid() {
+		hasInvalidField = true
+	} else {
+		o.ServerSideEncryption = all.ServerSideEncryption
+	}
+	o.SsekmsKeyId = all.SsekmsKeyId
 	if !all.StorageClass.IsValid() {
 		hasInvalidField = true
 	} else {

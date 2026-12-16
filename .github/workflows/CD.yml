@@ -199,6 +199,8 @@ jobs:
   release-ssm:
     runs-on: ubuntu-22.04
     needs:  [release-version-image,release-to-s3, release-checking]
+    permissions:
+      actions: write # workflow_dispatch to trigger the SSM release workflow
     steps:
       - name: Cache if success
         id: release-ssm
@@ -212,7 +214,7 @@ jobs:
         uses: benc-uk/workflow-dispatch@v1
         with:
           workflow: release SSM package
-          token: ${{ secrets.REPO_WRITE_ACCESS_TOKEN }}
+          token: ${{ secrets.GITHUB_TOKEN }}
           inputs: '{ "version": "${{ needs.release-checking.outputs.version }}", "sha": "${{ needs.release-checking.outputs.sha }}", "public": "true", "pkgname": "${{ env.SSM_RELEASE_PACKAGE_NAME }}", "latest": "${{ needs.release-checking.outputs.latest-or-newer }}" }'
 
   release-to-github:

@@ -20,8 +20,12 @@ type Dashboard struct {
 	AuthorName datadog.NullableString `json:"author_name,omitempty"`
 	// Creation date of the dashboard.
 	CreatedAt *time.Time `json:"created_at,omitempty"`
+	// The default timeframe applied when opening the dashboard. Set to `null` to clear the dashboard's default timeframe.
+	DefaultTimeframe *DashboardDefaultTimeframeSetting `json:"default_timeframe,omitempty"`
 	// Description of the dashboard.
 	Description datadog.NullableString `json:"description,omitempty"`
+	// The experience type of the dashboard.
+	ExperienceType *DashboardExperienceType `json:"experience_type,omitempty"`
 	// ID of the dashboard.
 	Id *string `json:"id,omitempty"`
 	// Whether this dashboard is read-only. If True, only the author and admins can make changes to it.
@@ -175,6 +179,34 @@ func (o *Dashboard) SetCreatedAt(v time.Time) {
 	o.CreatedAt = &v
 }
 
+// GetDefaultTimeframe returns the DefaultTimeframe field value if set, zero value otherwise.
+func (o *Dashboard) GetDefaultTimeframe() DashboardDefaultTimeframeSetting {
+	if o == nil || o.DefaultTimeframe == nil {
+		var ret DashboardDefaultTimeframeSetting
+		return ret
+	}
+	return *o.DefaultTimeframe
+}
+
+// GetDefaultTimeframeOk returns a tuple with the DefaultTimeframe field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *Dashboard) GetDefaultTimeframeOk() (*DashboardDefaultTimeframeSetting, bool) {
+	if o == nil || o.DefaultTimeframe == nil {
+		return nil, false
+	}
+	return o.DefaultTimeframe, true
+}
+
+// HasDefaultTimeframe returns a boolean if a field has been set.
+func (o *Dashboard) HasDefaultTimeframe() bool {
+	return o != nil && o.DefaultTimeframe != nil
+}
+
+// SetDefaultTimeframe gets a reference to the given DashboardDefaultTimeframeSetting and assigns it to the DefaultTimeframe field.
+func (o *Dashboard) SetDefaultTimeframe(v DashboardDefaultTimeframeSetting) {
+	o.DefaultTimeframe = &v
+}
+
 // GetDescription returns the Description field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *Dashboard) GetDescription() string {
 	if o == nil || o.Description.Get() == nil {
@@ -212,6 +244,34 @@ func (o *Dashboard) SetDescriptionNil() {
 // UnsetDescription ensures that no value is present for Description, not even an explicit nil.
 func (o *Dashboard) UnsetDescription() {
 	o.Description.Unset()
+}
+
+// GetExperienceType returns the ExperienceType field value if set, zero value otherwise.
+func (o *Dashboard) GetExperienceType() DashboardExperienceType {
+	if o == nil || o.ExperienceType == nil {
+		var ret DashboardExperienceType
+		return ret
+	}
+	return *o.ExperienceType
+}
+
+// GetExperienceTypeOk returns a tuple with the ExperienceType field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *Dashboard) GetExperienceTypeOk() (*DashboardExperienceType, bool) {
+	if o == nil || o.ExperienceType == nil {
+		return nil, false
+	}
+	return o.ExperienceType, true
+}
+
+// HasExperienceType returns a boolean if a field has been set.
+func (o *Dashboard) HasExperienceType() bool {
+	return o != nil && o.ExperienceType != nil
+}
+
+// SetExperienceType gets a reference to the given DashboardExperienceType and assigns it to the ExperienceType field.
+func (o *Dashboard) SetExperienceType(v DashboardExperienceType) {
+	o.ExperienceType = &v
 }
 
 // GetId returns the Id field value if set, zero value otherwise.
@@ -638,8 +698,14 @@ func (o Dashboard) MarshalJSON() ([]byte, error) {
 			toSerialize["created_at"] = o.CreatedAt.Format("2006-01-02T15:04:05.000Z07:00")
 		}
 	}
+	if o.DefaultTimeframe != nil {
+		toSerialize["default_timeframe"] = o.DefaultTimeframe
+	}
 	if o.Description.IsSet() {
 		toSerialize["description"] = o.Description.Get()
+	}
+	if o.ExperienceType != nil {
+		toSerialize["experience_type"] = o.ExperienceType
 	}
 	if o.Id != nil {
 		toSerialize["id"] = o.Id
@@ -694,7 +760,9 @@ func (o *Dashboard) UnmarshalJSON(bytes []byte) (err error) {
 		AuthorHandle            *string                           `json:"author_handle,omitempty"`
 		AuthorName              datadog.NullableString            `json:"author_name,omitempty"`
 		CreatedAt               *time.Time                        `json:"created_at,omitempty"`
+		DefaultTimeframe        *DashboardDefaultTimeframeSetting `json:"default_timeframe,omitempty"`
 		Description             datadog.NullableString            `json:"description,omitempty"`
+		ExperienceType          *DashboardExperienceType          `json:"experience_type,omitempty"`
 		Id                      *string                           `json:"id,omitempty"`
 		IsReadOnly              *bool                             `json:"is_read_only,omitempty"`
 		LayoutType              *DashboardLayoutType              `json:"layout_type"`
@@ -724,7 +792,7 @@ func (o *Dashboard) UnmarshalJSON(bytes []byte) (err error) {
 	}
 	additionalProperties := make(map[string]interface{})
 	if err = datadog.UnmarshalUseNumber(bytes, &additionalProperties); err == nil {
-		datadog.DeleteKeys(additionalProperties, &[]string{"author_handle", "author_name", "created_at", "description", "id", "is_read_only", "layout_type", "modified_at", "notify_list", "reflow_type", "restricted_roles", "tabs", "tags", "template_variable_presets", "template_variables", "title", "url", "widgets"})
+		datadog.DeleteKeys(additionalProperties, &[]string{"author_handle", "author_name", "created_at", "default_timeframe", "description", "experience_type", "id", "is_read_only", "layout_type", "modified_at", "notify_list", "reflow_type", "restricted_roles", "tabs", "tags", "template_variable_presets", "template_variables", "title", "url", "widgets"})
 	} else {
 		return err
 	}
@@ -733,7 +801,13 @@ func (o *Dashboard) UnmarshalJSON(bytes []byte) (err error) {
 	o.AuthorHandle = all.AuthorHandle
 	o.AuthorName = all.AuthorName
 	o.CreatedAt = all.CreatedAt
+	o.DefaultTimeframe = all.DefaultTimeframe
 	o.Description = all.Description
+	if all.ExperienceType != nil && !all.ExperienceType.IsValid() {
+		hasInvalidField = true
+	} else {
+		o.ExperienceType = all.ExperienceType
+	}
 	o.Id = all.Id
 	o.IsReadOnly = all.IsReadOnly
 	if !all.LayoutType.IsValid() {
