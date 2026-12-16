@@ -24,18 +24,18 @@ processors:
     timeout: 60s
   filter:
     metrics:
-      include:
-        match_type: strict
-        metric_names:
-          - ecs.task.memory.reserved
-          - ecs.task.memory.utilized
-          - ecs.task.cpu.reserved
-          - ecs.task.cpu.utilized
-          - ecs.task.network.rate.rx
-          - ecs.task.network.rate.tx
-          - ecs.task.storage.read_bytes
-          - ecs.task.storage.write_bytes
-          - container.duration
+      # keep only the listed metrics; drop everything else
+      metric:
+        - >-
+          name != "ecs.task.memory.reserved" and
+          name != "ecs.task.memory.utilized" and
+          name != "ecs.task.cpu.reserved" and
+          name != "ecs.task.cpu.utilized" and
+          name != "ecs.task.network.rate.rx" and
+          name != "ecs.task.network.rate.tx" and
+          name != "ecs.task.storage.read_bytes" and
+          name != "ecs.task.storage.write_bytes" and
+          name != "container.duration"
   metricstransform:
     transforms:
       - include: ecs.task.memory.utilized
