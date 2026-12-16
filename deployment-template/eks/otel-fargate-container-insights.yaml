@@ -315,11 +315,11 @@ data:
       # filter out only renamed metrics which we care about
       filter:
         metrics:
-          include:
-            match_type: regexp
-            metric_names:
-              - new_container_.*
-              - pod_.*
+          # keep only the listed metrics; drop everything else
+          metric:
+            - >-
+              not IsMatch(name, "new_container_.*") and
+              not IsMatch(name, "pod_.*")
 
       # convert cumulative sum datapoints to delta
       cumulativetodelta:
