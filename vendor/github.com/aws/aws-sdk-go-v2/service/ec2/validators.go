@@ -110,6 +110,26 @@ func (m *validateOpAcceptTransitGatewayPeeringAttachment) HandleInitialize(ctx c
 	return next.HandleInitialize(ctx, in)
 }
 
+type validateOpAcceptTransitGatewaySseConnectAttachment struct {
+}
+
+func (*validateOpAcceptTransitGatewaySseConnectAttachment) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpAcceptTransitGatewaySseConnectAttachment) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*AcceptTransitGatewaySseConnectAttachmentInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpAcceptTransitGatewaySseConnectAttachmentInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpAcceptTransitGatewayVpcAttachment struct {
 }
 
@@ -465,6 +485,26 @@ func (m *validateOpAssociateIpamResourceDiscovery) HandleInitialize(ctx context.
 		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
 	}
 	if err := validateOpAssociateIpamResourceDiscoveryInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpAssociateKmsKeyId struct {
+}
+
+func (*validateOpAssociateKmsKeyId) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpAssociateKmsKeyId) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*AssociateKmsKeyIdInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpAssociateKmsKeyIdInput(input); err != nil {
 		return out, metadata, err
 	}
 	return next.HandleInitialize(ctx, in)
@@ -2390,6 +2430,66 @@ func (m *validateOpCreateRouteTable) HandleInitialize(ctx context.Context, in mi
 	return next.HandleInitialize(ctx, in)
 }
 
+type validateOpCreateSecondaryNetworkAclAssociation struct {
+}
+
+func (*validateOpCreateSecondaryNetworkAclAssociation) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpCreateSecondaryNetworkAclAssociation) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*CreateSecondaryNetworkAclAssociationInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpCreateSecondaryNetworkAclAssociationInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpCreateSecondaryNetworkAclEntries struct {
+}
+
+func (*validateOpCreateSecondaryNetworkAclEntries) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpCreateSecondaryNetworkAclEntries) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*CreateSecondaryNetworkAclEntriesInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpCreateSecondaryNetworkAclEntriesInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpCreateSecondaryNetworkAcl struct {
+}
+
+func (*validateOpCreateSecondaryNetworkAcl) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpCreateSecondaryNetworkAcl) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*CreateSecondaryNetworkAclInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpCreateSecondaryNetworkAclInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpCreateSecondaryNetwork struct {
 }
 
@@ -2730,6 +2830,26 @@ func (m *validateOpCreateTransitGatewayMulticastDomain) HandleInitialize(ctx con
 	return next.HandleInitialize(ctx, in)
 }
 
+type validateOpCreateTransitGatewayNetworkFunctionAttachment struct {
+}
+
+func (*validateOpCreateTransitGatewayNetworkFunctionAttachment) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpCreateTransitGatewayNetworkFunctionAttachment) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*CreateTransitGatewayNetworkFunctionAttachmentInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpCreateTransitGatewayNetworkFunctionAttachmentInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpCreateTransitGatewayPeeringAttachment struct {
 }
 
@@ -2945,6 +3065,126 @@ func (m *validateOpCreateVerifiedAccessTrustProvider) HandleInitialize(ctx conte
 		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
 	}
 	if err := validateOpCreateVerifiedAccessTrustProviderInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpCreateVirtualEdgeNetworkGatewayAllowedAdvertisement struct {
+}
+
+func (*validateOpCreateVirtualEdgeNetworkGatewayAllowedAdvertisement) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpCreateVirtualEdgeNetworkGatewayAllowedAdvertisement) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*CreateVirtualEdgeNetworkGatewayAllowedAdvertisementInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpCreateVirtualEdgeNetworkGatewayAllowedAdvertisementInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpCreateVirtualEdgeNetworkGateway struct {
+}
+
+func (*validateOpCreateVirtualEdgeNetworkGateway) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpCreateVirtualEdgeNetworkGateway) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*CreateVirtualEdgeNetworkGatewayInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpCreateVirtualEdgeNetworkGatewayInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpCreateVirtualEdgeNetworkGatewayRoutes struct {
+}
+
+func (*validateOpCreateVirtualEdgeNetworkGatewayRoutes) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpCreateVirtualEdgeNetworkGatewayRoutes) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*CreateVirtualEdgeNetworkGatewayRoutesInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpCreateVirtualEdgeNetworkGatewayRoutesInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpCreateVirtualEdgeNetworkGatewayRouteTableAssociation struct {
+}
+
+func (*validateOpCreateVirtualEdgeNetworkGatewayRouteTableAssociation) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpCreateVirtualEdgeNetworkGatewayRouteTableAssociation) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*CreateVirtualEdgeNetworkGatewayRouteTableAssociationInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpCreateVirtualEdgeNetworkGatewayRouteTableAssociationInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpCreateVirtualEdgeNetworkGatewayRouteTable struct {
+}
+
+func (*validateOpCreateVirtualEdgeNetworkGatewayRouteTable) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpCreateVirtualEdgeNetworkGatewayRouteTable) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*CreateVirtualEdgeNetworkGatewayRouteTableInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpCreateVirtualEdgeNetworkGatewayRouteTableInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpCreateVirtualEdgeNetworkRouteServerPeer struct {
+}
+
+func (*validateOpCreateVirtualEdgeNetworkRouteServerPeer) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpCreateVirtualEdgeNetworkRouteServerPeer) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*CreateVirtualEdgeNetworkRouteServerPeerInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpCreateVirtualEdgeNetworkRouteServerPeerInput(input); err != nil {
 		return out, metadata, err
 	}
 	return next.HandleInitialize(ctx, in)
@@ -4250,6 +4490,66 @@ func (m *validateOpDeleteRouteTable) HandleInitialize(ctx context.Context, in mi
 	return next.HandleInitialize(ctx, in)
 }
 
+type validateOpDeleteSecondaryNetworkAclAssociation struct {
+}
+
+func (*validateOpDeleteSecondaryNetworkAclAssociation) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpDeleteSecondaryNetworkAclAssociation) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*DeleteSecondaryNetworkAclAssociationInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpDeleteSecondaryNetworkAclAssociationInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpDeleteSecondaryNetworkAclEntries struct {
+}
+
+func (*validateOpDeleteSecondaryNetworkAclEntries) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpDeleteSecondaryNetworkAclEntries) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*DeleteSecondaryNetworkAclEntriesInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpDeleteSecondaryNetworkAclEntriesInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpDeleteSecondaryNetworkAcl struct {
+}
+
+func (*validateOpDeleteSecondaryNetworkAcl) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpDeleteSecondaryNetworkAcl) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*DeleteSecondaryNetworkAclInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpDeleteSecondaryNetworkAclInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpDeleteSecondaryNetwork struct {
 }
 
@@ -4590,6 +4890,26 @@ func (m *validateOpDeleteTransitGatewayMulticastDomain) HandleInitialize(ctx con
 	return next.HandleInitialize(ctx, in)
 }
 
+type validateOpDeleteTransitGatewayNetworkFunctionAttachment struct {
+}
+
+func (*validateOpDeleteTransitGatewayNetworkFunctionAttachment) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpDeleteTransitGatewayNetworkFunctionAttachment) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*DeleteTransitGatewayNetworkFunctionAttachmentInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpDeleteTransitGatewayNetworkFunctionAttachmentInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpDeleteTransitGatewayPeeringAttachment struct {
 }
 
@@ -4825,6 +5145,126 @@ func (m *validateOpDeleteVerifiedAccessTrustProvider) HandleInitialize(ctx conte
 		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
 	}
 	if err := validateOpDeleteVerifiedAccessTrustProviderInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpDeleteVirtualEdgeNetworkGatewayAllowedAdvertisement struct {
+}
+
+func (*validateOpDeleteVirtualEdgeNetworkGatewayAllowedAdvertisement) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpDeleteVirtualEdgeNetworkGatewayAllowedAdvertisement) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*DeleteVirtualEdgeNetworkGatewayAllowedAdvertisementInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpDeleteVirtualEdgeNetworkGatewayAllowedAdvertisementInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpDeleteVirtualEdgeNetworkGateway struct {
+}
+
+func (*validateOpDeleteVirtualEdgeNetworkGateway) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpDeleteVirtualEdgeNetworkGateway) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*DeleteVirtualEdgeNetworkGatewayInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpDeleteVirtualEdgeNetworkGatewayInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpDeleteVirtualEdgeNetworkGatewayRoutes struct {
+}
+
+func (*validateOpDeleteVirtualEdgeNetworkGatewayRoutes) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpDeleteVirtualEdgeNetworkGatewayRoutes) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*DeleteVirtualEdgeNetworkGatewayRoutesInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpDeleteVirtualEdgeNetworkGatewayRoutesInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpDeleteVirtualEdgeNetworkGatewayRouteTableAssociation struct {
+}
+
+func (*validateOpDeleteVirtualEdgeNetworkGatewayRouteTableAssociation) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpDeleteVirtualEdgeNetworkGatewayRouteTableAssociation) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*DeleteVirtualEdgeNetworkGatewayRouteTableAssociationInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpDeleteVirtualEdgeNetworkGatewayRouteTableAssociationInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpDeleteVirtualEdgeNetworkGatewayRouteTable struct {
+}
+
+func (*validateOpDeleteVirtualEdgeNetworkGatewayRouteTable) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpDeleteVirtualEdgeNetworkGatewayRouteTable) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*DeleteVirtualEdgeNetworkGatewayRouteTableInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpDeleteVirtualEdgeNetworkGatewayRouteTableInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpDeleteVirtualEdgeNetworkRouteServerPeer struct {
+}
+
+func (*validateOpDeleteVirtualEdgeNetworkRouteServerPeer) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpDeleteVirtualEdgeNetworkRouteServerPeer) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*DeleteVirtualEdgeNetworkRouteServerPeerInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpDeleteVirtualEdgeNetworkRouteServerPeerInput(input); err != nil {
 		return out, metadata, err
 	}
 	return next.HandleInitialize(ctx, in)
@@ -5630,6 +6070,46 @@ func (m *validateOpDescribeStaleSecurityGroups) HandleInitialize(ctx context.Con
 	return next.HandleInitialize(ctx, in)
 }
 
+type validateOpDescribeVirtualEdgeNetworkGatewayRouteTableFib struct {
+}
+
+func (*validateOpDescribeVirtualEdgeNetworkGatewayRouteTableFib) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpDescribeVirtualEdgeNetworkGatewayRouteTableFib) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*DescribeVirtualEdgeNetworkGatewayRouteTableFibInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpDescribeVirtualEdgeNetworkGatewayRouteTableFibInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpDescribeVirtualEdgeNetworkGatewayRouteTableRib struct {
+}
+
+func (*validateOpDescribeVirtualEdgeNetworkGatewayRouteTableRib) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpDescribeVirtualEdgeNetworkGatewayRouteTableRib) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*DescribeVirtualEdgeNetworkGatewayRouteTableRibInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpDescribeVirtualEdgeNetworkGatewayRouteTableRibInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpDescribeVolumeAttribute struct {
 }
 
@@ -6245,6 +6725,26 @@ func (m *validateOpDisassociateIpamResourceDiscovery) HandleInitialize(ctx conte
 		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
 	}
 	if err := validateOpDisassociateIpamResourceDiscoveryInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpDisassociateKmsKeyId struct {
+}
+
+func (*validateOpDisassociateKmsKeyId) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpDisassociateKmsKeyId) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*DisassociateKmsKeyIdInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpDisassociateKmsKeyIdInput(input); err != nil {
 		return out, metadata, err
 	}
 	return next.HandleInitialize(ctx, in)
@@ -9550,6 +10050,46 @@ func (m *validateOpModifyTransitGatewayMeteringPolicy) HandleInitialize(ctx cont
 	return next.HandleInitialize(ctx, in)
 }
 
+type validateOpModifyTransitGatewayNetworkFunctionAttachment struct {
+}
+
+func (*validateOpModifyTransitGatewayNetworkFunctionAttachment) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpModifyTransitGatewayNetworkFunctionAttachment) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*ModifyTransitGatewayNetworkFunctionAttachmentInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpModifyTransitGatewayNetworkFunctionAttachmentInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpModifyTransitGatewayPeeringAttachment struct {
+}
+
+func (*validateOpModifyTransitGatewayPeeringAttachment) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpModifyTransitGatewayPeeringAttachment) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*ModifyTransitGatewayPeeringAttachmentInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpModifyTransitGatewayPeeringAttachmentInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpModifyTransitGatewayPolicyTableEntry struct {
 }
 
@@ -10525,6 +11065,26 @@ func (m *validateOpRejectTransitGatewayPeeringAttachment) HandleInitialize(ctx c
 		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
 	}
 	if err := validateOpRejectTransitGatewayPeeringAttachmentInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpRejectTransitGatewaySseConnectAttachment struct {
+}
+
+func (*validateOpRejectTransitGatewaySseConnectAttachment) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpRejectTransitGatewaySseConnectAttachment) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*RejectTransitGatewaySseConnectAttachmentInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpRejectTransitGatewaySseConnectAttachmentInput(input); err != nil {
 		return out, metadata, err
 	}
 	return next.HandleInitialize(ctx, in)
@@ -11610,6 +12170,10 @@ func addOpAcceptTransitGatewayPeeringAttachmentValidationMiddleware(stack *middl
 	return stack.Initialize.Add(&validateOpAcceptTransitGatewayPeeringAttachment{}, middleware.After)
 }
 
+func addOpAcceptTransitGatewaySseConnectAttachmentValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpAcceptTransitGatewaySseConnectAttachment{}, middleware.After)
+}
+
 func addOpAcceptTransitGatewayVpcAttachmentValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpAcceptTransitGatewayVpcAttachment{}, middleware.After)
 }
@@ -11680,6 +12244,10 @@ func addOpAssociateIpamByoasnValidationMiddleware(stack *middleware.Stack) error
 
 func addOpAssociateIpamResourceDiscoveryValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpAssociateIpamResourceDiscovery{}, middleware.After)
+}
+
+func addOpAssociateKmsKeyIdValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpAssociateKmsKeyId{}, middleware.After)
 }
 
 func addOpAssociateNatGatewayAddressValidationMiddleware(stack *middleware.Stack) error {
@@ -12066,6 +12634,18 @@ func addOpCreateRouteTableValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpCreateRouteTable{}, middleware.After)
 }
 
+func addOpCreateSecondaryNetworkAclAssociationValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpCreateSecondaryNetworkAclAssociation{}, middleware.After)
+}
+
+func addOpCreateSecondaryNetworkAclEntriesValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpCreateSecondaryNetworkAclEntries{}, middleware.After)
+}
+
+func addOpCreateSecondaryNetworkAclValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpCreateSecondaryNetworkAcl{}, middleware.After)
+}
+
 func addOpCreateSecondaryNetworkValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpCreateSecondaryNetwork{}, middleware.After)
 }
@@ -12134,6 +12714,10 @@ func addOpCreateTransitGatewayMulticastDomainValidationMiddleware(stack *middlew
 	return stack.Initialize.Add(&validateOpCreateTransitGatewayMulticastDomain{}, middleware.After)
 }
 
+func addOpCreateTransitGatewayNetworkFunctionAttachmentValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpCreateTransitGatewayNetworkFunctionAttachment{}, middleware.After)
+}
+
 func addOpCreateTransitGatewayPeeringAttachmentValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpCreateTransitGatewayPeeringAttachment{}, middleware.After)
 }
@@ -12176,6 +12760,30 @@ func addOpCreateVerifiedAccessGroupValidationMiddleware(stack *middleware.Stack)
 
 func addOpCreateVerifiedAccessTrustProviderValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpCreateVerifiedAccessTrustProvider{}, middleware.After)
+}
+
+func addOpCreateVirtualEdgeNetworkGatewayAllowedAdvertisementValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpCreateVirtualEdgeNetworkGatewayAllowedAdvertisement{}, middleware.After)
+}
+
+func addOpCreateVirtualEdgeNetworkGatewayValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpCreateVirtualEdgeNetworkGateway{}, middleware.After)
+}
+
+func addOpCreateVirtualEdgeNetworkGatewayRoutesValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpCreateVirtualEdgeNetworkGatewayRoutes{}, middleware.After)
+}
+
+func addOpCreateVirtualEdgeNetworkGatewayRouteTableAssociationValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpCreateVirtualEdgeNetworkGatewayRouteTableAssociation{}, middleware.After)
+}
+
+func addOpCreateVirtualEdgeNetworkGatewayRouteTableValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpCreateVirtualEdgeNetworkGatewayRouteTable{}, middleware.After)
+}
+
+func addOpCreateVirtualEdgeNetworkRouteServerPeerValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpCreateVirtualEdgeNetworkRouteServerPeer{}, middleware.After)
 }
 
 func addOpCreateVpcBlockPublicAccessExclusionValidationMiddleware(stack *middleware.Stack) error {
@@ -12438,6 +13046,18 @@ func addOpDeleteRouteTableValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpDeleteRouteTable{}, middleware.After)
 }
 
+func addOpDeleteSecondaryNetworkAclAssociationValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpDeleteSecondaryNetworkAclAssociation{}, middleware.After)
+}
+
+func addOpDeleteSecondaryNetworkAclEntriesValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpDeleteSecondaryNetworkAclEntries{}, middleware.After)
+}
+
+func addOpDeleteSecondaryNetworkAclValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpDeleteSecondaryNetworkAcl{}, middleware.After)
+}
+
 func addOpDeleteSecondaryNetworkValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpDeleteSecondaryNetwork{}, middleware.After)
 }
@@ -12506,6 +13126,10 @@ func addOpDeleteTransitGatewayMulticastDomainValidationMiddleware(stack *middlew
 	return stack.Initialize.Add(&validateOpDeleteTransitGatewayMulticastDomain{}, middleware.After)
 }
 
+func addOpDeleteTransitGatewayNetworkFunctionAttachmentValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpDeleteTransitGatewayNetworkFunctionAttachment{}, middleware.After)
+}
+
 func addOpDeleteTransitGatewayPeeringAttachmentValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpDeleteTransitGatewayPeeringAttachment{}, middleware.After)
 }
@@ -12552,6 +13176,30 @@ func addOpDeleteVerifiedAccessInstanceValidationMiddleware(stack *middleware.Sta
 
 func addOpDeleteVerifiedAccessTrustProviderValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpDeleteVerifiedAccessTrustProvider{}, middleware.After)
+}
+
+func addOpDeleteVirtualEdgeNetworkGatewayAllowedAdvertisementValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpDeleteVirtualEdgeNetworkGatewayAllowedAdvertisement{}, middleware.After)
+}
+
+func addOpDeleteVirtualEdgeNetworkGatewayValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpDeleteVirtualEdgeNetworkGateway{}, middleware.After)
+}
+
+func addOpDeleteVirtualEdgeNetworkGatewayRoutesValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpDeleteVirtualEdgeNetworkGatewayRoutes{}, middleware.After)
+}
+
+func addOpDeleteVirtualEdgeNetworkGatewayRouteTableAssociationValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpDeleteVirtualEdgeNetworkGatewayRouteTableAssociation{}, middleware.After)
+}
+
+func addOpDeleteVirtualEdgeNetworkGatewayRouteTableValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpDeleteVirtualEdgeNetworkGatewayRouteTable{}, middleware.After)
+}
+
+func addOpDeleteVirtualEdgeNetworkRouteServerPeerValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpDeleteVirtualEdgeNetworkRouteServerPeer{}, middleware.After)
 }
 
 func addOpDeleteVolumeValidationMiddleware(stack *middleware.Stack) error {
@@ -12714,6 +13362,14 @@ func addOpDescribeStaleSecurityGroupsValidationMiddleware(stack *middleware.Stac
 	return stack.Initialize.Add(&validateOpDescribeStaleSecurityGroups{}, middleware.After)
 }
 
+func addOpDescribeVirtualEdgeNetworkGatewayRouteTableFibValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpDescribeVirtualEdgeNetworkGatewayRouteTableFib{}, middleware.After)
+}
+
+func addOpDescribeVirtualEdgeNetworkGatewayRouteTableRibValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpDescribeVirtualEdgeNetworkGatewayRouteTableRib{}, middleware.After)
+}
+
 func addOpDescribeVolumeAttributeValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpDescribeVolumeAttribute{}, middleware.After)
 }
@@ -12836,6 +13492,10 @@ func addOpDisassociateIpamByoasnValidationMiddleware(stack *middleware.Stack) er
 
 func addOpDisassociateIpamResourceDiscoveryValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpDisassociateIpamResourceDiscovery{}, middleware.After)
+}
+
+func addOpDisassociateKmsKeyIdValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpDisassociateKmsKeyId{}, middleware.After)
 }
 
 func addOpDisassociateNatGatewayAddressValidationMiddleware(stack *middleware.Stack) error {
@@ -13498,6 +14158,14 @@ func addOpModifyTransitGatewayMeteringPolicyValidationMiddleware(stack *middlewa
 	return stack.Initialize.Add(&validateOpModifyTransitGatewayMeteringPolicy{}, middleware.After)
 }
 
+func addOpModifyTransitGatewayNetworkFunctionAttachmentValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpModifyTransitGatewayNetworkFunctionAttachment{}, middleware.After)
+}
+
+func addOpModifyTransitGatewayPeeringAttachmentValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpModifyTransitGatewayPeeringAttachment{}, middleware.After)
+}
+
 func addOpModifyTransitGatewayPolicyTableEntryValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpModifyTransitGatewayPolicyTableEntry{}, middleware.After)
 }
@@ -13692,6 +14360,10 @@ func addOpRejectTransitGatewayClientVpnAttachmentValidationMiddleware(stack *mid
 
 func addOpRejectTransitGatewayPeeringAttachmentValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpRejectTransitGatewayPeeringAttachment{}, middleware.After)
+}
+
+func addOpRejectTransitGatewaySseConnectAttachmentValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpRejectTransitGatewaySseConnectAttachment{}, middleware.After)
 }
 
 func addOpRejectTransitGatewayVpcAttachmentValidationMiddleware(stack *middleware.Stack) error {
@@ -13904,6 +14576,23 @@ func addOpValidateSecurityGroupQuotasForInterfaceValidationMiddleware(stack *mid
 
 func addOpWithdrawByoipCidrValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpWithdrawByoipCidr{}, middleware.After)
+}
+
+func validateAdditionalKeyExchangesRequestSpecification(v []types.VpnAdditionalKeyExchangeRequest) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "AdditionalKeyExchangesRequestSpecification"}
+	for i := range v {
+		if err := validateVpnAdditionalKeyExchangeRequest(&v[i]); err != nil {
+			invalidParams.AddNested(fmt.Sprintf("[%d]", i), err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
 }
 
 func validateAddPrefixListEntries(v []types.AddPrefixListEntry) error {
@@ -14665,6 +15354,28 @@ func validateMemoryMiBRequest(v *types.MemoryMiBRequest) error {
 	}
 }
 
+func validateModifyVpnTunnelOptionsSpecification(v *types.ModifyVpnTunnelOptionsSpecification) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "ModifyVpnTunnelOptionsSpecification"}
+	if v.Phase1AdditionalKeyExchanges != nil {
+		if err := validateAdditionalKeyExchangesRequestSpecification(v.Phase1AdditionalKeyExchanges); err != nil {
+			invalidParams.AddNested("Phase1AdditionalKeyExchanges", err.(smithy.InvalidParamsError))
+		}
+	}
+	if v.Phase2AdditionalKeyExchanges != nil {
+		if err := validateAdditionalKeyExchangesRequestSpecification(v.Phase2AdditionalKeyExchanges); err != nil {
+			invalidParams.AddNested("Phase2AdditionalKeyExchanges", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateNatFlexCostAllocationPolicyDocument(v *types.NatFlexCostAllocationPolicyDocument) error {
 	if v == nil {
 		return nil
@@ -15074,6 +15785,21 @@ func validateVerifiedAccessLogS3DestinationOptions(v *types.VerifiedAccessLogS3D
 	}
 }
 
+func validateVirtualEdgeNetworkRouteServerPeerBgpOptionsRequest(v *types.VirtualEdgeNetworkRouteServerPeerBgpOptionsRequest) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "VirtualEdgeNetworkRouteServerPeerBgpOptionsRequest"}
+	if v.PeerAsn == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("PeerAsn"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateVolumeDetail(v *types.VolumeDetail) error {
 	if v == nil {
 		return nil
@@ -15096,6 +15822,77 @@ func validateVpcEncryptionControlConfiguration(v *types.VpcEncryptionControlConf
 	invalidParams := smithy.InvalidParamsError{Context: "VpcEncryptionControlConfiguration"}
 	if len(v.Mode) == 0 {
 		invalidParams.Add(smithy.NewErrParamRequired("Mode"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateVpnAdditionalKeyExchangeRequest(v *types.VpnAdditionalKeyExchangeRequest) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "VpnAdditionalKeyExchangeRequest"}
+	if v.AdditionalKeyExchangeRound == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("AdditionalKeyExchangeRound"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateVpnConnectionOptionsSpecification(v *types.VpnConnectionOptionsSpecification) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "VpnConnectionOptionsSpecification"}
+	if v.TunnelOptions != nil {
+		if err := validateVpnTunnelOptionsSpecificationsList(v.TunnelOptions); err != nil {
+			invalidParams.AddNested("TunnelOptions", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateVpnTunnelOptionsSpecification(v *types.VpnTunnelOptionsSpecification) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "VpnTunnelOptionsSpecification"}
+	if v.Phase1AdditionalKeyExchanges != nil {
+		if err := validateAdditionalKeyExchangesRequestSpecification(v.Phase1AdditionalKeyExchanges); err != nil {
+			invalidParams.AddNested("Phase1AdditionalKeyExchanges", err.(smithy.InvalidParamsError))
+		}
+	}
+	if v.Phase2AdditionalKeyExchanges != nil {
+		if err := validateAdditionalKeyExchangesRequestSpecification(v.Phase2AdditionalKeyExchanges); err != nil {
+			invalidParams.AddNested("Phase2AdditionalKeyExchanges", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateVpnTunnelOptionsSpecificationsList(v []types.VpnTunnelOptionsSpecification) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "VpnTunnelOptionsSpecificationsList"}
+	for i := range v {
+		if err := validateVpnTunnelOptionsSpecification(&v[i]); err != nil {
+			invalidParams.AddNested(fmt.Sprintf("[%d]", i), err.(smithy.InvalidParamsError))
+		}
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -15174,6 +15971,21 @@ func validateOpAcceptTransitGatewayPeeringAttachmentInput(v *AcceptTransitGatewa
 		return nil
 	}
 	invalidParams := smithy.InvalidParamsError{Context: "AcceptTransitGatewayPeeringAttachmentInput"}
+	if v.TransitGatewayAttachmentId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("TransitGatewayAttachmentId"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpAcceptTransitGatewaySseConnectAttachmentInput(v *AcceptTransitGatewaySseConnectAttachmentInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "AcceptTransitGatewaySseConnectAttachmentInput"}
 	if v.TransitGatewayAttachmentId == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("TransitGatewayAttachmentId"))
 	}
@@ -15476,6 +16288,21 @@ func validateOpAssociateIpamResourceDiscoveryInput(v *AssociateIpamResourceDisco
 	}
 	if v.IpamResourceDiscoveryId == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("IpamResourceDiscoveryId"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpAssociateKmsKeyIdInput(v *AssociateKmsKeyIdInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "AssociateKmsKeyIdInput"}
+	if v.KmsKeyId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("KmsKeyId"))
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -17216,14 +18043,62 @@ func validateOpCreateRouteTableInput(v *CreateRouteTableInput) error {
 	}
 }
 
+func validateOpCreateSecondaryNetworkAclAssociationInput(v *CreateSecondaryNetworkAclAssociationInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "CreateSecondaryNetworkAclAssociationInput"}
+	if v.SecondaryNetworkAclId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("SecondaryNetworkAclId"))
+	}
+	if v.SecondarySubnetId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("SecondarySubnetId"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpCreateSecondaryNetworkAclEntriesInput(v *CreateSecondaryNetworkAclEntriesInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "CreateSecondaryNetworkAclEntriesInput"}
+	if v.Entries == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Entries"))
+	}
+	if v.SecondaryNetworkAclId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("SecondaryNetworkAclId"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpCreateSecondaryNetworkAclInput(v *CreateSecondaryNetworkAclInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "CreateSecondaryNetworkAclInput"}
+	if v.SecondaryNetworkId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("SecondaryNetworkId"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateOpCreateSecondaryNetworkInput(v *CreateSecondaryNetworkInput) error {
 	if v == nil {
 		return nil
 	}
 	invalidParams := smithy.InvalidParamsError{Context: "CreateSecondaryNetworkInput"}
-	if v.Ipv4CidrBlock == nil {
-		invalidParams.Add(smithy.NewErrParamRequired("Ipv4CidrBlock"))
-	}
 	if len(v.NetworkType) == 0 {
 		invalidParams.Add(smithy.NewErrParamRequired("NetworkType"))
 	}
@@ -17239,9 +18114,6 @@ func validateOpCreateSecondarySubnetInput(v *CreateSecondarySubnetInput) error {
 		return nil
 	}
 	invalidParams := smithy.InvalidParamsError{Context: "CreateSecondarySubnetInput"}
-	if v.Ipv4CidrBlock == nil {
-		invalidParams.Add(smithy.NewErrParamRequired("Ipv4CidrBlock"))
-	}
 	if v.SecondaryNetworkId == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("SecondaryNetworkId"))
 	}
@@ -17539,6 +18411,24 @@ func validateOpCreateTransitGatewayMulticastDomainInput(v *CreateTransitGatewayM
 	}
 }
 
+func validateOpCreateTransitGatewayNetworkFunctionAttachmentInput(v *CreateTransitGatewayNetworkFunctionAttachmentInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "CreateTransitGatewayNetworkFunctionAttachmentInput"}
+	if v.TransitGatewayId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("TransitGatewayId"))
+	}
+	if v.ServiceName == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("ServiceName"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateOpCreateTransitGatewayPeeringAttachmentInput(v *CreateTransitGatewayPeeringAttachmentInput) error {
 	if v == nil {
 		return nil
@@ -17743,6 +18633,112 @@ func validateOpCreateVerifiedAccessTrustProviderInput(v *CreateVerifiedAccessTru
 	}
 }
 
+func validateOpCreateVirtualEdgeNetworkGatewayAllowedAdvertisementInput(v *CreateVirtualEdgeNetworkGatewayAllowedAdvertisementInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "CreateVirtualEdgeNetworkGatewayAllowedAdvertisementInput"}
+	if v.VirtualEdgeNetworkGatewayId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("VirtualEdgeNetworkGatewayId"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpCreateVirtualEdgeNetworkGatewayInput(v *CreateVirtualEdgeNetworkGatewayInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "CreateVirtualEdgeNetworkGatewayInput"}
+	if v.SecondaryNetworkId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("SecondaryNetworkId"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpCreateVirtualEdgeNetworkGatewayRoutesInput(v *CreateVirtualEdgeNetworkGatewayRoutesInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "CreateVirtualEdgeNetworkGatewayRoutesInput"}
+	if v.VirtualEdgeNetworkGatewayRouteTableId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("VirtualEdgeNetworkGatewayRouteTableId"))
+	}
+	if v.Routes == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Routes"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpCreateVirtualEdgeNetworkGatewayRouteTableAssociationInput(v *CreateVirtualEdgeNetworkGatewayRouteTableAssociationInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "CreateVirtualEdgeNetworkGatewayRouteTableAssociationInput"}
+	if v.VirtualEdgeNetworkGatewayRouteTableId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("VirtualEdgeNetworkGatewayRouteTableId"))
+	}
+	if v.SecondarySubnetId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("SecondarySubnetId"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpCreateVirtualEdgeNetworkGatewayRouteTableInput(v *CreateVirtualEdgeNetworkGatewayRouteTableInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "CreateVirtualEdgeNetworkGatewayRouteTableInput"}
+	if v.VirtualEdgeNetworkGatewayId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("VirtualEdgeNetworkGatewayId"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpCreateVirtualEdgeNetworkRouteServerPeerInput(v *CreateVirtualEdgeNetworkRouteServerPeerInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "CreateVirtualEdgeNetworkRouteServerPeerInput"}
+	if v.AmazonSideAsn == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("AmazonSideAsn"))
+	}
+	if v.BgpOptions == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("BgpOptions"))
+	} else if v.BgpOptions != nil {
+		if err := validateVirtualEdgeNetworkRouteServerPeerBgpOptionsRequest(v.BgpOptions); err != nil {
+			invalidParams.AddNested("BgpOptions", err.(smithy.InvalidParamsError))
+		}
+	}
+	if v.SecondarySubnetId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("SecondarySubnetId"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateOpCreateVpcBlockPublicAccessExclusionInput(v *CreateVpcBlockPublicAccessExclusionInput) error {
 	if v == nil {
 		return nil
@@ -17863,6 +18859,11 @@ func validateOpCreateVpnConnectionInput(v *CreateVpnConnectionInput) error {
 	}
 	if v.Type == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("Type"))
+	}
+	if v.Options != nil {
+		if err := validateVpnConnectionOptionsSpecification(v.Options); err != nil {
+			invalidParams.AddNested("Options", err.(smithy.InvalidParamsError))
+		}
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -18747,6 +19748,51 @@ func validateOpDeleteRouteTableInput(v *DeleteRouteTableInput) error {
 	}
 }
 
+func validateOpDeleteSecondaryNetworkAclAssociationInput(v *DeleteSecondaryNetworkAclAssociationInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "DeleteSecondaryNetworkAclAssociationInput"}
+	if v.SecondaryNetworkAclAssociationId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("SecondaryNetworkAclAssociationId"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpDeleteSecondaryNetworkAclEntriesInput(v *DeleteSecondaryNetworkAclEntriesInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "DeleteSecondaryNetworkAclEntriesInput"}
+	if v.SecondaryNetworkAclId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("SecondaryNetworkAclId"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpDeleteSecondaryNetworkAclInput(v *DeleteSecondaryNetworkAclInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "DeleteSecondaryNetworkAclInput"}
+	if v.SecondaryNetworkAclId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("SecondaryNetworkAclId"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateOpDeleteSecondaryNetworkInput(v *DeleteSecondaryNetworkInput) error {
 	if v == nil {
 		return nil
@@ -19005,6 +20051,21 @@ func validateOpDeleteTransitGatewayMulticastDomainInput(v *DeleteTransitGatewayM
 	}
 }
 
+func validateOpDeleteTransitGatewayNetworkFunctionAttachmentInput(v *DeleteTransitGatewayNetworkFunctionAttachmentInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "DeleteTransitGatewayNetworkFunctionAttachmentInput"}
+	if v.TransitGatewayAttachmentId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("TransitGatewayAttachmentId"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateOpDeleteTransitGatewayPeeringAttachmentInput(v *DeleteTransitGatewayPeeringAttachmentInput) error {
 	if v == nil {
 		return nil
@@ -19186,6 +20247,96 @@ func validateOpDeleteVerifiedAccessTrustProviderInput(v *DeleteVerifiedAccessTru
 	invalidParams := smithy.InvalidParamsError{Context: "DeleteVerifiedAccessTrustProviderInput"}
 	if v.VerifiedAccessTrustProviderId == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("VerifiedAccessTrustProviderId"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpDeleteVirtualEdgeNetworkGatewayAllowedAdvertisementInput(v *DeleteVirtualEdgeNetworkGatewayAllowedAdvertisementInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "DeleteVirtualEdgeNetworkGatewayAllowedAdvertisementInput"}
+	if v.VirtualEdgeNetworkGatewayId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("VirtualEdgeNetworkGatewayId"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpDeleteVirtualEdgeNetworkGatewayInput(v *DeleteVirtualEdgeNetworkGatewayInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "DeleteVirtualEdgeNetworkGatewayInput"}
+	if v.VirtualEdgeNetworkGatewayId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("VirtualEdgeNetworkGatewayId"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpDeleteVirtualEdgeNetworkGatewayRoutesInput(v *DeleteVirtualEdgeNetworkGatewayRoutesInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "DeleteVirtualEdgeNetworkGatewayRoutesInput"}
+	if v.VirtualEdgeNetworkGatewayRouteTableId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("VirtualEdgeNetworkGatewayRouteTableId"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpDeleteVirtualEdgeNetworkGatewayRouteTableAssociationInput(v *DeleteVirtualEdgeNetworkGatewayRouteTableAssociationInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "DeleteVirtualEdgeNetworkGatewayRouteTableAssociationInput"}
+	if v.VirtualEdgeNetworkGatewayRouteTableAssociationId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("VirtualEdgeNetworkGatewayRouteTableAssociationId"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpDeleteVirtualEdgeNetworkGatewayRouteTableInput(v *DeleteVirtualEdgeNetworkGatewayRouteTableInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "DeleteVirtualEdgeNetworkGatewayRouteTableInput"}
+	if v.VirtualEdgeNetworkGatewayRouteTableId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("VirtualEdgeNetworkGatewayRouteTableId"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpDeleteVirtualEdgeNetworkRouteServerPeerInput(v *DeleteVirtualEdgeNetworkRouteServerPeerInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "DeleteVirtualEdgeNetworkRouteServerPeerInput"}
+	if v.VirtualEdgeNetworkRouteServerPeerId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("VirtualEdgeNetworkRouteServerPeerId"))
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -19831,6 +20982,36 @@ func validateOpDescribeStaleSecurityGroupsInput(v *DescribeStaleSecurityGroupsIn
 	}
 }
 
+func validateOpDescribeVirtualEdgeNetworkGatewayRouteTableFibInput(v *DescribeVirtualEdgeNetworkGatewayRouteTableFibInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "DescribeVirtualEdgeNetworkGatewayRouteTableFibInput"}
+	if v.VirtualEdgeNetworkGatewayRouteTableId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("VirtualEdgeNetworkGatewayRouteTableId"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpDescribeVirtualEdgeNetworkGatewayRouteTableRibInput(v *DescribeVirtualEdgeNetworkGatewayRouteTableRibInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "DescribeVirtualEdgeNetworkGatewayRouteTableRibInput"}
+	if v.VirtualEdgeNetworkGatewayRouteTableId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("VirtualEdgeNetworkGatewayRouteTableId"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateOpDescribeVolumeAttributeInput(v *DescribeVolumeAttributeInput) error {
 	if v == nil {
 		return nil
@@ -20330,6 +21511,21 @@ func validateOpDisassociateIpamResourceDiscoveryInput(v *DisassociateIpamResourc
 	invalidParams := smithy.InvalidParamsError{Context: "DisassociateIpamResourceDiscoveryInput"}
 	if v.IpamResourceDiscoveryAssociationId == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("IpamResourceDiscoveryAssociationId"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpDisassociateKmsKeyIdInput(v *DisassociateKmsKeyIdInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "DisassociateKmsKeyIdInput"}
+	if v.KmsKeyId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("KmsKeyId"))
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -23113,6 +24309,36 @@ func validateOpModifyTransitGatewayMeteringPolicyInput(v *ModifyTransitGatewayMe
 	}
 }
 
+func validateOpModifyTransitGatewayNetworkFunctionAttachmentInput(v *ModifyTransitGatewayNetworkFunctionAttachmentInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "ModifyTransitGatewayNetworkFunctionAttachmentInput"}
+	if v.TransitGatewayAttachmentId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("TransitGatewayAttachmentId"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpModifyTransitGatewayPeeringAttachmentInput(v *ModifyTransitGatewayPeeringAttachmentInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "ModifyTransitGatewayPeeringAttachmentInput"}
+	if v.TransitGatewayAttachmentId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("TransitGatewayAttachmentId"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateOpModifyTransitGatewayPolicyTableEntryInput(v *ModifyTransitGatewayPolicyTableEntryInput) error {
 	if v == nil {
 		return nil
@@ -23562,6 +24788,10 @@ func validateOpModifyVpnTunnelOptionsInput(v *ModifyVpnTunnelOptionsInput) error
 	}
 	if v.TunnelOptions == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("TunnelOptions"))
+	} else if v.TunnelOptions != nil {
+		if err := validateModifyVpnTunnelOptionsSpecification(v.TunnelOptions); err != nil {
+			invalidParams.AddNested("TunnelOptions", err.(smithy.InvalidParamsError))
+		}
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -23930,6 +25160,21 @@ func validateOpRejectTransitGatewayPeeringAttachmentInput(v *RejectTransitGatewa
 		return nil
 	}
 	invalidParams := smithy.InvalidParamsError{Context: "RejectTransitGatewayPeeringAttachmentInput"}
+	if v.TransitGatewayAttachmentId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("TransitGatewayAttachmentId"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpRejectTransitGatewaySseConnectAttachmentInput(v *RejectTransitGatewaySseConnectAttachmentInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "RejectTransitGatewaySseConnectAttachmentInput"}
 	if v.TransitGatewayAttachmentId == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("TransitGatewayAttachmentId"))
 	}
