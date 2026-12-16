@@ -690,19 +690,19 @@ func (old *topicPartition) migrateCursorTo( //nolint:revive // old/new naming ma
 	// leader epoch on the new broker to see if we experienced data loss
 	// before we can use this cursor.
 	//
-	// We can only validate against a real (non-negative) leader epoch.
-	// Metadata reports a non-negative epoch only if the broker supports
-	// KIP-320, and the metadata merge keeps our last known real epoch
-	// rather than ever migrating us to the -1 "no leader" sentinel (see
-	// mergeTopicPartitions), so a negative epoch here means we genuinely
-	// have nothing to validate against and must skip validation.
+	// We can only validate against a real (non-negative) leader epoch. We
+	// take a non-negative epoch from Metadata only if the broker supports
+	// KIP-320 and Metadata v9, and the metadata merge keeps our last known
+	// real epoch rather than ever migrating us to the -1 "no leader"
+	// sentinel (see mergeTopicPartitions), so a negative epoch here means
+	// we genuinely have nothing to validate against and must skip
+	// validation.
 	if !wasRecreated && new.leaderEpoch >= 0 && old.cursor.lastConsumedEpoch >= 0 {
 		// Since the cursor consumed messages, it is definitely usable.
 		// We use it so that the epoch load can finish using it
 		// properly.
 		old.cursor.use()
 		css.reloadOffsets.addLoad(old.cursor.topic, old.cursor.partition, loadTypeEpoch, offsetLoad{
-			replica: -1,
 			// If the validation answers UNDEFINED_EPOCH_OFFSET, the reset it
 			// issues follows ConsumeResetOffset; see
 			// loadEpochsForBrokerLoad.
@@ -1012,6 +1012,18 @@ func (k *kip951move) maybeBeginMove(cl *Client) {
 }
 
 func (k *kip951move) doMove(cl *Client) {
+	defer func() {
+		for c := range k.cursors {
+			s := c.source
+			c.moving.Store(false)
+			s.maybeConsume()
+		}
+		for c := range k.shareCursors {
+			c.moving.Store(false)
+			c.source.Load().maybeShareConsume()
+		}
+	}()
+
 	// Moving partitions is theoretically simple, but the client is written
 	// in a confusing way around concurrency.
 	//
