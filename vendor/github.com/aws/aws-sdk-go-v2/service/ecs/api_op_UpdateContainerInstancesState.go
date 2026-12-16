@@ -4,9 +4,10 @@ package ecs
 
 import (
 	"context"
+	"github.com/aws/aws-sdk-go-v2/service/ecs/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/ecs/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Modifies the status of an Amazon ECS container instance.
@@ -100,6 +101,24 @@ type UpdateContainerInstancesStateInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *UpdateContainerInstancesStateInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.UpdateContainerInstancesStateRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *UpdateContainerInstancesStateInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Cluster != nil {
+		s.WriteString(schemas.UpdateContainerInstancesStateRequest_cluster, *v.Cluster)
+	}
+	if v.ContainerInstances != nil {
+		serializeStringList(s, schemas.UpdateContainerInstancesStateRequest_containerInstances, v.ContainerInstances)
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.UpdateContainerInstancesStateRequest_status, string(v.Status))
+	}
+}
+
 type UpdateContainerInstancesStateOutput struct {
 
 	// The list of container instances.
@@ -114,22 +133,39 @@ type UpdateContainerInstancesStateOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *UpdateContainerInstancesStateOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.UpdateContainerInstancesStateResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *UpdateContainerInstancesStateOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ContainerInstances != nil {
+		serializeContainerInstances(s, schemas.UpdateContainerInstancesStateResponse_containerInstances, v.ContainerInstances)
+	}
+	if v.Failures != nil {
+		serializeFailures(s, schemas.UpdateContainerInstancesStateResponse_failures, v.Failures)
+	}
+}
+func (v *UpdateContainerInstancesStateOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.UpdateContainerInstancesStateResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.UpdateContainerInstancesStateResponse_containerInstances:
+			return deserializeContainerInstances(d, schemas.UpdateContainerInstancesStateResponse_containerInstances, &v.ContainerInstances)
+		case schemas.UpdateContainerInstancesStateResponse_failures:
+			return deserializeFailures(d, schemas.UpdateContainerInstancesStateResponse_failures, &v.Failures)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationUpdateContainerInstancesStateMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	err = stack.Serialize.Add(&awsAwsjson11_serializeOpUpdateContainerInstancesState{}, middleware.After)
-	if err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.UpdateContainerInstancesState, schemas.UpdateContainerInstancesStateRequest, schemas.UpdateContainerInstancesStateResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Deserialize.Add(&awsAwsjson11_deserializeOpUpdateContainerInstancesState{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.UpdateContainerInstancesState, schemas.UpdateContainerInstancesStateRequest, schemas.UpdateContainerInstancesStateResponse), output: &UpdateContainerInstancesStateOutput{}}, middleware.After); err != nil {
 		return err
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
@@ -139,19 +175,10 @@ func (c *Client) addOperationUpdateContainerInstancesStateMiddlewares(stack *mid
 	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpUpdateContainerInstancesStateValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware(options.Region, "UpdateContainerInstancesState"), middleware.Before); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {

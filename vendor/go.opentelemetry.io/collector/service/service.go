@@ -7,6 +7,7 @@ package service // import "go.opentelemetry.io/collector/service"
 
 import (
 	"context"
+	"crypto/fips140"
 	"errors"
 	"fmt"
 	"runtime"
@@ -17,7 +18,6 @@ import (
 	"go.uber.org/zap"
 
 	"go.opentelemetry.io/collector/component"
-	"go.opentelemetry.io/collector/confmap"
 	"go.opentelemetry.io/collector/connector"
 	"go.opentelemetry.io/collector/exporter"
 	"go.opentelemetry.io/collector/extension"
@@ -53,13 +53,6 @@ type Settings struct {
 	// extensioncapabilities.ConfigSnapshotWatcher.
 	ConfigSnapshot extensioncapabilities.ConfigSnapshot
 
-	// CollectorConf contains the Collector's current effective configuration.
-	// It is passed to extensions implementing extensioncapabilities.ConfigWatcher
-	// via NotifyConfig.
-	//
-	// Deprecated [v0.155.0]: use ConfigSnapshot instead.
-	CollectorConf *confmap.Conf
-
 	// Receivers configuration to its builder.
 	ReceiversConfigs   map[component.ID]component.Config
 	ReceiversFactories map[component.Type]receiver.Factory
@@ -89,14 +82,6 @@ type Settings struct {
 	// AsyncErrorChannel is the channel that is used to report fatal errors.
 	AsyncErrorChannel chan error
 
-	// LoggingOptions provides a way to change behavior of zap logging.
-	//
-	// These options will be appended to any options passed to BuildZapLogger.
-	//
-	// Deprecated [v0.142.0]: use BuildZapLogger instead. This field will be
-	// removed in the future, and options must be injected through BuildZapLogger.
-	LoggingOptions []zap.Option
-
 	// BuildZapLogger holds an optional function for creating a Zap logger from
 	// a zap.Config and options. If this is unspecified, zap.Config.Build will
 	// be used.
@@ -122,11 +107,6 @@ type Service struct {
 
 // New creates a new Service, its telemetry, and Components.
 func New(ctx context.Context, set Settings, cfg Config) (_ *Service, resultErr error) {
-	configSnapshot := set.ConfigSnapshot
-	if configSnapshot == nil && set.CollectorConf != nil {
-		configSnapshot = extensioncapabilities.NewConfigSnapshot(set.CollectorConf, nil)
-	}
-
 	srv := &Service{
 		buildInfo: set.BuildInfo,
 		host: &graph.Host{
@@ -140,7 +120,7 @@ func New(ctx context.Context, set Settings, cfg Config) (_ *Service, resultErr e
 			BuildInfo:         set.BuildInfo,
 			AsyncErrorChannel: set.AsyncErrorChannel,
 		},
-		configSnapshot: configSnapshot,
+		configSnapshot: set.ConfigSnapshot,
 	}
 
 	if set.TelemetryFactory == nil {
@@ -150,24 +130,18 @@ func New(ctx context.Context, set Settings, cfg Config) (_ *Service, resultErr e
 	// Create the resource first. This ensures all telemetry providers
 	// (logger, meter, tracer) use the same resource with a consistent service.instance.id.
 	telemetrySettings := telemetry.Settings{BuildInfo: set.BuildInfo}
-	resource, err := set.TelemetryFactory.CreateResource(ctx, telemetrySettings, cfg.Telemetry)
+	resource, schemaURL, err := set.TelemetryFactory.CreateResource(ctx, telemetrySettings, cfg.Telemetry)
 	if err != nil {
 		return nil, fmt.Errorf("failed to create resource: %w", err)
 	}
 	telemetrySettings.Resource = &resource
+	telemetrySettings.SchemaURL = schemaURL
 
 	// Create a function for telemetry providers to build the Zap logger.
 	// This injects any LoggingOptions specified in the Settings.
 	buildZapLogger := set.BuildZapLogger
 	if buildZapLogger == nil {
 		buildZapLogger = zap.Config.Build
-	}
-	if len(set.LoggingOptions) > 0 {
-		origBuildZapLogger := buildZapLogger
-		buildZapLogger = func(cfg zap.Config, opts ...zap.Option) (*zap.Logger, error) {
-			opts = append(opts, set.LoggingOptions...)
-			return origBuildZapLogger(cfg, opts...)
-		}
 	}
 
 	loggerSettings := telemetry.LoggerSettings{
@@ -218,10 +192,11 @@ func New(ctx context.Context, set Settings, cfg Config) (_ *Service, resultErr e
 	srv.tracerProvider = tracerProvider
 
 	srv.telemetrySettings = component.TelemetrySettings{
-		Logger:         logger,
-		MeterProvider:  meterProvider,
-		TracerProvider: tracerProvider,
-		Resource:       resource,
+		Logger:            logger,
+		MeterProvider:     meterProvider,
+		TracerProvider:    tracerProvider,
+		Resource:          resource,
+		ResourceSchemaURL: schemaURL,
 	}
 	srv.host.Reporter = status.NewReporter(srv.host.NotifyComponentStatusChange, func(err error) {
 		if errors.Is(err, status.ErrStatusNotReady) {
@@ -259,6 +234,7 @@ func (srv *Service) Start(ctx context.Context) error {
 	srv.telemetrySettings.Logger.Info("Starting "+srv.buildInfo.Command+"...",
 		zap.String("Version", srv.buildInfo.Version),
 		zap.Int("NumCPU", runtime.NumCPU()),
+		zap.Bool("FIPS140", fips140.Enabled()),
 	)
 
 	if err := srv.host.ServiceExtensions.Start(ctx, srv.host); err != nil {

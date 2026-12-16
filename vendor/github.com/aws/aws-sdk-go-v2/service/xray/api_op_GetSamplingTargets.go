@@ -4,9 +4,10 @@ package xray
 
 import (
 	"context"
+	"github.com/aws/aws-sdk-go-v2/service/xray/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/xray/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 	"time"
 )
 
@@ -40,6 +41,21 @@ type GetSamplingTargetsInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *GetSamplingTargetsInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GetSamplingTargetsRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GetSamplingTargetsInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.SamplingBoostStatisticsDocuments != nil {
+		serializeSamplingBoostStatisticsDocumentList(s, schemas.GetSamplingTargetsRequest_SamplingBoostStatisticsDocuments, v.SamplingBoostStatisticsDocuments)
+	}
+	if v.SamplingStatisticsDocuments != nil {
+		serializeSamplingStatisticsDocumentList(s, schemas.GetSamplingTargetsRequest_SamplingStatisticsDocuments, v.SamplingStatisticsDocuments)
+	}
+}
+
 type GetSamplingTargetsOutput struct {
 
 	// The last time a user changed the sampling rule configuration. If the sampling
@@ -68,22 +84,50 @@ type GetSamplingTargetsOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *GetSamplingTargetsOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GetSamplingTargetsResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GetSamplingTargetsOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.LastRuleModification != nil {
+		s.WriteTime(schemas.GetSamplingTargetsResult_LastRuleModification, *v.LastRuleModification)
+	}
+	if v.SamplingTargetDocuments != nil {
+		serializeSamplingTargetDocumentList(s, schemas.GetSamplingTargetsResult_SamplingTargetDocuments, v.SamplingTargetDocuments)
+	}
+	if v.UnprocessedBoostStatistics != nil {
+		serializeUnprocessedStatisticsList(s, schemas.GetSamplingTargetsResult_UnprocessedBoostStatistics, v.UnprocessedBoostStatistics)
+	}
+	if v.UnprocessedStatistics != nil {
+		serializeUnprocessedStatisticsList(s, schemas.GetSamplingTargetsResult_UnprocessedStatistics, v.UnprocessedStatistics)
+	}
+}
+func (v *GetSamplingTargetsOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.GetSamplingTargetsResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.GetSamplingTargetsResult_LastRuleModification:
+			v.LastRuleModification = new(time.Time)
+			return d.ReadTime(schemas.GetSamplingTargetsResult_LastRuleModification, v.LastRuleModification)
+		case schemas.GetSamplingTargetsResult_SamplingTargetDocuments:
+			return deserializeSamplingTargetDocumentList(d, schemas.GetSamplingTargetsResult_SamplingTargetDocuments, &v.SamplingTargetDocuments)
+		case schemas.GetSamplingTargetsResult_UnprocessedBoostStatistics:
+			return deserializeUnprocessedStatisticsList(d, schemas.GetSamplingTargetsResult_UnprocessedBoostStatistics, &v.UnprocessedBoostStatistics)
+		case schemas.GetSamplingTargetsResult_UnprocessedStatistics:
+			return deserializeUnprocessedStatisticsList(d, schemas.GetSamplingTargetsResult_UnprocessedStatistics, &v.UnprocessedStatistics)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationGetSamplingTargetsMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	err = stack.Serialize.Add(&awsRestjson1_serializeOpGetSamplingTargets{}, middleware.After)
-	if err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.GetSamplingTargets, schemas.GetSamplingTargetsRequest, schemas.GetSamplingTargetsResult)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Deserialize.Add(&awsRestjson1_deserializeOpGetSamplingTargets{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.GetSamplingTargets, schemas.GetSamplingTargetsRequest, schemas.GetSamplingTargetsResult), output: &GetSamplingTargetsOutput{}}, middleware.After); err != nil {
 		return err
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
@@ -93,19 +137,10 @@ func (c *Client) addOperationGetSamplingTargetsMiddlewares(stack *middleware.Sta
 	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpGetSamplingTargetsValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware(options.Region, "GetSamplingTargets"), middleware.Before); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {

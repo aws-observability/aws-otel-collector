@@ -5,8 +5,9 @@ package ecs
 import (
 	"context"
 	"fmt"
+	"github.com/aws/aws-sdk-go-v2/service/ecs/schemas"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Returns a list of existing clusters.
@@ -48,6 +49,21 @@ type ListClustersInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ListClustersInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ListClustersRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ListClustersInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.MaxResults != nil {
+		s.WriteInt32(schemas.ListClustersRequest_maxResults, *v.MaxResults)
+	}
+	if v.NextToken != nil {
+		s.WriteString(schemas.ListClustersRequest_nextToken, *v.NextToken)
+	}
+}
+
 type ListClustersOutput struct {
 
 	// The list of full Amazon Resource Name (ARN) entries for each cluster that's
@@ -66,22 +82,40 @@ type ListClustersOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ListClustersOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ListClustersResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ListClustersOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ClusterArns != nil {
+		serializeStringList(s, schemas.ListClustersResponse_clusterArns, v.ClusterArns)
+	}
+	if v.NextToken != nil {
+		s.WriteString(schemas.ListClustersResponse_nextToken, *v.NextToken)
+	}
+}
+func (v *ListClustersOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ListClustersResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ListClustersResponse_clusterArns:
+			return deserializeStringList(d, schemas.ListClustersResponse_clusterArns, &v.ClusterArns)
+		case schemas.ListClustersResponse_nextToken:
+			v.NextToken = new(string)
+			return d.ReadString(schemas.ListClustersResponse_nextToken, v.NextToken)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationListClustersMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	err = stack.Serialize.Add(&awsAwsjson11_serializeOpListClusters{}, middleware.After)
-	if err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ListClusters, schemas.ListClustersRequest, schemas.ListClustersResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Deserialize.Add(&awsAwsjson11_deserializeOpListClusters{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ListClusters, schemas.ListClustersRequest, schemas.ListClustersResponse), output: &ListClustersOutput{}}, middleware.After); err != nil {
 		return err
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
@@ -91,16 +125,7 @@ func (c *Client) addOperationListClustersMiddlewares(stack *middleware.Stack, op
 	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
 	if err = addCredentialSource(stack, options); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware(options.Region, "ListClusters"), middleware.Before); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {

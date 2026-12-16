@@ -354,6 +354,29 @@ func (ImportStatus) Values() []ImportStatus {
 	}
 }
 
+type IndexCategory string
+
+// Enum values for IndexCategory
+const (
+	IndexCategoryDefault  IndexCategory = "DEFAULT"
+	IndexCategoryCustom   IndexCategory = "CUSTOM"
+	IndexCategoryAuto     IndexCategory = "AUTO"
+	IndexCategoryInactive IndexCategory = "INACTIVE"
+)
+
+// Values returns all known values for IndexCategory. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (IndexCategory) Values() []IndexCategory {
+	return []IndexCategory{
+		"DEFAULT",
+		"CUSTOM",
+		"AUTO",
+		"INACTIVE",
+	}
+}
+
 type IndexSource string
 
 // Enum values for IndexSource
@@ -474,6 +497,7 @@ const (
 	LogGroupClassStandard         LogGroupClass = "STANDARD"
 	LogGroupClassInfrequentAccess LogGroupClass = "INFREQUENT_ACCESS"
 	LogGroupClassDelivery         LogGroupClass = "DELIVERY"
+	LogGroupClassEssentials       LogGroupClass = "ESSENTIALS"
 )
 
 // Values returns all known values for LogGroupClass. Note that this can be
@@ -485,6 +509,7 @@ func (LogGroupClass) Values() []LogGroupClass {
 		"STANDARD",
 		"INFREQUENT_ACCESS",
 		"DELIVERY",
+		"ESSENTIALS",
 	}
 }
 
@@ -601,6 +626,7 @@ const (
 	PolicyTypeFieldIndexPolicy         PolicyType = "FIELD_INDEX_POLICY"
 	PolicyTypeTransformerPolicy        PolicyType = "TRANSFORMER_POLICY"
 	PolicyTypeMetricExtractionPolicy   PolicyType = "METRIC_EXTRACTION_POLICY"
+	PolicyTypeRetentionPolicy          PolicyType = "RETENTION_POLICY"
 )
 
 // Values returns all known values for PolicyType. Note that this can be expanded
@@ -614,6 +640,7 @@ func (PolicyType) Values() []PolicyType {
 		"FIELD_INDEX_POLICY",
 		"TRANSFORMER_POLICY",
 		"METRIC_EXTRACTION_POLICY",
+		"RETENTION_POLICY",
 	}
 }
 

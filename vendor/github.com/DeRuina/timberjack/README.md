@@ -188,6 +188,16 @@ For example:
 /var/log/myapp/foo-2025-05-01T10-30-00.000-time.log.gz  (if compressed)
 ```
 
+If two rotations format to the same timestamp with the same reason (for example two size rotations within one second under a second-precision `BackupTimeFormat`), the later backup gets a numeric suffix on its reason instead of overwriting the earlier one:
+
+```
+/var/log/myapp/foo-2025-04-30T15-00-00-size.log
+/var/log/myapp/foo-2025-04-30T15-00-00-size_1.log
+/var/log/myapp/foo-2025-04-30T15-00-00-size_2.log
+```
+
+Backups that share a timestamp count as a single entry for `MaxBackups` and are removed together.
+
 If you prefer the extension to stay attached to the live name (better shell TAB completion),
 
 set `AppendTimeAfterExt: true`:
@@ -218,6 +228,7 @@ foo-2025-05-01T10-30-00.000-reload-now-v2.log
 - **Precedence**: If Compression is set, it **wins**. If it’s empty, legacy `Compress: true` means gzip; else no compression.
 - Outputs use `.gz` or `.zst` suffix accordingly.
 - Compression happens after rotation in a background goroutine.
+- **Dropping zstd**: build with `-tags timberjack_nozstd` to leave `github.com/klauspost/compress` out of your binary. `Compression: "zstd"` then falls back to gzip (with a warning on stderr). Existing `.zst` backups are still recognized for cleanup.
 - **Deprecation**: `Compress` is kept only for backward compatibility with old configs. It’s ignored when `Compression` is set. **It will be removed in v2**.
 
 ### Cleanup

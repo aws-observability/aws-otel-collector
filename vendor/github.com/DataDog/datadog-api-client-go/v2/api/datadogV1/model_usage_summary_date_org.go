@@ -13,7 +13,7 @@ import (
 // For SDK users only: all fields at this response level are accessible through the
 // `additionalProperties` map. Existing typed-field getters are unchanged. New billing
 // dimensions will not have typed-field getters. Use
-// [Get available fields for usage summary](https://docs.datadoghq.com/api/latest/usage-metering/#get-usage-summary-available-fields)
+// [Get available fields for usage summary](https://docs.datadoghq.com/api/latest/usage-metering/get-available-fields-for-usage-summary/)
 // to enumerate every available key.
 type UsageSummaryDateOrg struct {
 	// The account name.
@@ -23,19 +23,14 @@ type UsageSummaryDateOrg struct {
 	// Shows the 99th percentile of all agent hosts over all hours in the current date for the given org.
 	AgentHostTop99p *int64 `json:"agent_host_top99p,omitempty"`
 	// Shows the sum of all AI credits used by Agent Builder over all hours in the current date for the given org.
-	// Values are returned in micro-credits. Divide by 1,000,000 to get AI credits.
 	AiCreditsAgentBuilderAiCreditsSum *int64 `json:"ai_credits_agent_builder_ai_credits_sum,omitempty"`
 	// Shows the sum of all AI credits used by Bits AI Assistant over all hours in the current date for the given org.
-	// Values are returned in micro-credits. Divide by 1,000,000 to get AI credits.
 	AiCreditsBitsAssistantAiCreditsSum *int64 `json:"ai_credits_bits_assistant_ai_credits_sum,omitempty"`
 	// Shows the sum of all AI credits used by Bits AI Dev over all hours in the current date for the given org.
-	// Values are returned in micro-credits. Divide by 1,000,000 to get AI credits.
 	AiCreditsBitsDevAiCreditsSum *int64 `json:"ai_credits_bits_dev_ai_credits_sum,omitempty"`
 	// Shows the sum of all AI credits used by Bits AI SRE over all hours in the current date for the given org.
-	// Values are returned in micro-credits. Divide by 1,000,000 to get AI credits.
 	AiCreditsBitsSreAiCreditsSum *int64 `json:"ai_credits_bits_sre_ai_credits_sum,omitempty"`
 	// Shows the sum of all AI credits over all hours in the current date for the given org.
-	// Values are returned in micro-credits. Divide by 1,000,000 to get AI credits.
 	AiCreditsSum *int64 `json:"ai_credits_sum,omitempty"`
 	// Shows the 99th percentile of all Azure app services using APM over all hours in the current date for the given org.
 	ApmAzureAppServiceHostTop99p *int64 `json:"apm_azure_app_service_host_top99p,omitempty"`
@@ -219,7 +214,6 @@ type UsageSummaryDateOrg struct {
 	// Shows the average of all distinct Database Monitoring normalized queries over all hours in the current month for the given org.
 	DbmQueriesAvgSum *int64 `json:"dbm_queries_avg_sum,omitempty"`
 	// Shows the sum of all orchestrator job hours over all hours in the current date for the given org.
-	// Values are returned in seconds. Divide by 3,600 to convert to hours.
 	DoJobsMonitoringOrchestratorsJobHoursSum *int64 `json:"do_jobs_monitoring_orchestrators_job_hours_sum,omitempty"`
 	// Shows the sum of all ephemeral infrastructure hosts with the Datadog Agent over all hours in the current date for the given org.
 	EphInfraHostAgentSum *int64 `json:"eph_infra_host_agent_sum,omitempty"`
@@ -315,94 +309,64 @@ type UsageSummaryDateOrg struct {
 	// Shows the sum of all indexed custom metrics points over all hours in the current date for the given org.
 	IndexedPointsSum *int64 `json:"indexed_points_sum,omitempty"`
 	// Shows the average of all Infrastructure vCPU cores over all hours in the current date for the given org.
-	// Values are returned in millicores. Divide by 1,000 to convert to cores.
 	InfraCpuAvg *int64 `json:"infra_cpu_avg,omitempty"`
 	// Shows the average of all default Infrastructure host vCPU cores reported by the Datadog Agent over all hours in the current date for the given org.
-	// Values are returned in millicores. Divide by 1,000 to convert to cores.
 	InfraCpuDefaultInfraHostVcpuAgentAvg *int64 `json:"infra_cpu_default_infra_host_vcpu_agent_avg,omitempty"`
 	// Shows the average of all default basic Infrastructure host vCPU cores reported by the Datadog Agent over all hours in the current date for the given org.
-	// Values are returned in millicores. Divide by 1,000 to convert to cores.
 	InfraCpuDefaultInfraHostVcpuAgentBasicAvg *int64 `json:"infra_cpu_default_infra_host_vcpu_agent_basic_avg,omitempty"`
 	// Shows the sum of all default basic Infrastructure host vCPU cores reported by the Datadog Agent over all hours in the current date for the given org.
-	// Values are returned in millicores. Divide by 1,000 to convert to cores.
 	InfraCpuDefaultInfraHostVcpuAgentBasicSum *int64 `json:"infra_cpu_default_infra_host_vcpu_agent_basic_sum,omitempty"`
 	// Shows the sum of all default Infrastructure host vCPU cores reported by the Datadog Agent over all hours in the current date for the given org.
-	// Values are returned in millicores. Divide by 1,000 to convert to cores.
 	InfraCpuDefaultInfraHostVcpuAgentSum *int64 `json:"infra_cpu_default_infra_host_vcpu_agent_sum,omitempty"`
 	// Shows the average of all default Infrastructure host vCPU cores on AWS over all hours in the current date for the given org.
-	// Values are returned in millicores. Divide by 1,000 to convert to cores.
 	InfraCpuDefaultInfraHostVcpuAwsAvg *int64 `json:"infra_cpu_default_infra_host_vcpu_aws_avg,omitempty"`
 	// Shows the sum of all default Infrastructure host vCPU cores on AWS over all hours in the current date for the given org.
-	// Values are returned in millicores. Divide by 1,000 to convert to cores.
 	InfraCpuDefaultInfraHostVcpuAwsSum *int64 `json:"infra_cpu_default_infra_host_vcpu_aws_sum,omitempty"`
 	// Shows the average of all default Infrastructure host vCPU cores on Azure over all hours in the current date for the given org.
-	// Values are returned in millicores. Divide by 1,000 to convert to cores.
 	InfraCpuDefaultInfraHostVcpuAzureAvg *int64 `json:"infra_cpu_default_infra_host_vcpu_azure_avg,omitempty"`
 	// Shows the sum of all default Infrastructure host vCPU cores on Azure over all hours in the current date for the given org.
-	// Values are returned in millicores. Divide by 1,000 to convert to cores.
 	InfraCpuDefaultInfraHostVcpuAzureSum *int64 `json:"infra_cpu_default_infra_host_vcpu_azure_sum,omitempty"`
 	// Shows the average of all default Infrastructure host vCPU cores on GCP over all hours in the current date for the given org.
-	// Values are returned in millicores. Divide by 1,000 to convert to cores.
 	InfraCpuDefaultInfraHostVcpuGcpAvg *int64 `json:"infra_cpu_default_infra_host_vcpu_gcp_avg,omitempty"`
 	// Shows the sum of all default Infrastructure host vCPU cores on GCP over all hours in the current date for the given org.
-	// Values are returned in millicores. Divide by 1,000 to convert to cores.
 	InfraCpuDefaultInfraHostVcpuGcpSum *int64 `json:"infra_cpu_default_infra_host_vcpu_gcp_sum,omitempty"`
 	// Shows the average of all default Infrastructure host vCPU cores on Nutanix over all hours in the current date for the given org.
-	// Values are returned in millicores. Divide by 1,000 to convert to cores.
 	InfraCpuDefaultInfraHostVcpuNutanixAvg *int64 `json:"infra_cpu_default_infra_host_vcpu_nutanix_avg,omitempty"`
 	// Shows the average of all default basic Infrastructure host vCPU cores on Nutanix over all hours in the current date for the given org.
-	// Values are returned in millicores. Divide by 1,000 to convert to cores.
 	InfraCpuDefaultInfraHostVcpuNutanixBasicAvg *int64 `json:"infra_cpu_default_infra_host_vcpu_nutanix_basic_avg,omitempty"`
 	// Shows the sum of all default basic Infrastructure host vCPU cores on Nutanix over all hours in the current date for the given org.
-	// Values are returned in millicores. Divide by 1,000 to convert to cores.
 	InfraCpuDefaultInfraHostVcpuNutanixBasicSum *int64 `json:"infra_cpu_default_infra_host_vcpu_nutanix_basic_sum,omitempty"`
 	// Shows the sum of all default Infrastructure host vCPU cores on Nutanix over all hours in the current date for the given org.
-	// Values are returned in millicores. Divide by 1,000 to convert to cores.
 	InfraCpuDefaultInfraHostVcpuNutanixSum *int64 `json:"infra_cpu_default_infra_host_vcpu_nutanix_sum,omitempty"`
 	// Shows the average of all default Infrastructure host vCPU cores reported by OpenTelemetry over all hours in the current date for the given org.
-	// Values are returned in millicores. Divide by 1,000 to convert to cores.
 	InfraCpuDefaultInfraHostVcpuOpentelemetryAvg *int64 `json:"infra_cpu_default_infra_host_vcpu_opentelemetry_avg,omitempty"`
 	// Shows the sum of all default Infrastructure host vCPU cores reported by OpenTelemetry over all hours in the current date for the given org.
-	// Values are returned in millicores. Divide by 1,000 to convert to cores.
 	InfraCpuDefaultInfraHostVcpuOpentelemetrySum *int64 `json:"infra_cpu_default_infra_host_vcpu_opentelemetry_sum,omitempty"`
 	// Shows the average of all observed Infrastructure host vCPU cores reported by the Datadog Agent over all hours in the current date for the given org.
-	// Values are returned in millicores. Divide by 1,000 to convert to cores.
 	InfraCpuObservedInfraHostVcpuAgentAvg *int64 `json:"infra_cpu_observed_infra_host_vcpu_agent_avg,omitempty"`
 	// Shows the sum of all observed Infrastructure host vCPU cores reported by the Datadog Agent over all hours in the current date for the given org.
-	// Values are returned in millicores. Divide by 1,000 to convert to cores.
 	InfraCpuObservedInfraHostVcpuAgentSum *int64 `json:"infra_cpu_observed_infra_host_vcpu_agent_sum,omitempty"`
 	// Shows the average of all observed Infrastructure host vCPU cores on AWS over all hours in the current date for the given org.
-	// Values are returned in millicores. Divide by 1,000 to convert to cores.
 	InfraCpuObservedInfraHostVcpuAwsAvg *int64 `json:"infra_cpu_observed_infra_host_vcpu_aws_avg,omitempty"`
 	// Shows the sum of all observed Infrastructure host vCPU cores on AWS over all hours in the current date for the given org.
-	// Values are returned in millicores. Divide by 1,000 to convert to cores.
 	InfraCpuObservedInfraHostVcpuAwsSum *int64 `json:"infra_cpu_observed_infra_host_vcpu_aws_sum,omitempty"`
 	// Shows the average of all observed Infrastructure host vCPU cores on Azure over all hours in the current date for the given org.
-	// Values are returned in millicores. Divide by 1,000 to convert to cores.
 	InfraCpuObservedInfraHostVcpuAzureAvg *int64 `json:"infra_cpu_observed_infra_host_vcpu_azure_avg,omitempty"`
 	// Shows the sum of all observed Infrastructure host vCPU cores on Azure over all hours in the current date for the given org.
-	// Values are returned in millicores. Divide by 1,000 to convert to cores.
 	InfraCpuObservedInfraHostVcpuAzureSum *int64 `json:"infra_cpu_observed_infra_host_vcpu_azure_sum,omitempty"`
 	// Shows the average of all observed Infrastructure host vCPU cores on GCP over all hours in the current date for the given org.
-	// Values are returned in millicores. Divide by 1,000 to convert to cores.
 	InfraCpuObservedInfraHostVcpuGcpAvg *int64 `json:"infra_cpu_observed_infra_host_vcpu_gcp_avg,omitempty"`
 	// Shows the sum of all observed Infrastructure host vCPU cores on GCP over all hours in the current date for the given org.
-	// Values are returned in millicores. Divide by 1,000 to convert to cores.
 	InfraCpuObservedInfraHostVcpuGcpSum *int64 `json:"infra_cpu_observed_infra_host_vcpu_gcp_sum,omitempty"`
 	// Shows the average of all observed Infrastructure host vCPU cores on Nutanix over all hours in the current date for the given org.
-	// Values are returned in millicores. Divide by 1,000 to convert to cores.
 	InfraCpuObservedInfraHostVcpuNutanixAvg *int64 `json:"infra_cpu_observed_infra_host_vcpu_nutanix_avg,omitempty"`
 	// Shows the sum of all observed Infrastructure host vCPU cores on Nutanix over all hours in the current date for the given org.
-	// Values are returned in millicores. Divide by 1,000 to convert to cores.
 	InfraCpuObservedInfraHostVcpuNutanixSum *int64 `json:"infra_cpu_observed_infra_host_vcpu_nutanix_sum,omitempty"`
 	// Shows the average of all observed Infrastructure host vCPU cores reported by OpenTelemetry over all hours in the current date for the given org.
-	// Values are returned in millicores. Divide by 1,000 to convert to cores.
 	InfraCpuObservedInfraHostVcpuOpentelemetryAvg *int64 `json:"infra_cpu_observed_infra_host_vcpu_opentelemetry_avg,omitempty"`
 	// Shows the sum of all observed Infrastructure host vCPU cores reported by OpenTelemetry over all hours in the current date for the given org.
-	// Values are returned in millicores. Divide by 1,000 to convert to cores.
 	InfraCpuObservedInfraHostVcpuOpentelemetrySum *int64 `json:"infra_cpu_observed_infra_host_vcpu_opentelemetry_sum,omitempty"`
 	// Shows the sum of all Infrastructure vCPU cores over all hours in the current date for the given org.
-	// Values are returned in millicores. Divide by 1,000 to convert to cores.
 	InfraCpuSum *int64 `json:"infra_cpu_sum,omitempty"`
 	// Shows the 99th percentile of all Edge Devices Monitoring devices over all hours in the current date for the given org.
 	InfraEdgeMonitoringDevicesTop99p *int64 `json:"infra_edge_monitoring_devices_top99p,omitempty"`
@@ -428,17 +392,17 @@ type UsageSummaryDateOrg struct {
 	IotDeviceAggSum *int64 `json:"iot_device_agg_sum,omitempty"`
 	// Shows the 99th percentile of all IoT devices over all hours in the current date for the given org.
 	IotDeviceTop99pSum *int64 `json:"iot_device_top99p_sum,omitempty"`
-	// Shows the sum of all LLM Observability 15-day retention spans over all hours in the current date for the given org.
+	// Shows the sum of all Agent Observability 15-day retention spans over all hours in the current date for the given org.
 	LlmObservability15dayRetentionSpansSum *int64 `json:"llm_observability_15day_retention_spans_sum,omitempty"`
-	// Shows the sum of all LLM Observability 30-day retention spans over all hours in the current date for the given org.
+	// Shows the sum of all Agent Observability 30-day retention spans over all hours in the current date for the given org.
 	LlmObservability30dayRetentionSpansSum *int64 `json:"llm_observability_30day_retention_spans_sum,omitempty"`
-	// Shows the sum of all LLM Observability 60-day retention spans over all hours in the current date for the given org.
+	// Shows the sum of all Agent Observability 60-day retention spans over all hours in the current date for the given org.
 	LlmObservability60dayRetentionSpansSum *int64 `json:"llm_observability_60day_retention_spans_sum,omitempty"`
-	// Shows the sum of all LLM Observability 90-day retention spans over all hours in the current date for the given org.
+	// Shows the sum of all Agent Observability 90-day retention spans over all hours in the current date for the given org.
 	LlmObservability90dayRetentionSpansSum *int64 `json:"llm_observability_90day_retention_spans_sum,omitempty"`
-	// Shows the sum of all LLM Observability minimum spend over all hours in the current date for the given org.
+	// Shows the sum of all Agent Observability minimum spend over all hours in the current date for the given org.
 	LlmObservabilityMinSpendSum *int64 `json:"llm_observability_min_spend_sum,omitempty"`
-	// Shows the sum of all LLM observability sessions over all hours in the current date for the given org.
+	// Shows the sum of all Agent observability sessions over all hours in the current date for the given org.
 	LlmObservabilitySum *int64 `json:"llm_observability_sum,omitempty"`
 	// Shows the sum of all Logs Archive Search scanned data over all hours in the current date for the given org.
 	LogsArchiveSearchGbScannedSum *int64 `json:"logs_archive_search_gb_scanned_sum,omitempty"`

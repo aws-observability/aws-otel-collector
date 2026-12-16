@@ -61,7 +61,8 @@ func NewFactory() exporter.Factory {
 		xexporter.WithTraces(createTracesExporter, metadata.TracesStability),
 		xexporter.WithMetrics(createMetricsExporter, metadata.MetricsStability),
 		xexporter.WithLogs(createLogsExporter, metadata.LogsStability),
-		xexporter.WithProfiles(createProfilesExporter, metadata.ProfilesStability))
+		xexporter.WithProfiles(createProfilesExporter, metadata.ProfilesStability),
+	)
 }
 
 func createDefaultConfig() component.Config {
@@ -171,7 +172,7 @@ func newFileExporter(conf *Config, logger *zap.Logger) FileExporter {
 	}
 }
 
-func newFileWriter(path string, shouldAppend bool, rotation *Rotation, flushInterval time.Duration, export exportFunc, compression string, compressionLevel int) (*fileWriter, error) {
+func newFileWriter(path string, shouldAppend bool, rotation *Rotation, flushInterval time.Duration, export exportFunc, compression string, compressionLevel int, logger *zap.Logger) (*fileWriter, error) {
 	var baseWriter io.WriteCloser
 	var wc io.WriteCloser
 
@@ -216,6 +217,7 @@ func newFileWriter(path string, shouldAppend bool, rotation *Rotation, flushInte
 	return &fileWriter{
 		path:          path,
 		file:          wc,
+		logger:        logger,
 		exporter:      export,
 		flushInterval: flushInterval,
 	}, nil

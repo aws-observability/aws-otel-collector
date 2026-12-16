@@ -1,5 +1,36 @@
 # Changelog
 
+## v0.2.6
+
+### Bug Fixes
+
+- **Handle IBM Db2 LUW string literals correctly** ([#115](https://github.com/DataDog/go-sqllexer/pull/115))
+  Recognize the `ibm_db2` dialect and treat backslashes as ordinary characters inside strings, preserving literal boundaries and preventing literal values from appearing in normalized query text.
+
+## v0.2.5
+
+### Bug Fixes
+
+- **Fix truncated obfuscation of PostgreSQL strings containing backslashes** ([#110](https://github.com/DataDog/go-sqllexer/pull/110))
+  Backslash is now treated as a normal character in PostgreSQL strings (except `E'...'` strings), so these strings no longer truncate the obfuscated query. In all dialects, a doubled quote (`''`) inside a string now stays part of one literal, which can slightly change obfuscated output.
+
+- **Keep MySQL qualified identifiers intact when spaced around dots** ([#108](https://github.com/DataDog/go-sqllexer/pull/108))
+  Names like `db . table` (as found in `performance_schema` digest text) are now normalized to `db.table` and reported as a single table in metadata.
+
+## v0.2.4
+
+### Bug Fixes
+
+- **Don't treat backslash as a string escape in SQL Server and Oracle** ([#103](https://github.com/DataDog/go-sqllexer/pull/103))
+  SQL Server (T-SQL) and Oracle follow ANSI-SQL string semantics, where backslash is an ordinary character and a quote inside a literal is escaped by doubling it (`''`). The lexer previously treated `\` as an escape character for all dialects, so a literal like `ESCAPE '\'` had its closing quote misread as escaped, causing the scan to swallow the rest of the batch up to the next quote and truncate the obfuscated query.
+
+## v0.2.3
+
+### Bug Fixes
+
+- **Preserve bracket-quoted T-SQL identifiers containing spaces** ([#101](https://github.com/DataDog/go-sqllexer/pull/101))
+  Bracket-quoted identifiers whose content contains whitespace (e.g. `[Column With Spaces]`) are no longer de-bracketed during normalization. Stripping the brackets produces bare spaces in identifier position, which breaks query structure. Simple identifiers (`[schema]`, `[table]`) and dot-joined multi-part identifiers (`[schema].[table]`) are unaffected and continue to be de-bracketed as before. A secondary fix suppresses the spurious space that the normalizer was inserting between a dot-suffixed token and the bracket-quoted identifier that follows it (e.g. `t. [Col]` → `t.[Col]`).
+
 ## v0.2.2
 
 ### Bug Fixes
