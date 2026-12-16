@@ -277,6 +277,10 @@ type consumer struct {
 	session atomic.Value // *consumerSession
 	kill    atomic.Bool
 
+	// leaving is set by the first LeaveGroupContext, which starts the
+	// leave with its context. Later calls, including Close's, only wait.
+	leaving atomic.Bool
+
 	usingCursors usedCursors
 
 	sourcesReadyMu          xsync.Mutex
@@ -622,40 +626,49 @@ func (cl *Client) PollRecords(ctx context.Context, maxPollRecords int) Fetches {
 		c.mu.Lock()
 		defer c.mu.Unlock()
 
-		c.sourcesReadyMu.Lock()
-		if maxPollRecords < 0 {
-			for _, ready := range c.sourcesReadyForDraining {
-				fetches = append(fetches, ready.takeBuffered(paused))
-			}
-			c.sourcesReadyForDraining = nil
-		} else {
-			var one *pollOne
-			if len(fetches) == 0 && len(c.sourcesReadyForDraining) > 0 && maxPollRecords > 0 {
-				one = new(pollOne)
-			}
-			for len(c.sourcesReadyForDraining) > 0 && maxPollRecords > 0 {
-				source := c.sourcesReadyForDraining[0]
-				fetch, taken, drained := source.takeNBuffered(paused, maxPollRecords, one)
-				if drained {
-					c.sourcesReadyForDraining = c.sourcesReadyForDraining[1:]
+		// A panic below must not leave sourcesReadyMu locked: Close
+		// would block on it, and the panic would never print.
+		var realFetches Fetches
+		func() {
+			c.sourcesReadyMu.Lock()
+			defer c.sourcesReadyMu.Unlock()
+			if maxPollRecords < 0 {
+				for _, ready := range c.sourcesReadyForDraining {
+					if f := ready.takeBuffered(paused); len(f.Topics) > 0 {
+						fetches = append(fetches, f)
+					}
 				}
-				maxPollRecords -= taken
-				if one != nil {
-					one.f[0] = fetch
-					fetches = one.f[:]
-					one = nil
-					continue
+				c.sourcesReadyForDraining = nil
+			} else {
+				var one *pollOne
+				if len(fetches) == 0 && len(c.sourcesReadyForDraining) > 0 && maxPollRecords > 0 {
+					one = new(pollOne)
 				}
-				fetches = append(fetches, fetch)
+				for len(c.sourcesReadyForDraining) > 0 && maxPollRecords > 0 {
+					source := c.sourcesReadyForDraining[0]
+					fetch, taken, drained := source.takeNBuffered(paused, maxPollRecords, one)
+					if drained {
+						c.sourcesReadyForDraining = c.sourcesReadyForDraining[1:]
+					}
+					maxPollRecords -= taken
+					if len(fetch.Topics) == 0 {
+						continue // every partition was paused
+					}
+					if one != nil {
+						one.f[0] = fetch
+						fetches = one.f[:]
+						one = nil
+						continue
+					}
+					fetches = append(fetches, fetch)
+				}
 			}
-		}
 
-		realFetches := fetches
+			realFetches = fetches
 
-		fetches = append(fetches, c.fakeReadyForDraining...)
-		c.fakeReadyForDraining = nil
-
-		c.sourcesReadyMu.Unlock()
+			fetches = append(fetches, c.fakeReadyForDraining...)
+			c.fakeReadyForDraining = nil
+		}()
 
 		if len(realFetches) == 0 {
 			return
@@ -677,46 +690,44 @@ func (cl *Client) PollRecords(ctx context.Context, maxPollRecords int) Fetches {
 
 	// We try filling fetches once before waiting. If we have no context,
 	// we guarantee that we just drain anything available and return.
-	fill()
-	c.runDeferredFetchHooks()
-	if len(fetches) > 0 || ctx == nil {
-		return fetches
-	}
-
-	done := make(chan struct{})
-	quit := false
-	go func() {
-		c.sourcesReadyMu.Lock()
-		defer c.sourcesReadyMu.Unlock()
-		defer close(done)
-
-		for !quit && len(c.sourcesReadyForDraining) == 0 && len(c.fakeReadyForDraining) == 0 {
-			c.sourcesReadyCond.Wait()
+	for {
+		fill()
+		c.runDeferredFetchHooks()
+		if len(fetches) > 0 || ctx == nil {
+			return fetches
 		}
-	}()
 
-	exit := func() {
-		c.sourcesReadyMu.Lock()
-		quit = true
-		c.sourcesReadyMu.Unlock()
-		c.sourcesReadyCond.Broadcast()
+		done := make(chan struct{})
+		quit := false
+		go func() {
+			c.sourcesReadyMu.Lock()
+			defer c.sourcesReadyMu.Unlock()
+			defer close(done)
+
+			for !quit && len(c.sourcesReadyForDraining) == 0 && len(c.fakeReadyForDraining) == 0 {
+				c.sourcesReadyCond.Wait()
+			}
+		}()
+
+		exit := func() {
+			c.sourcesReadyMu.Lock()
+			quit = true
+			c.sourcesReadyMu.Unlock()
+			c.sourcesReadyCond.Broadcast()
+		}
+
+		select {
+		case <-cl.ctx.Done():
+			exit()
+			c.waitAndAddPoller()
+			return NewErrFetch(ErrClientClosed)
+		case <-ctx.Done():
+			exit()
+			c.waitAndAddPoller()
+			return NewErrFetch(ctx.Err())
+		case <-done:
+		}
 	}
-
-	select {
-	case <-cl.ctx.Done():
-		exit()
-		c.waitAndAddPoller()
-		return NewErrFetch(ErrClientClosed)
-	case <-ctx.Done():
-		exit()
-		c.waitAndAddPoller()
-		return NewErrFetch(ctx.Err())
-	case <-done:
-	}
-
-	fill()
-	c.runDeferredFetchHooks()
-	return fetches
 }
 
 // AllowRebalance allows a consumer group to rebalance if it was blocked by you
@@ -948,9 +959,15 @@ func (c *consumer) purgeTopics(topics []string) {
 // topic has been previously purged. That is, if you directly consumed only one
 // of five partitions originally, this will not add the other four until the
 // entire topic is purged.
+//
+// A topic name that is empty or longer than 249 bytes is skipped and logged:
+// no topic can have such a name.
 func (cl *Client) AddConsumeTopics(topics ...string) {
 	c := &cl.consumer
 	if len(topics) == 0 || !c.consuming() || cl.cfg.regex {
+		return
+	}
+	if topics = slices.DeleteFunc(slices.Clone(topics), cl.invalidConsumeTopic); len(topics) == 0 {
 		return
 	}
 
@@ -970,6 +987,17 @@ func (cl *Client) AddConsumeTopics(topics ...string) {
 		}
 	}
 	cl.triggerUpdateMetadataNow("from AddConsumeTopics")
+}
+
+// Reports, and logs, a name that validate refuses in ConsumeTopics: an empty
+// name spins on UNKNOWN_TOPIC metadata forever, and a name long enough makes
+// our metadata request too long to encode.
+func (cl *Client) invalidConsumeTopic(topic string) bool {
+	if topic != "" && len(topic) <= maxTopicLen {
+		return false
+	}
+	cl.cfg.logger.Log(LogLevelWarn, "skipping a topic name that is empty or too long to consume", "len", len(topic))
+	return true
 }
 
 // GetConsumeTopics retrieves a list of current topics being consumed.
@@ -999,6 +1027,9 @@ func (cl *Client) GetConsumeTopics() []string {
 
 // AddConsumePartitions adds new partitions to be consumed at the given
 // offsets. This function works only for direct, non-regex consumers.
+//
+// A topic name that is empty or longer than 249 bytes is deleted from the
+// partitions map and logged: no topic can have such a name.
 func (cl *Client) AddConsumePartitions(partitions map[string]map[int32]Offset) {
 	c := &cl.consumer
 	if c.d == nil || cl.cfg.regex {
@@ -1006,7 +1037,7 @@ func (cl *Client) AddConsumePartitions(partitions map[string]map[int32]Offset) {
 	}
 	var topics []string
 	for t, ps := range partitions {
-		if len(ps) == 0 {
+		if len(ps) == 0 || cl.invalidConsumeTopic(t) {
 			delete(partitions, t)
 			continue
 		}
@@ -1374,8 +1405,7 @@ func (c *consumer) assignPartitions(assignments map[string]map[int32]Offset, how
 			// does not ever set afterMilli.
 			if offset.afterMilli {
 				loadOffsets.addLoad(topic, partition, loadTypeList, offsetLoad{
-					replica: -1,
-					Offset:  offset,
+					Offset: offset,
 				})
 				continue
 			}
@@ -1404,8 +1434,7 @@ func (c *consumer) assignPartitions(assignments map[string]map[int32]Offset, how
 			// an epoch.
 			if offset.at >= 0 && offset.epoch >= 0 {
 				loadOffsets.addLoad(topic, partition, loadTypeEpoch, offsetLoad{
-					replica: -1,
-					Offset:  offset,
+					Offset: offset,
 				})
 				continue
 			}
@@ -1443,8 +1472,7 @@ func (c *consumer) assignPartitions(assignments map[string]map[int32]Offset, how
 			}
 
 			loadOffsets.addLoad(topic, partition, loadTypeList, offsetLoad{
-				replica: -1,
-				Offset:  offset,
+				Offset: offset,
 			})
 		}
 	}
@@ -1583,22 +1611,11 @@ func (s *consumerSession) doOnMetadataUpdate() {
 
 type offsetLoadMap map[string]map[int32]offsetLoad
 
-// offsetLoad is effectively an Offset, but also includes a potential replica
-// to directly use if a cursor had a preferred replica.
+// offsetLoad is effectively an Offset, but also includes when we last
+// consumed.
 type offsetLoad struct {
-	replica           int32 // -1 means leader
 	lastConsumedMilli int64 // for handling OffsetOutOfRange
 	Offset
-}
-
-func (o offsetLoad) MarshalJSON() ([]byte, error) {
-	if o.replica == -1 {
-		return o.Offset.MarshalJSON()
-	}
-	if o.relative == 0 {
-		return fmt.Appendf(nil, `{"Replica":%d,"At":%d,"Epoch":%d,"CurrentEpoch":%d}`, o.replica, o.at, o.epoch, o.currentEpoch), nil
-	}
-	return fmt.Appendf(nil, `{"Replica":%d,"At":%d,"Relative":%d,"Epoch":%d,"CurrentEpoch":%d}`, o.replica, o.at, o.relative, o.epoch, o.currentEpoch), nil
 }
 
 func (o offsetLoadMap) errToLoaded(err error) []loadedOffset {
@@ -2371,18 +2388,7 @@ func (s *consumerSession) mapLoadsToBrokers(loads listOrEpochLoads) map[*broker]
 				broker := seed
 				if partition >= 0 && partition < int32(len(topicPartitions.partitions)) {
 					topicPartition := topicPartitions.partitions[partition]
-					brokerID := topicPartition.leader
-					if offset.replica != -1 {
-						// If we are fetching from a follower, we can list
-						// offsets against the follower itself. The replica
-						// being non-negative signals that.
-						//
-						// Note this is not actually true (i.e. KIP-392 lies),
-						// but we keep this logic in case we can revert
-						// to using non-leaders someday.
-						brokerID = offset.replica
-					}
-					if tryBroker := findBroker(brokers, brokerID); tryBroker != nil {
+					if tryBroker := findBroker(brokers, topicPartition.leader); tryBroker != nil {
 						broker = tryBroker
 					}
 					offset.currentEpoch = topicPartition.leaderEpoch // ensure we set our latest epoch for the partition
@@ -2602,6 +2608,10 @@ func (cl *Client) listOffsetsForBrokerLoad(ctx context.Context, broker *broker, 
 			}
 
 			if err := kerr.ErrorForCode(rPartition.ErrorCode); err != nil {
+				delete(loadParts, partition)
+				if len(loadParts) == 0 {
+					delete(load, topic)
+				}
 				loaded.add(loadedOffset{
 					topic:     topic,
 					partition: partition,
@@ -2794,6 +2804,10 @@ func (cl *Client) loadEpochsForBrokerLoad(ctx context.Context, broker *broker, l
 			}
 
 			if err := kerr.ErrorForCode(rPartition.ErrorCode); err != nil {
+				delete(loadParts, partition)
+				if len(loadParts) == 0 {
+					delete(load, topic)
+				}
 				loaded.add(loadedOffset{
 					topic:     topic,
 					partition: partition,
@@ -2825,7 +2839,7 @@ func (cl *Client) loadEpochsForBrokerLoad(ctx context.Context, broker *broker, l
 				// without history, or a leader that diverged from the one we consumed from. Asking again gets
 				// the same answer, since a leader's cache only gains the epochs it writes itself. We cannot
 				// locate where the log diverged, so we reset exactly as an out of range fetch after consuming
-				// does; see the addList closure in source.go.
+				// does; see handleReqResp.
 				//
 				// lastConsumedMilli is non-zero only if we consumed something. With nothing consumed there is
 				// no loss to reset from, and with NoResetOffset we never move, so in both cases we keep the
@@ -2837,7 +2851,6 @@ func (cl *Client) loadEpochsForBrokerLoad(ctx context.Context, broker *broker, l
 						partition: partition,
 						err:       errResetAfterUndefinedEpoch,
 						request: offsetLoad{
-							replica:           -1,
 							lastConsumedMilli: loadPart.lastConsumedMilli,
 							Offset:            NewOffset().At(offset).WithEpoch(loadPart.epoch),
 						},

@@ -13,6 +13,7 @@ import (
 	"net"
 	"os"
 	"runtime"
+	"slices"
 	"strconv"
 	"strings"
 	"sync"
@@ -164,6 +165,12 @@ type broker struct {
 	// opening a connection.
 	versions atomic.Value // *brokerVersions
 
+	// saslIdx is the index into cfg.sasls of the mechanism each
+	// connection handshakes with. If the broker rejects that mechanism,
+	// we set saslIdx to the index of the first configured mechanism the
+	// broker lists.
+	saslIdx atomic.Int32
+
 	// The cxn fields each manage a single tcp connection to one broker.
 	// Each field is managed serially in handleReqs. This means that only
 	// one write can happen at a time, regardless of which connection the
@@ -239,6 +246,129 @@ func (b *broker) loadVersions() *brokerVersions {
 		return nil
 	}
 	return loaded.(*brokerVersions)
+}
+
+// byNameMax returns the highest version of req that identifies topics by
+// name, if req must use it. OffsetFetch and OffsetCommit v10, and
+// TxnOffsetCommit v6, identify topics only by ID, which we cannot send for a
+// topic with no ID (see #1312). An OffsetFetch for all of a group's topics
+// must also identify topics by name if we cannot name the IDs that the
+// response returns, which needs Metadata v10.
+func (b *broker) byNameMax(v *brokerVersions, req kmsg.Request) (int16, bool) {
+	switch req := req.(type) {
+	case *kmsg.OffsetFetchRequest:
+		metaMax := v.maxVersion(int16(kmsg.Metadata))
+		if mv := b.cl.cfg.maxVersions; mv != nil {
+			if userMax, _ := mv.LookupMaxKeyVersion(int16(kmsg.Metadata)); userMax < metaMax {
+				metaMax = userMax
+			}
+		}
+		for _, g := range req.Groups {
+			if g.Topics == nil && metaMax < 10 {
+				return 9, true
+			}
+			for _, t := range g.Topics {
+				if t.TopicID == noID {
+					return 9, true
+				}
+			}
+		}
+	case *kmsg.OffsetCommitRequest:
+		for _, t := range req.Topics {
+			if t.TopicID == noID {
+				return 9, true
+			}
+		}
+	case *kmsg.TxnOffsetCommitRequest:
+		for _, t := range req.Topics {
+			if t.TopicID == noID {
+				return 5, true
+			}
+		}
+	}
+	return 0, false
+}
+
+// Returns the version to send req at: the highest version that we, the
+// broker, and the user's MaxVersions all have, capped by a version pinned in
+// ctx and by byNameMax. We return an error if no version of req can be sent.
+func (b *broker) reqVersion(ctx context.Context, req kmsg.Request) (int16, error) {
+	v := b.loadVersions()
+
+	if b.cl.cfg.maxVersions != nil && !b.cl.cfg.maxVersions.HasKey(req.Key()) {
+		return 0, errUnknownRequestKey
+	}
+
+	// If v.maxVersion(0) is non-negative, then we loaded API
+	// versions. If the version for this request is negative, we
+	// know the broker cannot handle this request.
+	if v.maxVersion(0) >= 0 && v.maxVersion(req.Key()) < 0 {
+		return 0, errBrokerTooOld
+	}
+
+	ourMax := req.MaxVersion()
+	ourMin := int16(-1)
+	if pr, ok := ctx.Value(ctxPinReq).(*pinReq); ok {
+		if pr.pinMax && pr.max < ourMax {
+			ourMax = pr.max
+		}
+		if pr.pinMin {
+			ourMin = pr.min
+		}
+	}
+
+	// If we have no broker versions, we are pinned pre 0.10.0 and did not
+	// issue ApiVersions.
+	if brokerMax := v.maxVersion(req.Key()); brokerMax >= 0 && brokerMax < ourMax {
+		ourMax = brokerMax
+	}
+	if brokerMin := v.minVersion(req.Key()); brokerMin >= 0 && brokerMin > ourMin {
+		ourMin = brokerMin
+	}
+
+	if b.cl.cfg.maxVersions != nil {
+		userMax, _ := b.cl.cfg.maxVersions.LookupMaxKeyVersion(req.Key()) // we validated HasKey above
+		if userMax < ourMax {
+			ourMax = userMax
+		}
+	}
+	if byName, ok := b.byNameMax(v, req); ok && byName < ourMax {
+		ourMax = byName
+	}
+	if b.cl.cfg.minVersions != nil {
+		userMin, _ := b.cl.cfg.minVersions.LookupMaxKeyVersion(req.Key())
+		if userMin > ourMax {
+			return 0, fmt.Errorf("request key %d version returned has max version %d below the user defined min of %d", req.Key(), ourMax, userMin)
+		}
+		if userMin > ourMin {
+			ourMin = userMin
+		}
+	}
+
+	// * If we pinned the min high, higher than the broker's max version or
+	//   the user max version, we fail early with errBrokerTooOld. Resharding
+	//   relies on this error.
+	//
+	// * If the user set min too high, we already handle that and return a
+	//   targeted non-retryable error just above. We only pin max if we
+	//   cannot reissue with a higher version, so no matter what, if the
+	//   user min is higher than pinned max or broker max, we cannot retry.
+	//
+	// * Pinned max is lower than broker's min: We should not get here from
+	//   sharded requests because those *start* high and then downgrade,
+	//   except for AddPartitionsToTxn which outright should not be issued on
+	//   newer brokers (and newer brokers support older requests). Worst
+	//   case, after three spins, the request will stop retrying and fail.
+	//
+	// * If the user pinned max lower than the broker min AND there is no
+	//   pinning, this error should be "errBrokerTooNew". This is quite
+	//   unlikely and requires more logic above to differentiate pinned maxes
+	//   vs broker maxes. Technically the broker isn't too old, but we keep
+	//   it simple here.
+	if ourMin > -1 && ourMin > ourMax {
+		return 0, errBrokerTooOld // this error is relied on for sharding
+	}
+	return ourMax, nil
 }
 
 func (b *broker) storeVersions(v *brokerVersions) { b.versions.Store(v) }
@@ -507,11 +637,15 @@ start:
 		// Some implementations (AWS) occasionally fail for
 		// unclear reasons (principals change, somehow). If
 		// we receive SASL_AUTHENTICATION_FAILED, we retry
-		// once on a new connection. See #249.
+		// once on a new connection. See #249. We do the same
+		// if the broker stopped supporting our mechanism, and
+		// for ILLEGAL_SASL_STATE: Kafka refuses to reauthenticate
+		// less than a second after the previous reauthentication
+		// began, which a session lifetime under 2s causes.
 		cxn.cl.cfg.logger.Log(LogLevelDebug, "sasl expiry limit reached, reauthenticating", "broker", logID(cxn.b.meta.NodeID))
 		if err := cxn.sasl(); err != nil {
 			cxn.die()
-			if errors.Is(err, kerr.SaslAuthenticationFailed) && !retriedOnNewConnection {
+			if (errors.Is(err, kerr.SaslAuthenticationFailed) || errors.Is(err, errSASLFallback) || errors.Is(err, kerr.IllegalSaslState)) && !retriedOnNewConnection {
 				cxn.cl.cfg.logger.Log(LogLevelDebug, "sasl reauth failed, retrying once on new connection", "broker", logID(cxn.b.meta.NodeID), "err", err)
 				retriedOnNewConnection = true
 				goto start
@@ -528,83 +662,12 @@ start:
 		claimed = true
 	}
 
-	v := b.loadVersions()
-
-	if b.cl.cfg.maxVersions != nil && !b.cl.cfg.maxVersions.HasKey(req.Key()) {
-		pr.promise(nil, errUnknownRequestKey)
+	version, err := b.reqVersion(pr.ctx, req)
+	if err != nil {
+		pr.promise(nil, err)
 		return
 	}
-
-	// If v.maxVersion(0) is non-negative, then we loaded API
-	// versions. If the version for this request is negative, we
-	// know the broker cannot handle this request.
-	if v.maxVersion(0) >= 0 && v.maxVersion(req.Key()) < 0 {
-		pr.promise(nil, errBrokerTooOld)
-		return
-	}
-
-	ourMax := req.MaxVersion()
-	ourMin := int16(-1)
-	if pr, ok := pr.ctx.Value(ctxPinReq).(*pinReq); ok {
-		if pr.pinMax && pr.max < ourMax {
-			ourMax = pr.max
-		}
-		if pr.pinMin {
-			ourMin = pr.min
-		}
-	}
-
-	// If we have no broker versions, we are pinned pre 0.10.0 and did not
-	// issue ApiVersions.
-	if brokerMax := v.maxVersion(req.Key()); brokerMax >= 0 && brokerMax < ourMax {
-		ourMax = brokerMax
-	}
-	if brokerMin := v.minVersion(req.Key()); brokerMin >= 0 && brokerMin > ourMin {
-		ourMin = brokerMin
-	}
-
-	if b.cl.cfg.maxVersions != nil {
-		userMax, _ := b.cl.cfg.maxVersions.LookupMaxKeyVersion(req.Key()) // we validated HasKey above
-		if userMax < ourMax {
-			ourMax = userMax
-		}
-	}
-	if b.cl.cfg.minVersions != nil {
-		userMin, _ := b.cl.cfg.minVersions.LookupMaxKeyVersion(req.Key())
-		if userMin > ourMax {
-			pr.promise(nil, fmt.Errorf("request key %d version returned has max version %d below the user defined min of %d", req.Key(), ourMax, userMin))
-			return
-		}
-		if userMin > ourMin {
-			ourMin = userMin
-		}
-	}
-
-	// * If we pinned the min high, higher than the broker's max version or
-	//   the user max version, we fail early with errBrokerTooOld. Resharding
-	//   relies on this error.
-	//
-	// * If the user set min too high, we already handle that and return a
-	//   targeted non-retryable error just above. We only pin max if we
-	//   cannot reissue with a higher version, so no matter what, if the
-	//   user min is higher than pinned max or broker max, we cannot retry.
-	//
-	// * Pinned max is lower than broker's min: We should not get here from
-	//   sharded requests because those *start* high and then downgrade,
-	//   except for AddPartitionsToTxn which outright should not be issued on
-	//   newer brokers (and newer brokers support older requests). Worst
-	//   case, after three spins, the request will stop retrying and fail.
-	//
-	// * If the user pinned max lower than the broker min AND there is no
-	//   pinning, this error should be "errBrokerTooNew". This is quite
-	//   unlikely and requires more logic above to differentiate pinned maxes
-	//   vs broker maxes. Technically the broker isn't too old, but we keep
-	//   it simple here.
-	if ourMin > -1 && ourMin > ourMax {
-		pr.promise(nil, errBrokerTooOld) // this error is relied on for sharding
-		return
-	}
-	req.SetVersion(ourMax)
+	req.SetVersion(version)
 
 	// Wait out a throttle (KIP-219) before writing. Nothing is written if
 	// ctx ends or the client closes while we wait, so we fail only this
@@ -703,7 +766,11 @@ start:
 
 	// Everything we read from req, before abandonOnCancel: once a cancel
 	// fails the request, the caller may reuse req.
-	a := cxn.appendReq(req)
+	a, err := cxn.appendReq(req)
+	if err != nil {
+		pr.promise(nil, err)
+		return
+	}
 	var resp kmsg.Response
 	if !isNoResp {
 		resp = req.ResponseKind()
@@ -838,6 +905,7 @@ func (b *broker) loadConnection(ctx context.Context, req kmsg.Request) (*brokerC
 	}
 
 	var tries int
+	var saslRedialed bool
 doConnect:
 	tries++
 	// start, conn, and err are declared per attempt so that each attempt's
@@ -876,6 +944,11 @@ doConnect:
 		// version possible (as should be allowed). On the third try,
 		// we downgrade to v0 (see requestAPIVersions).
 		if _, ok := errors.AsType[*errApiVersionsReset](err); ok && tries < 3 {
+			cxn.die()
+			goto doConnect
+		}
+		if errors.Is(err, errSASLFallback) && !saslRedialed {
+			saslRedialed = true
 			cxn.die()
 			goto doConnect
 		}
@@ -1151,7 +1224,7 @@ func (cxn *brokerCxn) init(isProduceCxn bool, tries int) error {
 	}
 
 	if err := cxn.sasl(); err != nil {
-		if !errors.Is(err, ErrClientClosed) && !isRetryableBrokerErr(err) {
+		if !errors.Is(err, ErrClientClosed) && !errors.Is(err, errSASLFallback) && !isRetryableBrokerErr(err) {
 			cxn.cl.cfg.logger.Log(LogLevelError, "unable to initialize sasl", "broker", logID(cxn.b.meta.NodeID), "err", err)
 		}
 		return err
@@ -1206,7 +1279,10 @@ start:
 		}
 	}
 	cxn.cl.cfg.logger.Log(LogLevelDebug, "issuing api versions request", "broker", logID(cxn.b.meta.NodeID), "version", maxVersion)
-	a := cxn.appendReq(req)
+	a, err := cxn.appendReq(req)
+	if err != nil {
+		return err
+	}
 	corrID, bytesWritten, writeWait, timeToWrite, readEnqueue, writeErr := cxn.writeRequest(nil, time.Now(), a)
 	if writeErr != nil {
 		cxn.hookWriteE2E(a.key, bytesWritten, writeWait, timeToWrite, writeErr)
@@ -1309,17 +1385,16 @@ start:
 }
 
 func (cxn *brokerCxn) sasl() error {
-	if len(cxn.cl.cfg.sasls) == 0 {
+	sasls := cxn.cl.cfg.sasls
+	if len(sasls) == 0 {
 		return nil
 	}
-	mechanism := cxn.cl.cfg.sasls[0]
-	retried := false
+	idx := int(cxn.b.saslIdx.Load())
+	mechanism := sasls[idx]
 	authenticate := false
 
-	v := cxn.b.loadVersions()
 	req := kmsg.NewPtrSASLHandshakeRequest()
 
-start:
 	// KIP-152 establishes the modern SASL flow: ApiVersions, then
 	// SaslHandshake, then SaslAuthenticate for all mechanisms. The
 	// legacy raw GSSAPI flow (where GSSAPI clients could skip the
@@ -1327,11 +1402,17 @@ start:
 	// on the connection. Since we send ApiVersions first, we must send
 	// SaslHandshake for all mechanisms including GSSAPI. KIP-896 removed
 	// support for the legacy raw GSSAPI protocol entirely in Kafka 4.0.
-	if v.maxVersion(req.Key()) >= 0 {
+	if cxn.b.loadVersions().maxVersion(req.Key()) >= 0 {
 		req.Mechanism = mechanism.Name()
-		req.Version = v.maxVersion(req.Key())
+		var err error
+		if req.Version, err = cxn.b.reqVersion(context.Background(), req); err != nil {
+			return fmt.Errorf("%s: %w", kmsg.NameForKey(req.Key()), err)
+		}
 		cxn.cl.cfg.logger.Log(LogLevelDebug, "issuing SASLHandshakeRequest", "broker", logID(cxn.b.meta.NodeID))
-		a := cxn.appendReq(req)
+		a, err := cxn.appendReq(req)
+		if err != nil {
+			return err
+		}
 		corrID, bytesWritten, writeWait, timeToWrite, readEnqueue, writeErr := cxn.writeRequest(nil, time.Now(), a)
 		if writeErr != nil {
 			cxn.hookWriteE2E(a.key, bytesWritten, writeWait, timeToWrite, writeErr)
@@ -1349,14 +1430,16 @@ start:
 
 		err = kerr.ErrorForCode(resp.ErrorCode)
 		if err != nil {
-			if !retried && err == kerr.UnsupportedSaslMechanism {
-				for _, ours := range cxn.cl.cfg.sasls[1:] {
-					for _, supported := range resp.SupportedMechanisms {
-						if supported == ours.Name() {
-							mechanism = ours
-							retried = true
-							goto start
-						}
+			if err == kerr.UnsupportedSaslMechanism {
+				for i, next := range sasls {
+					if i != idx && slices.Contains(resp.SupportedMechanisms, next.Name()) {
+						cxn.cl.cfg.logger.Log(LogLevelInfo, "broker does not support our SASL mechanism, retrying with another on a new connection",
+							"broker", logID(cxn.b.meta.NodeID),
+							"rejected", mechanism.Name(),
+							"next", next.Name(),
+						)
+						cxn.b.saslIdx.Store(int32(i))
+						return errSASLFallback
 					}
 				}
 			}
@@ -1394,6 +1477,9 @@ func (cxn *brokerCxn) doSasl(authenticate bool) error {
 		var challenge []byte
 
 		if !authenticate {
+			if len(clientWrite) > int(cxn.cl.cfg.maxBrokerWriteBytes) {
+				return fmt.Errorf("%w: SASL payload of %d bytes", errRequestTooLarge, len(clientWrite))
+			}
 			buf := cxn.cl.bufPool.get()
 
 			buf = append(buf[:0], 0, 0, 0, 0)
@@ -1416,13 +1502,18 @@ func (cxn *brokerCxn) doSasl(authenticate bool) error {
 		} else {
 			req := kmsg.NewPtrSASLAuthenticateRequest()
 			req.SASLAuthBytes = clientWrite
-			req.Version = cxn.b.loadVersions().maxVersion(req.Key())
+			if req.Version, err = cxn.b.reqVersion(context.Background(), req); err != nil {
+				return fmt.Errorf("%s: %w", kmsg.NameForKey(req.Key()), err)
+			}
 			cxn.cl.cfg.logger.Log(LogLevelDebug, "issuing SASLAuthenticate", "broker", logID(cxn.b.meta.NodeID), "version", req.Version, "step", step)
 
 			// Lifetime: we take the timestamp before we write our
 			// request; see usage below for why.
 			prereq = time.Now()
-			a := cxn.appendReq(req)
+			a, err := cxn.appendReq(req)
+			if err != nil {
+				return err
+			}
 			corrID, bytesWritten, writeWait, timeToWrite, readEnqueue, writeErr := cxn.writeRequest(nil, time.Now(), a)
 			if writeErr != nil {
 				cxn.hookWriteE2E(a.key, bytesWritten, writeWait, timeToWrite, writeErr)
@@ -1543,18 +1634,31 @@ type appendedReq struct {
 }
 
 // appendReq appends req for writeRequest, which returns the buffer to the
-// pool.
-func (cxn *brokerCxn) appendReq(req kmsg.Request) appendedReq {
+// pool. Every request we write is encoded here, so the two checks cover
+// every request: we return an error, and write nothing, if kmsg refuses a
+// field that is too long or if the request is larger than
+// BrokerMaxWriteBytes.
+func (cxn *brokerCxn) appendReq(req kmsg.Request) (appendedReq, error) {
 	key := req.Key()
+	pooled := cxn.cl.bufPool.get()
+	buf := cxn.cl.reqFormatter.AppendRequest(pooled[:0], req, cxn.corrID)
+	if buf == nil {
+		cxn.cl.bufPool.put(pooled)
+		return appendedReq{}, fmt.Errorf("%s: %w", kmsg.NameForKey(key), errRequestFieldTooLong)
+	}
+	if n := len(buf) - 4; n > int(cxn.cl.cfg.maxBrokerWriteBytes) {
+		cxn.cl.bufPool.put(buf)
+		return appendedReq{}, fmt.Errorf("%w: %s of %d bytes", errRequestTooLarge, kmsg.NameForKey(key), n)
+	}
 	rt, wt := cxn.cl.connTimeouter.timeouts(req)
 	return appendedReq{
 		key:            key,
 		version:        req.GetVersion(),
-		buf:            cxn.cl.reqFormatter.AppendRequest(cxn.cl.bufPool.get()[:0], req, cxn.corrID),
+		buf:            buf,
 		rt:             rt,
 		wt:             wt,
 		flexibleHeader: req.IsFlexible() && key != 18, // response header not flexible if ApiVersions; see promisedResp doc
-	}
+	}, nil
 }
 
 // writeRequest writes a message request to the broker connection, bumping the

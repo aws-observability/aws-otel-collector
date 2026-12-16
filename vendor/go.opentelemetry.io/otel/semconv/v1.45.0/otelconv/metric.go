@@ -121,6 +121,8 @@ var (
 // conforming to the "otel.sdk.exporter.log.exported" semantic conventions. It
 // represents the number of log records for which the export has finished, either
 // successful or failed.
+//
+// Stability: Development
 type SDKExporterLogExported struct {
 	metric.Int64Counter
 }
@@ -131,6 +133,8 @@ var newSDKExporterLogExportedOpts = []metric.Int64CounterOption{
 }
 
 // NewSDKExporterLogExported returns a new SDKExporterLogExported instrument.
+//
+// Stability: Development
 func NewSDKExporterLogExported(
 	m metric.Meter,
 	opt ...metric.Int64CounterOption,
@@ -288,6 +292,8 @@ func (SDKExporterLogExported) AttrServerPort(val int) attribute.KeyValue {
 // conforming to the "otel.sdk.exporter.log.exported" semantic conventions. It
 // represents the number of log records for which the export has finished, either
 // successful or failed.
+//
+// Stability: Development
 type SDKExporterLogExportedObservable struct {
 	metric.Int64ObservableCounter
 }
@@ -299,6 +305,8 @@ var newSDKExporterLogExportedObservableOpts = []metric.Int64ObservableCounterOpt
 
 // NewSDKExporterLogExportedObservable returns a new
 // SDKExporterLogExportedObservable instrument.
+//
+// Stability: Development
 func NewSDKExporterLogExportedObservable(
 	m metric.Meter,
 	opt ...metric.Int64ObservableCounterOption,
@@ -382,6 +390,8 @@ func (SDKExporterLogExportedObservable) AttrServerPort(val int) attribute.KeyVal
 // conforming to the "otel.sdk.exporter.log.inflight" semantic conventions. It
 // represents the number of log records which were passed to the exporter, but
 // that have not been exported yet (neither successful, nor failed).
+//
+// Stability: Development
 type SDKExporterLogInflight struct {
 	metric.Int64UpDownCounter
 }
@@ -392,6 +402,8 @@ var newSDKExporterLogInflightOpts = []metric.Int64UpDownCounterOption{
 }
 
 // NewSDKExporterLogInflight returns a new SDKExporterLogInflight instrument.
+//
+// Stability: Development
 func NewSDKExporterLogInflight(
 	m metric.Meter,
 	opt ...metric.Int64UpDownCounterOption,
@@ -524,6 +536,8 @@ func (SDKExporterLogInflight) AttrServerPort(val int) attribute.KeyValue {
 // conforming to the "otel.sdk.exporter.log.inflight" semantic conventions. It
 // represents the number of log records which were passed to the exporter, but
 // that have not been exported yet (neither successful, nor failed).
+//
+// Stability: Development
 type SDKExporterLogInflightObservable struct {
 	metric.Int64ObservableUpDownCounter
 }
@@ -535,6 +549,8 @@ var newSDKExporterLogInflightObservableOpts = []metric.Int64ObservableUpDownCoun
 
 // NewSDKExporterLogInflightObservable returns a new
 // SDKExporterLogInflightObservable instrument.
+//
+// Stability: Development
 func NewSDKExporterLogInflightObservable(
 	m metric.Meter,
 	opt ...metric.Int64ObservableUpDownCounterOption,
@@ -611,6 +627,8 @@ func (SDKExporterLogInflightObservable) AttrServerPort(val int) attribute.KeyVal
 // values conforming to the "otel.sdk.exporter.metric_data_point.exported"
 // semantic conventions. It represents the number of metric data points for which
 // the export has finished, either successful or failed.
+//
+// Stability: Development
 type SDKExporterMetricDataPointExported struct {
 	metric.Int64Counter
 }
@@ -622,6 +640,8 @@ var newSDKExporterMetricDataPointExportedOpts = []metric.Int64CounterOption{
 
 // NewSDKExporterMetricDataPointExported returns a new
 // SDKExporterMetricDataPointExported instrument.
+//
+// Stability: Development
 func NewSDKExporterMetricDataPointExported(
 	m metric.Meter,
 	opt ...metric.Int64CounterOption,
@@ -779,6 +799,8 @@ func (SDKExporterMetricDataPointExported) AttrServerPort(val int) attribute.KeyV
 // metric values conforming to the "otel.sdk.exporter.metric_data_point.exported"
 // semantic conventions. It represents the number of metric data points for which
 // the export has finished, either successful or failed.
+//
+// Stability: Development
 type SDKExporterMetricDataPointExportedObservable struct {
 	metric.Int64ObservableCounter
 }
@@ -790,6 +812,8 @@ var newSDKExporterMetricDataPointExportedObservableOpts = []metric.Int64Observab
 
 // NewSDKExporterMetricDataPointExportedObservable returns a new
 // SDKExporterMetricDataPointExportedObservable instrument.
+//
+// Stability: Development
 func NewSDKExporterMetricDataPointExportedObservable(
 	m metric.Meter,
 	opt ...metric.Int64ObservableCounterOption,
@@ -874,6 +898,8 @@ func (SDKExporterMetricDataPointExportedObservable) AttrServerPort(val int) attr
 // semantic conventions. It represents the number of metric data points which
 // were passed to the exporter, but that have not been exported yet (neither
 // successful, nor failed).
+//
+// Stability: Development
 type SDKExporterMetricDataPointInflight struct {
 	metric.Int64UpDownCounter
 }
@@ -885,6 +911,8 @@ var newSDKExporterMetricDataPointInflightOpts = []metric.Int64UpDownCounterOptio
 
 // NewSDKExporterMetricDataPointInflight returns a new
 // SDKExporterMetricDataPointInflight instrument.
+//
+// Stability: Development
 func NewSDKExporterMetricDataPointInflight(
 	m metric.Meter,
 	opt ...metric.Int64UpDownCounterOption,
@@ -1018,6 +1046,8 @@ func (SDKExporterMetricDataPointInflight) AttrServerPort(val int) attribute.KeyV
 // semantic conventions. It represents the number of metric data points which
 // were passed to the exporter, but that have not been exported yet (neither
 // successful, nor failed).
+//
+// Stability: Development
 type SDKExporterMetricDataPointInflightObservable struct {
 	metric.Int64ObservableUpDownCounter
 }
@@ -1029,6 +1059,8 @@ var newSDKExporterMetricDataPointInflightObservableOpts = []metric.Int64Observab
 
 // NewSDKExporterMetricDataPointInflightObservable returns a new
 // SDKExporterMetricDataPointInflightObservable instrument.
+//
+// Stability: Development
 func NewSDKExporterMetricDataPointInflightObservable(
 	m metric.Meter,
 	opt ...metric.Int64ObservableUpDownCounterOption,
@@ -1104,6 +1136,8 @@ func (SDKExporterMetricDataPointInflightObservable) AttrServerPort(val int) attr
 // SDKExporterOperationDuration is an instrument used to record metric values
 // conforming to the "otel.sdk.exporter.operation.duration" semantic conventions.
 // It represents the duration of exporting a batch of telemetry records.
+//
+// Stability: Development
 type SDKExporterOperationDuration struct {
 	metric.Float64Histogram
 }
@@ -1115,6 +1149,8 @@ var newSDKExporterOperationDurationOpts = []metric.Float64HistogramOption{
 
 // NewSDKExporterOperationDuration returns a new SDKExporterOperationDuration
 // instrument.
+//
+// Stability: Development
 func NewSDKExporterOperationDuration(
 	m metric.Meter,
 	opt ...metric.Float64HistogramOption,
@@ -1264,11 +1300,11 @@ func (SDKExporterOperationDuration) AttrComponentType(val ComponentTypeAttr) att
 	return attribute.String("otel.component.type", string(val))
 }
 
-// AttrRPCResponseStatusCode returns an optional attribute for the
-// "rpc.response.status_code" semantic convention. It represents the gRPC status
-// code of the last gRPC request performed in scope of this export call.
-func (SDKExporterOperationDuration) AttrRPCResponseStatusCode(val string) attribute.KeyValue {
-	return attribute.String("rpc.response.status_code", val)
+// AttrRPCStatusCode returns an optional attribute for the "rpc.status_code"
+// semantic convention. It represents the gRPC status code of the last gRPC
+// request performed in scope of this export call.
+func (SDKExporterOperationDuration) AttrRPCStatusCode(val string) attribute.KeyValue {
+	return attribute.String("rpc.status_code", val)
 }
 
 // AttrServerAddress returns an optional attribute for the "server.address"
@@ -1288,6 +1324,8 @@ func (SDKExporterOperationDuration) AttrServerPort(val int) attribute.KeyValue {
 // conforming to the "otel.sdk.exporter.span.exported" semantic conventions. It
 // represents the number of spans for which the export has finished, either
 // successful or failed.
+//
+// Stability: Development
 type SDKExporterSpanExported struct {
 	metric.Int64Counter
 }
@@ -1298,6 +1336,8 @@ var newSDKExporterSpanExportedOpts = []metric.Int64CounterOption{
 }
 
 // NewSDKExporterSpanExported returns a new SDKExporterSpanExported instrument.
+//
+// Stability: Development
 func NewSDKExporterSpanExported(
 	m metric.Meter,
 	opt ...metric.Int64CounterOption,
@@ -1453,6 +1493,8 @@ func (SDKExporterSpanExported) AttrServerPort(val int) attribute.KeyValue {
 // values conforming to the "otel.sdk.exporter.span.exported" semantic
 // conventions. It represents the number of spans for which the export has
 // finished, either successful or failed.
+//
+// Stability: Development
 type SDKExporterSpanExportedObservable struct {
 	metric.Int64ObservableCounter
 }
@@ -1464,6 +1506,8 @@ var newSDKExporterSpanExportedObservableOpts = []metric.Int64ObservableCounterOp
 
 // NewSDKExporterSpanExportedObservable returns a new
 // SDKExporterSpanExportedObservable instrument.
+//
+// Stability: Development
 func NewSDKExporterSpanExportedObservable(
 	m metric.Meter,
 	opt ...metric.Int64ObservableCounterOption,
@@ -1547,6 +1591,8 @@ func (SDKExporterSpanExportedObservable) AttrServerPort(val int) attribute.KeyVa
 // conforming to the "otel.sdk.exporter.span.inflight" semantic conventions. It
 // represents the number of spans which were passed to the exporter, but that
 // have not been exported yet (neither successful, nor failed).
+//
+// Stability: Development
 type SDKExporterSpanInflight struct {
 	metric.Int64UpDownCounter
 }
@@ -1557,6 +1603,8 @@ var newSDKExporterSpanInflightOpts = []metric.Int64UpDownCounterOption{
 }
 
 // NewSDKExporterSpanInflight returns a new SDKExporterSpanInflight instrument.
+//
+// Stability: Development
 func NewSDKExporterSpanInflight(
 	m metric.Meter,
 	opt ...metric.Int64UpDownCounterOption,
@@ -1690,6 +1738,8 @@ func (SDKExporterSpanInflight) AttrServerPort(val int) attribute.KeyValue {
 // conventions. It represents the number of spans which were passed to the
 // exporter, but that have not been exported yet (neither successful, nor
 // failed).
+//
+// Stability: Development
 type SDKExporterSpanInflightObservable struct {
 	metric.Int64ObservableUpDownCounter
 }
@@ -1701,6 +1751,8 @@ var newSDKExporterSpanInflightObservableOpts = []metric.Int64ObservableUpDownCou
 
 // NewSDKExporterSpanInflightObservable returns a new
 // SDKExporterSpanInflightObservable instrument.
+//
+// Stability: Development
 func NewSDKExporterSpanInflightObservable(
 	m metric.Meter,
 	opt ...metric.Int64ObservableUpDownCounterOption,
@@ -1774,18 +1826,22 @@ func (SDKExporterSpanInflightObservable) AttrServerPort(val int) attribute.KeyVa
 }
 
 // SDKLogCreated is an instrument used to record metric values conforming to the
-// "otel.sdk.log.created" semantic conventions. It represents the number of logs
-// submitted to enabled SDK Loggers.
+// "otel.sdk.log.created" semantic conventions. It represents the number of log
+// records submitted to an enabled `Logger`.
+//
+// Stability: Development
 type SDKLogCreated struct {
 	metric.Int64Counter
 }
 
 var newSDKLogCreatedOpts = []metric.Int64CounterOption{
-	metric.WithDescription("The number of logs submitted to enabled SDK Loggers."),
+	metric.WithDescription("The number of log records submitted to an enabled `Logger`."),
 	metric.WithUnit("{log_record}"),
 }
 
 // NewSDKLogCreated returns a new SDKLogCreated instrument.
+//
+// Stability: Development
 func NewSDKLogCreated(
 	m metric.Meter,
 	opt ...metric.Int64CounterOption,
@@ -1828,10 +1884,22 @@ func (SDKLogCreated) Unit() string {
 
 // Description returns the semantic convention description of the instrument
 func (SDKLogCreated) Description() string {
-	return "The number of logs submitted to enabled SDK Loggers."
+	return "The number of log records submitted to an enabled `Logger`."
 }
 
 // Add adds incr to the existing count for attrs.
+//
+// In OpenTelemetry SDKs a `Logger` is enabled by default, and can be disabled
+// via configuration i.e. `LoggerConfig.enabled` = `false` when supported;
+// a disabled `Logger` is a No-op: emitting to it has no effect, so its records
+// are not counted.
+// Every log record submitted to an enabled `Logger` is counted, even if it is
+// later filtered or dropped within the SDK
+// (e.g. by minimum severity or trace-based rules, or by a processor or the
+// export pipeline), making this metric the top of the log delivery funnel.
+// Records not submitted to the SDK are not counted (e.g. a caller that skips
+// calling `Emit()` based on an `Enabled()` check, or an upstream logging library
+// that filters first).
 func (m SDKLogCreated) Add(ctx context.Context, incr int64, attrs ...attribute.KeyValue) {
 	if !m.Int64Counter.Enabled(ctx) {
 		return
@@ -1849,6 +1917,18 @@ func (m SDKLogCreated) Add(ctx context.Context, incr int64, attrs ...attribute.K
 }
 
 // AddSet adds incr to the existing count for set.
+//
+// In OpenTelemetry SDKs a `Logger` is enabled by default, and can be disabled
+// via configuration i.e. `LoggerConfig.enabled` = `false` when supported;
+// a disabled `Logger` is a No-op: emitting to it has no effect, so its records
+// are not counted.
+// Every log record submitted to an enabled `Logger` is counted, even if it is
+// later filtered or dropped within the SDK
+// (e.g. by minimum severity or trace-based rules, or by a processor or the
+// export pipeline), making this metric the top of the log delivery funnel.
+// Records not submitted to the SDK are not counted (e.g. a caller that skips
+// calling `Emit()` based on an `Enabled()` check, or an upstream logging library
+// that filters first).
 func (m SDKLogCreated) AddSet(ctx context.Context, incr int64, set attribute.Set) {
 	if !m.Int64Counter.Enabled(ctx) {
 		return
@@ -1867,17 +1947,21 @@ func (m SDKLogCreated) AddSet(ctx context.Context, incr int64, set attribute.Set
 
 // SDKLogCreatedObservable is an instrument used to record metric values
 // conforming to the "otel.sdk.log.created" semantic conventions. It represents
-// the number of logs submitted to enabled SDK Loggers.
+// the number of log records submitted to an enabled `Logger`.
+//
+// Stability: Development
 type SDKLogCreatedObservable struct {
 	metric.Int64ObservableCounter
 }
 
 var newSDKLogCreatedObservableOpts = []metric.Int64ObservableCounterOption{
-	metric.WithDescription("The number of logs submitted to enabled SDK Loggers."),
+	metric.WithDescription("The number of log records submitted to an enabled `Logger`."),
 	metric.WithUnit("{log_record}"),
 }
 
 // NewSDKLogCreatedObservable returns a new SDKLogCreatedObservable instrument.
+//
+// Stability: Development
 func NewSDKLogCreatedObservable(
 	m metric.Meter,
 	opt ...metric.Int64ObservableCounterOption,
@@ -1920,13 +2004,15 @@ func (SDKLogCreatedObservable) Unit() string {
 
 // Description returns the semantic convention description of the instrument
 func (SDKLogCreatedObservable) Description() string {
-	return "The number of logs submitted to enabled SDK Loggers."
+	return "The number of log records submitted to an enabled `Logger`."
 }
 
 // SDKMetricReaderCollectionDuration is an instrument used to record metric
 // values conforming to the "otel.sdk.metric_reader.collection.duration" semantic
 // conventions. It represents the duration of the collect operation of the metric
 // reader.
+//
+// Stability: Development
 type SDKMetricReaderCollectionDuration struct {
 	metric.Float64Histogram
 }
@@ -1938,6 +2024,8 @@ var newSDKMetricReaderCollectionDurationOpts = []metric.Float64HistogramOption{
 
 // NewSDKMetricReaderCollectionDuration returns a new
 // SDKMetricReaderCollectionDuration instrument.
+//
+// Stability: Development
 func NewSDKMetricReaderCollectionDuration(
 	m metric.Meter,
 	opt ...metric.Float64HistogramOption,
@@ -2066,6 +2154,8 @@ func (SDKMetricReaderCollectionDuration) AttrComponentType(val ComponentTypeAttr
 // conforming to the "otel.sdk.processor.log.processed" semantic conventions. It
 // represents the number of log records for which the processing has finished,
 // either successful or failed.
+//
+// Stability: Development
 type SDKProcessorLogProcessed struct {
 	metric.Int64Counter
 }
@@ -2076,6 +2166,8 @@ var newSDKProcessorLogProcessedOpts = []metric.Int64CounterOption{
 }
 
 // NewSDKProcessorLogProcessed returns a new SDKProcessorLogProcessed instrument.
+//
+// Stability: Development
 func NewSDKProcessorLogProcessed(
 	m metric.Meter,
 	opt ...metric.Int64CounterOption,
@@ -2231,6 +2323,8 @@ func (SDKProcessorLogProcessed) AttrComponentType(val ComponentTypeAttr) attribu
 // values conforming to the "otel.sdk.processor.log.processed" semantic
 // conventions. It represents the number of log records for which the processing
 // has finished, either successful or failed.
+//
+// Stability: Development
 type SDKProcessorLogProcessedObservable struct {
 	metric.Int64ObservableCounter
 }
@@ -2242,6 +2336,8 @@ var newSDKProcessorLogProcessedObservableOpts = []metric.Int64ObservableCounterO
 
 // NewSDKProcessorLogProcessedObservable returns a new
 // SDKProcessorLogProcessedObservable instrument.
+//
+// Stability: Development
 func NewSDKProcessorLogProcessedObservable(
 	m metric.Meter,
 	opt ...metric.Int64ObservableCounterOption,
@@ -2311,6 +2407,8 @@ func (SDKProcessorLogProcessedObservable) AttrComponentType(val ComponentTypeAtt
 // conforming to the "otel.sdk.processor.log.queue.capacity" semantic
 // conventions. It represents the maximum number of log records the queue of a
 // given instance of an SDK Log Record processor can hold.
+//
+// Stability: Development
 type SDKProcessorLogQueueCapacity struct {
 	metric.Int64ObservableUpDownCounter
 }
@@ -2322,6 +2420,8 @@ var newSDKProcessorLogQueueCapacityOpts = []metric.Int64ObservableUpDownCounterO
 
 // NewSDKProcessorLogQueueCapacity returns a new SDKProcessorLogQueueCapacity
 // instrument.
+//
+// Stability: Development
 func NewSDKProcessorLogQueueCapacity(
 	m metric.Meter,
 	opt ...metric.Int64ObservableUpDownCounterOption,
@@ -2385,6 +2485,8 @@ func (SDKProcessorLogQueueCapacity) AttrComponentType(val ComponentTypeAttr) att
 // conforming to the "otel.sdk.processor.log.queue.size" semantic conventions. It
 // represents the number of log records in the queue of a given instance of an
 // SDK log processor.
+//
+// Stability: Development
 type SDKProcessorLogQueueSize struct {
 	metric.Int64ObservableUpDownCounter
 }
@@ -2395,6 +2497,8 @@ var newSDKProcessorLogQueueSizeOpts = []metric.Int64ObservableUpDownCounterOptio
 }
 
 // NewSDKProcessorLogQueueSize returns a new SDKProcessorLogQueueSize instrument.
+//
+// Stability: Development
 func NewSDKProcessorLogQueueSize(
 	m metric.Meter,
 	opt ...metric.Int64ObservableUpDownCounterOption,
@@ -2458,6 +2562,8 @@ func (SDKProcessorLogQueueSize) AttrComponentType(val ComponentTypeAttr) attribu
 // conforming to the "otel.sdk.processor.span.processed" semantic conventions. It
 // represents the number of spans for which the processing has finished, either
 // successful or failed.
+//
+// Stability: Development
 type SDKProcessorSpanProcessed struct {
 	metric.Int64Counter
 }
@@ -2469,6 +2575,8 @@ var newSDKProcessorSpanProcessedOpts = []metric.Int64CounterOption{
 
 // NewSDKProcessorSpanProcessed returns a new SDKProcessorSpanProcessed
 // instrument.
+//
+// Stability: Development
 func NewSDKProcessorSpanProcessed(
 	m metric.Meter,
 	opt ...metric.Int64CounterOption,
@@ -2624,6 +2732,8 @@ func (SDKProcessorSpanProcessed) AttrComponentType(val ComponentTypeAttr) attrib
 // values conforming to the "otel.sdk.processor.span.processed" semantic
 // conventions. It represents the number of spans for which the processing has
 // finished, either successful or failed.
+//
+// Stability: Development
 type SDKProcessorSpanProcessedObservable struct {
 	metric.Int64ObservableCounter
 }
@@ -2635,6 +2745,8 @@ var newSDKProcessorSpanProcessedObservableOpts = []metric.Int64ObservableCounter
 
 // NewSDKProcessorSpanProcessedObservable returns a new
 // SDKProcessorSpanProcessedObservable instrument.
+//
+// Stability: Development
 func NewSDKProcessorSpanProcessedObservable(
 	m metric.Meter,
 	opt ...metric.Int64ObservableCounterOption,
@@ -2704,6 +2816,8 @@ func (SDKProcessorSpanProcessedObservable) AttrComponentType(val ComponentTypeAt
 // conforming to the "otel.sdk.processor.span.queue.capacity" semantic
 // conventions. It represents the maximum number of spans the queue of a given
 // instance of an SDK span processor can hold.
+//
+// Stability: Development
 type SDKProcessorSpanQueueCapacity struct {
 	metric.Int64ObservableUpDownCounter
 }
@@ -2715,6 +2829,8 @@ var newSDKProcessorSpanQueueCapacityOpts = []metric.Int64ObservableUpDownCounter
 
 // NewSDKProcessorSpanQueueCapacity returns a new SDKProcessorSpanQueueCapacity
 // instrument.
+//
+// Stability: Development
 func NewSDKProcessorSpanQueueCapacity(
 	m metric.Meter,
 	opt ...metric.Int64ObservableUpDownCounterOption,
@@ -2778,6 +2894,8 @@ func (SDKProcessorSpanQueueCapacity) AttrComponentType(val ComponentTypeAttr) at
 // conforming to the "otel.sdk.processor.span.queue.size" semantic conventions.
 // It represents the number of spans in the queue of a given instance of an SDK
 // span processor.
+//
+// Stability: Development
 type SDKProcessorSpanQueueSize struct {
 	metric.Int64ObservableUpDownCounter
 }
@@ -2789,6 +2907,8 @@ var newSDKProcessorSpanQueueSizeOpts = []metric.Int64ObservableUpDownCounterOpti
 
 // NewSDKProcessorSpanQueueSize returns a new SDKProcessorSpanQueueSize
 // instrument.
+//
+// Stability: Development
 func NewSDKProcessorSpanQueueSize(
 	m metric.Meter,
 	opt ...metric.Int64ObservableUpDownCounterOption,
@@ -2852,6 +2972,8 @@ func (SDKProcessorSpanQueueSize) AttrComponentType(val ComponentTypeAttr) attrib
 // "otel.sdk.span.live" semantic conventions. It represents the number of created
 // spans with `recording=true` for which the end operation has not been called
 // yet.
+//
+// Stability: Development
 type SDKSpanLive struct {
 	metric.Int64UpDownCounter
 }
@@ -2862,6 +2984,8 @@ var newSDKSpanLiveOpts = []metric.Int64UpDownCounterOption{
 }
 
 // NewSDKSpanLive returns a new SDKSpanLive instrument.
+//
+// Stability: Development
 func NewSDKSpanLive(
 	m metric.Meter,
 	opt ...metric.Int64UpDownCounterOption,
@@ -2970,6 +3094,8 @@ func (SDKSpanLive) AttrSpanSamplingResult(val SpanSamplingResultAttr) attribute.
 // to the "otel.sdk.span.live" semantic conventions. It represents the number of
 // created spans with `recording=true` for which the end operation has not been
 // called yet.
+//
+// Stability: Development
 type SDKSpanLiveObservable struct {
 	metric.Int64ObservableUpDownCounter
 }
@@ -2980,6 +3106,8 @@ var newSDKSpanLiveObservableOpts = []metric.Int64ObservableUpDownCounterOption{
 }
 
 // NewSDKSpanLiveObservable returns a new SDKSpanLiveObservable instrument.
+//
+// Stability: Development
 func NewSDKSpanLiveObservable(
 	m metric.Meter,
 	opt ...metric.Int64ObservableUpDownCounterOption,
@@ -3035,6 +3163,8 @@ func (SDKSpanLiveObservable) AttrSpanSamplingResult(val SpanSamplingResultAttr) 
 // SDKSpanStarted is an instrument used to record metric values conforming to the
 // "otel.sdk.span.started" semantic conventions. It represents the number of
 // created spans.
+//
+// Stability: Development
 type SDKSpanStarted struct {
 	metric.Int64Counter
 }
@@ -3045,6 +3175,8 @@ var newSDKSpanStartedOpts = []metric.Int64CounterOption{
 }
 
 // NewSDKSpanStarted returns a new SDKSpanStarted instrument.
+//
+// Stability: Development
 func NewSDKSpanStarted(
 	m metric.Meter,
 	opt ...metric.Int64CounterOption,
@@ -3162,6 +3294,8 @@ func (SDKSpanStarted) AttrSpanSamplingResult(val SpanSamplingResultAttr) attribu
 // SDKSpanStartedObservable is an instrument used to record metric values
 // conforming to the "otel.sdk.span.started" semantic conventions. It represents
 // the number of created spans.
+//
+// Stability: Development
 type SDKSpanStartedObservable struct {
 	metric.Int64ObservableCounter
 }
@@ -3172,6 +3306,8 @@ var newSDKSpanStartedObservableOpts = []metric.Int64ObservableCounterOption{
 }
 
 // NewSDKSpanStartedObservable returns a new SDKSpanStartedObservable instrument.
+//
+// Stability: Development
 func NewSDKSpanStartedObservable(
 	m metric.Meter,
 	opt ...metric.Int64ObservableCounterOption,
