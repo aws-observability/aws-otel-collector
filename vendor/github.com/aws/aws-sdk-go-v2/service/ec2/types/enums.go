@@ -193,6 +193,26 @@ func (ActivityStatus) Values() []ActivityStatus {
 	}
 }
 
+type AdditionalKeyExchangeRequirement string
+
+// Enum values for AdditionalKeyExchangeRequirement
+const (
+	AdditionalKeyExchangeRequirementRequired AdditionalKeyExchangeRequirement = "required"
+	AdditionalKeyExchangeRequirementOptional AdditionalKeyExchangeRequirement = "optional"
+)
+
+// Values returns all known values for AdditionalKeyExchangeRequirement. Note that
+// this can be expanded in the future, and so it is only as up to date as the
+// client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (AdditionalKeyExchangeRequirement) Values() []AdditionalKeyExchangeRequirement {
+	return []AdditionalKeyExchangeRequirement{
+		"required",
+		"optional",
+	}
+}
+
 type AddressAttributeName string
 
 // Enum values for AddressAttributeName
@@ -2993,6 +3013,27 @@ func (ExportTaskState) Values() []ExportTaskState {
 	}
 }
 
+type FailoverReadiness string
+
+// Enum values for FailoverReadiness
+const (
+	FailoverReadinessReady            FailoverReadiness = "ready"
+	FailoverReadinessNotReady         FailoverReadiness = "not-ready"
+	FailoverReadinessInsufficientData FailoverReadiness = "insufficient-data"
+)
+
+// Values returns all known values for FailoverReadiness. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (FailoverReadiness) Values() []FailoverReadiness {
+	return []FailoverReadiness{
+		"ready",
+		"not-ready",
+		"insufficient-data",
+	}
+}
+
 type FastLaunchResourceType string
 
 // Enum values for FastLaunchResourceType
@@ -3132,6 +3173,46 @@ func (FindingsFound) Values() []FindingsFound {
 		"true",
 		"false",
 		"unknown",
+	}
+}
+
+type FirewallMode string
+
+// Enum values for FirewallMode
+const (
+	FirewallModeMonitor FirewallMode = "monitor"
+	FirewallModeEnforce FirewallMode = "enforce"
+)
+
+// Values returns all known values for FirewallMode. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (FirewallMode) Values() []FirewallMode {
+	return []FirewallMode{
+		"monitor",
+		"enforce",
+	}
+}
+
+type FirewallOnboardingStatus string
+
+// Enum values for FirewallOnboardingStatus
+const (
+	FirewallOnboardingStatusPending   FirewallOnboardingStatus = "pending"
+	FirewallOnboardingStatusActive    FirewallOnboardingStatus = "active"
+	FirewallOnboardingStatusDisabling FirewallOnboardingStatus = "disabling"
+)
+
+// Values returns all known values for FirewallOnboardingStatus. Note that this
+// can be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (FirewallOnboardingStatus) Values() []FirewallOnboardingStatus {
+	return []FirewallOnboardingStatus{
+		"pending",
+		"active",
+		"disabling",
 	}
 }
 
@@ -7906,10 +7987,12 @@ type IpamPolicyResourceType string
 
 // Enum values for IpamPolicyResourceType
 const (
-	IpamPolicyResourceTypeAlb  IpamPolicyResourceType = "alb"
-	IpamPolicyResourceTypeEip  IpamPolicyResourceType = "eip"
-	IpamPolicyResourceTypeRds  IpamPolicyResourceType = "rds"
-	IpamPolicyResourceTypeRnat IpamPolicyResourceType = "rnat"
+	IpamPolicyResourceTypeAlb                    IpamPolicyResourceType = "alb"
+	IpamPolicyResourceTypeEip                    IpamPolicyResourceType = "eip"
+	IpamPolicyResourceTypeRds                    IpamPolicyResourceType = "rds"
+	IpamPolicyResourceTypeRnat                   IpamPolicyResourceType = "rnat"
+	IpamPolicyResourceTypeLambdaNetworkConnector IpamPolicyResourceType = "lambda-network-connector"
+	IpamPolicyResourceTypeIgwFirewall            IpamPolicyResourceType = "igw-firewall"
 )
 
 // Values returns all known values for IpamPolicyResourceType. Note that this can
@@ -7922,6 +8005,8 @@ func (IpamPolicyResourceType) Values() []IpamPolicyResourceType {
 		"eip",
 		"rds",
 		"rnat",
+		"lambda-network-connector",
+		"igw-firewall",
 	}
 }
 
@@ -7968,13 +8053,14 @@ type IpamPoolAllocationResourceType string
 
 // Enum values for IpamPoolAllocationResourceType
 const (
-	IpamPoolAllocationResourceTypeIpamPool          IpamPoolAllocationResourceType = "ipam-pool"
-	IpamPoolAllocationResourceTypeVpc               IpamPoolAllocationResourceType = "vpc"
-	IpamPoolAllocationResourceTypeEc2PublicIpv4Pool IpamPoolAllocationResourceType = "ec2-public-ipv4-pool"
-	IpamPoolAllocationResourceTypeCustom            IpamPoolAllocationResourceType = "custom"
-	IpamPoolAllocationResourceTypeSubnet            IpamPoolAllocationResourceType = "subnet"
-	IpamPoolAllocationResourceTypeEip               IpamPoolAllocationResourceType = "eip"
-	IpamPoolAllocationResourceTypeAnycastIpList     IpamPoolAllocationResourceType = "anycast-ip-list"
+	IpamPoolAllocationResourceTypeIpamPool                                      IpamPoolAllocationResourceType = "ipam-pool"
+	IpamPoolAllocationResourceTypeVpc                                           IpamPoolAllocationResourceType = "vpc"
+	IpamPoolAllocationResourceTypeEc2PublicIpv4Pool                             IpamPoolAllocationResourceType = "ec2-public-ipv4-pool"
+	IpamPoolAllocationResourceTypeCustom                                        IpamPoolAllocationResourceType = "custom"
+	IpamPoolAllocationResourceTypeSubnet                                        IpamPoolAllocationResourceType = "subnet"
+	IpamPoolAllocationResourceTypeEip                                           IpamPoolAllocationResourceType = "eip"
+	IpamPoolAllocationResourceTypeAnycastIpList                                 IpamPoolAllocationResourceType = "anycast-ip-list"
+	IpamPoolAllocationResourceTypeVirtualEdgeNetworkGatewayAllowedAdvertisement IpamPoolAllocationResourceType = "virtual-edge-network-gateway-allowed-advertisement"
 )
 
 // Values returns all known values for IpamPoolAllocationResourceType. Note that
@@ -7991,6 +8077,7 @@ func (IpamPoolAllocationResourceType) Values() []IpamPoolAllocationResourceType 
 		"subnet",
 		"eip",
 		"anycast-ip-list",
+		"virtual-edge-network-gateway-allowed-advertisement",
 	}
 }
 
@@ -7998,8 +8085,9 @@ type IpamPoolAwsService string
 
 // Enum values for IpamPoolAwsService
 const (
-	IpamPoolAwsServiceEc2            IpamPoolAwsService = "ec2"
-	IpamPoolAwsServiceGlobalServices IpamPoolAwsService = "global-services"
+	IpamPoolAwsServiceEc2                IpamPoolAwsService = "ec2"
+	IpamPoolAwsServiceGlobalServices     IpamPoolAwsService = "global-services"
+	IpamPoolAwsServiceVirtualEdgeNetwork IpamPoolAwsService = "virtual-edge-network"
 )
 
 // Values returns all known values for IpamPoolAwsService. Note that this can be
@@ -8010,6 +8098,7 @@ func (IpamPoolAwsService) Values() []IpamPoolAwsService {
 	return []IpamPoolAwsService{
 		"ec2",
 		"global-services",
+		"virtual-edge-network",
 	}
 }
 
@@ -8530,6 +8619,7 @@ const (
 	IpamRoutingPolicyRegistrationStateUpdateComplete   IpamRoutingPolicyRegistrationState = "update-complete"
 	IpamRoutingPolicyRegistrationStateDeleteInProgress IpamRoutingPolicyRegistrationState = "delete-in-progress"
 	IpamRoutingPolicyRegistrationStateDeleteComplete   IpamRoutingPolicyRegistrationState = "delete-complete"
+	IpamRoutingPolicyRegistrationStateDisableComplete  IpamRoutingPolicyRegistrationState = "disable-complete"
 )
 
 // Values returns all known values for IpamRoutingPolicyRegistrationState. Note
@@ -8547,6 +8637,7 @@ func (IpamRoutingPolicyRegistrationState) Values() []IpamRoutingPolicyRegistrati
 		"update-complete",
 		"delete-in-progress",
 		"delete-complete",
+		"disable-complete",
 	}
 }
 
@@ -9666,6 +9757,23 @@ func (MoveStatus) Values() []MoveStatus {
 	}
 }
 
+type MultiAzConfigurationType string
+
+// Enum values for MultiAzConfigurationType
+const (
+	MultiAzConfigurationTypeMultiAz1 MultiAzConfigurationType = "multi-az-1"
+)
+
+// Values returns all known values for MultiAzConfigurationType. Note that this
+// can be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (MultiAzConfigurationType) Values() []MultiAzConfigurationType {
+	return []MultiAzConfigurationType{
+		"multi-az-1",
+	}
+}
+
 type MulticastSupportValue string
 
 // Enum values for MulticastSupportValue
@@ -9682,6 +9790,44 @@ func (MulticastSupportValue) Values() []MulticastSupportValue {
 	return []MulticastSupportValue{
 		"enable",
 		"disable",
+	}
+}
+
+type MultipathResilienceMode string
+
+// Enum values for MultipathResilienceMode
+const (
+	MultipathResilienceModeAlwaysOn MultipathResilienceMode = "always-on"
+)
+
+// Values returns all known values for MultipathResilienceMode. Note that this can
+// be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (MultipathResilienceMode) Values() []MultipathResilienceMode {
+	return []MultipathResilienceMode{
+		"always-on",
+	}
+}
+
+type MultipathResilienceStatus string
+
+// Enum values for MultipathResilienceStatus
+const (
+	MultipathResilienceStatusPending  MultipathResilienceStatus = "pending"
+	MultipathResilienceStatusEnabled  MultipathResilienceStatus = "enabled"
+	MultipathResilienceStatusDisabled MultipathResilienceStatus = "disabled"
+)
+
+// Values returns all known values for MultipathResilienceStatus. Note that this
+// can be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (MultipathResilienceStatus) Values() []MultipathResilienceStatus {
+	return []MultipathResilienceStatus{
+		"pending",
+		"enabled",
+		"disabled",
 	}
 }
 
@@ -9843,6 +9989,32 @@ func (NetworkCardInterfaceType) Values() []NetworkCardInterfaceType {
 		"efa",
 		"efa-only",
 		"secondary",
+	}
+}
+
+type NetworkFirewallConnectivityType string
+
+// Enum values for NetworkFirewallConnectivityType
+const (
+	NetworkFirewallConnectivityTypeFlexible      NetworkFirewallConnectivityType = "flexible"
+	NetworkFirewallConnectivityTypeOutboundOnly  NetworkFirewallConnectivityType = "outbound-only"
+	NetworkFirewallConnectivityTypeBidirectional NetworkFirewallConnectivityType = "bidirectional"
+	NetworkFirewallConnectivityTypeExclude       NetworkFirewallConnectivityType = "exclude"
+	NetworkFirewallConnectivityTypeAzUnsupported NetworkFirewallConnectivityType = "az-unsupported"
+)
+
+// Values returns all known values for NetworkFirewallConnectivityType. Note that
+// this can be expanded in the future, and so it is only as up to date as the
+// client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (NetworkFirewallConnectivityType) Values() []NetworkFirewallConnectivityType {
+	return []NetworkFirewallConnectivityType{
+		"flexible",
+		"outbound-only",
+		"bidirectional",
+		"exclude",
+		"az-unsupported",
 	}
 }
 
@@ -10300,6 +10472,25 @@ func (PermissionGroup) Values() []PermissionGroup {
 	}
 }
 
+type PermissionType string
+
+// Enum values for PermissionType
+const (
+	PermissionTypeVpcEndpoint              PermissionType = "vpc-endpoint"
+	PermissionTypeTransitGatewayAttachment PermissionType = "transit-gateway-attachment"
+)
+
+// Values returns all known values for PermissionType. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (PermissionType) Values() []PermissionType {
+	return []PermissionType{
+		"vpc-endpoint",
+		"transit-gateway-attachment",
+	}
+}
+
 type PhcSupport string
 
 // Enum values for PhcSupport
@@ -10624,6 +10815,29 @@ func (ReplaceRootVolumeTaskState) Values() []ReplaceRootVolumeTaskState {
 		"succeeded",
 		"failed",
 		"failed-detached",
+	}
+}
+
+type ReplicationDataState string
+
+// Enum values for ReplicationDataState
+const (
+	ReplicationDataStateInSync           ReplicationDataState = "in-sync"
+	ReplicationDataStateOutOfSync        ReplicationDataState = "out-of-sync"
+	ReplicationDataStateCatchingUp       ReplicationDataState = "catching-up"
+	ReplicationDataStateInsufficientData ReplicationDataState = "insufficient-data"
+)
+
+// Values returns all known values for ReplicationDataState. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (ReplicationDataState) Values() []ReplicationDataState {
+	return []ReplicationDataState{
+		"in-sync",
+		"out-of-sync",
+		"catching-up",
+		"insufficient-data",
 	}
 }
 
@@ -10991,7 +11205,13 @@ const (
 	ResourceTypeCapacityReservationCancellationQuote                   ResourceType = "capacity-reservation-cancellation-quote"
 	ResourceTypeApplicationStatusCheck                                 ResourceType = "application-status-check"
 	ResourceTypeCapacityReservationModificationQuote                   ResourceType = "capacity-reservation-modification-quote"
+	ResourceTypeSecondaryNetworkAcl                                    ResourceType = "secondary-network-acl"
+	ResourceTypeSecondaryNetworkAclAssociation                         ResourceType = "secondary-network-acl-association"
 	ResourceTypeMetricCategory                                         ResourceType = "metric-category"
+	ResourceTypeVirtualEdgeNetworkGateway                              ResourceType = "virtual-edge-network-gateway"
+	ResourceTypeVirtualEdgeNetworkGatewayRouteTable                    ResourceType = "virtual-edge-network-gateway-route-table"
+	ResourceTypeVirtualEdgeNetworkGatewayRouteTableAssociation         ResourceType = "virtual-edge-network-gateway-route-table-association"
+	ResourceTypeVirtualEdgeNetworkRouteServerPeer                      ResourceType = "virtual-edge-network-route-server-peer"
 )
 
 // Values returns all known values for ResourceType. Note that this can be
@@ -11113,7 +11333,13 @@ func (ResourceType) Values() []ResourceType {
 		"capacity-reservation-cancellation-quote",
 		"application-status-check",
 		"capacity-reservation-modification-quote",
+		"secondary-network-acl",
+		"secondary-network-acl-association",
 		"metric-category",
+		"virtual-edge-network-gateway",
+		"virtual-edge-network-gateway-route-table",
+		"virtual-edge-network-gateway-route-table-association",
+		"virtual-edge-network-route-server-peer",
 	}
 }
 
@@ -11614,6 +11840,150 @@ func (SecondaryInterfaceType) Values() []SecondaryInterfaceType {
 	}
 }
 
+type SecondaryInterfaceVlanMode string
+
+// Enum values for SecondaryInterfaceVlanMode
+const (
+	SecondaryInterfaceVlanModeAccess SecondaryInterfaceVlanMode = "access"
+)
+
+// Values returns all known values for SecondaryInterfaceVlanMode. Note that this
+// can be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (SecondaryInterfaceVlanMode) Values() []SecondaryInterfaceVlanMode {
+	return []SecondaryInterfaceVlanMode{
+		"access",
+	}
+}
+
+type SecondaryNetworkAclAddressType string
+
+// Enum values for SecondaryNetworkAclAddressType
+const (
+	SecondaryNetworkAclAddressTypeIpv4 SecondaryNetworkAclAddressType = "ipv4"
+	SecondaryNetworkAclAddressTypeIpv6 SecondaryNetworkAclAddressType = "ipv6"
+)
+
+// Values returns all known values for SecondaryNetworkAclAddressType. Note that
+// this can be expanded in the future, and so it is only as up to date as the
+// client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (SecondaryNetworkAclAddressType) Values() []SecondaryNetworkAclAddressType {
+	return []SecondaryNetworkAclAddressType{
+		"ipv4",
+		"ipv6",
+	}
+}
+
+type SecondaryNetworkAclAssociationState string
+
+// Enum values for SecondaryNetworkAclAssociationState
+const (
+	SecondaryNetworkAclAssociationStateCreateInProgress SecondaryNetworkAclAssociationState = "create-in-progress"
+	SecondaryNetworkAclAssociationStateCreateComplete   SecondaryNetworkAclAssociationState = "create-complete"
+	SecondaryNetworkAclAssociationStateCreateFailed     SecondaryNetworkAclAssociationState = "create-failed"
+	SecondaryNetworkAclAssociationStateUpdateInProgress SecondaryNetworkAclAssociationState = "update-in-progress"
+	SecondaryNetworkAclAssociationStateUpdateComplete   SecondaryNetworkAclAssociationState = "update-complete"
+	SecondaryNetworkAclAssociationStateUpdateFailed     SecondaryNetworkAclAssociationState = "update-failed"
+	SecondaryNetworkAclAssociationStateDeleteInProgress SecondaryNetworkAclAssociationState = "delete-in-progress"
+	SecondaryNetworkAclAssociationStateDeleteComplete   SecondaryNetworkAclAssociationState = "delete-complete"
+	SecondaryNetworkAclAssociationStateDeleteFailed     SecondaryNetworkAclAssociationState = "delete-failed"
+)
+
+// Values returns all known values for SecondaryNetworkAclAssociationState. Note
+// that this can be expanded in the future, and so it is only as up to date as the
+// client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (SecondaryNetworkAclAssociationState) Values() []SecondaryNetworkAclAssociationState {
+	return []SecondaryNetworkAclAssociationState{
+		"create-in-progress",
+		"create-complete",
+		"create-failed",
+		"update-in-progress",
+		"update-complete",
+		"update-failed",
+		"delete-in-progress",
+		"delete-complete",
+		"delete-failed",
+	}
+}
+
+type SecondaryNetworkAclEntryAction string
+
+// Enum values for SecondaryNetworkAclEntryAction
+const (
+	SecondaryNetworkAclEntryActionAllow SecondaryNetworkAclEntryAction = "allow"
+	SecondaryNetworkAclEntryActionDeny  SecondaryNetworkAclEntryAction = "deny"
+)
+
+// Values returns all known values for SecondaryNetworkAclEntryAction. Note that
+// this can be expanded in the future, and so it is only as up to date as the
+// client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (SecondaryNetworkAclEntryAction) Values() []SecondaryNetworkAclEntryAction {
+	return []SecondaryNetworkAclEntryAction{
+		"allow",
+		"deny",
+	}
+}
+
+type SecondaryNetworkAclEntryDirection string
+
+// Enum values for SecondaryNetworkAclEntryDirection
+const (
+	SecondaryNetworkAclEntryDirectionIngress SecondaryNetworkAclEntryDirection = "ingress"
+	SecondaryNetworkAclEntryDirectionEgress  SecondaryNetworkAclEntryDirection = "egress"
+)
+
+// Values returns all known values for SecondaryNetworkAclEntryDirection. Note
+// that this can be expanded in the future, and so it is only as up to date as the
+// client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (SecondaryNetworkAclEntryDirection) Values() []SecondaryNetworkAclEntryDirection {
+	return []SecondaryNetworkAclEntryDirection{
+		"ingress",
+		"egress",
+	}
+}
+
+type SecondaryNetworkAclState string
+
+// Enum values for SecondaryNetworkAclState
+const (
+	SecondaryNetworkAclStateCreateInProgress SecondaryNetworkAclState = "create-in-progress"
+	SecondaryNetworkAclStateCreateComplete   SecondaryNetworkAclState = "create-complete"
+	SecondaryNetworkAclStateCreateFailed     SecondaryNetworkAclState = "create-failed"
+	SecondaryNetworkAclStateUpdateInProgress SecondaryNetworkAclState = "update-in-progress"
+	SecondaryNetworkAclStateUpdateComplete   SecondaryNetworkAclState = "update-complete"
+	SecondaryNetworkAclStateUpdateFailed     SecondaryNetworkAclState = "update-failed"
+	SecondaryNetworkAclStateDeleteInProgress SecondaryNetworkAclState = "delete-in-progress"
+	SecondaryNetworkAclStateDeleteComplete   SecondaryNetworkAclState = "delete-complete"
+	SecondaryNetworkAclStateDeleteFailed     SecondaryNetworkAclState = "delete-failed"
+)
+
+// Values returns all known values for SecondaryNetworkAclState. Note that this
+// can be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (SecondaryNetworkAclState) Values() []SecondaryNetworkAclState {
+	return []SecondaryNetworkAclState{
+		"create-in-progress",
+		"create-complete",
+		"create-failed",
+		"update-in-progress",
+		"update-complete",
+		"update-failed",
+		"delete-in-progress",
+		"delete-complete",
+		"delete-failed",
+	}
+}
+
 type SecondaryNetworkCidrBlockAssociationState string
 
 // Enum values for SecondaryNetworkCidrBlockAssociationState
@@ -11673,7 +12043,8 @@ type SecondaryNetworkType string
 
 // Enum values for SecondaryNetworkType
 const (
-	SecondaryNetworkTypeRdma SecondaryNetworkType = "rdma"
+	SecondaryNetworkTypeRdma        SecondaryNetworkType = "rdma"
+	SecondaryNetworkTypeVirtualEdge SecondaryNetworkType = "virtual-edge"
 )
 
 // Values returns all known values for SecondaryNetworkType. Note that this can be
@@ -11683,6 +12054,24 @@ const (
 func (SecondaryNetworkType) Values() []SecondaryNetworkType {
 	return []SecondaryNetworkType{
 		"rdma",
+		"virtual-edge",
+	}
+}
+
+type SecondaryNetworkVlanMode string
+
+// Enum values for SecondaryNetworkVlanMode
+const (
+	SecondaryNetworkVlanModeAccess SecondaryNetworkVlanMode = "access"
+)
+
+// Values returns all known values for SecondaryNetworkVlanMode. Note that this
+// can be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (SecondaryNetworkVlanMode) Values() []SecondaryNetworkVlanMode {
+	return []SecondaryNetworkVlanMode{
+		"access",
 	}
 }
 
@@ -11855,10 +12244,12 @@ type ServiceManaged string
 
 // Enum values for ServiceManaged
 const (
-	ServiceManagedAlb  ServiceManaged = "alb"
-	ServiceManagedNlb  ServiceManaged = "nlb"
-	ServiceManagedRnat ServiceManaged = "rnat"
-	ServiceManagedRds  ServiceManaged = "rds"
+	ServiceManagedAlb                    ServiceManaged = "alb"
+	ServiceManagedNlb                    ServiceManaged = "nlb"
+	ServiceManagedRnat                   ServiceManaged = "rnat"
+	ServiceManagedRds                    ServiceManaged = "rds"
+	ServiceManagedLambdaNetworkConnector ServiceManaged = "lambda-network-connector"
+	ServiceManagedIgwFirewall            ServiceManaged = "igw-firewall"
 )
 
 // Values returns all known values for ServiceManaged. Note that this can be
@@ -11871,6 +12262,8 @@ func (ServiceManaged) Values() []ServiceManaged {
 		"nlb",
 		"rnat",
 		"rds",
+		"lambda-network-connector",
+		"igw-firewall",
 	}
 }
 
@@ -12984,6 +13377,7 @@ const (
 	TransitGatewayAttachmentResourceTypeTgwPeering           TransitGatewayAttachmentResourceType = "tgw-peering"
 	TransitGatewayAttachmentResourceTypeNetworkFunction      TransitGatewayAttachmentResourceType = "network-function"
 	TransitGatewayAttachmentResourceTypeClientVpn            TransitGatewayAttachmentResourceType = "client-vpn"
+	TransitGatewayAttachmentResourceTypeSseConnect           TransitGatewayAttachmentResourceType = "sse-connect"
 )
 
 // Values returns all known values for TransitGatewayAttachmentResourceType. Note
@@ -13002,6 +13396,7 @@ func (TransitGatewayAttachmentResourceType) Values() []TransitGatewayAttachmentR
 		"tgw-peering",
 		"network-function",
 		"client-vpn",
+		"sse-connect",
 	}
 }
 
@@ -13241,6 +13636,46 @@ func (TransitGatewayNatRuleState) Values() []TransitGatewayNatRuleState {
 		"activated",
 		"deactivated",
 		"deleting",
+	}
+}
+
+type TransitGatewayPeeringAttachmentMultipathResilienceMode string
+
+// Enum values for TransitGatewayPeeringAttachmentMultipathResilienceMode
+const (
+	TransitGatewayPeeringAttachmentMultipathResilienceModeAlwaysOn TransitGatewayPeeringAttachmentMultipathResilienceMode = "always-on"
+)
+
+// Values returns all known values for
+// TransitGatewayPeeringAttachmentMultipathResilienceMode. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (TransitGatewayPeeringAttachmentMultipathResilienceMode) Values() []TransitGatewayPeeringAttachmentMultipathResilienceMode {
+	return []TransitGatewayPeeringAttachmentMultipathResilienceMode{
+		"always-on",
+	}
+}
+
+type TransitGatewayPeeringAttachmentMultipathResilienceStatus string
+
+// Enum values for TransitGatewayPeeringAttachmentMultipathResilienceStatus
+const (
+	TransitGatewayPeeringAttachmentMultipathResilienceStatusPending  TransitGatewayPeeringAttachmentMultipathResilienceStatus = "pending"
+	TransitGatewayPeeringAttachmentMultipathResilienceStatusEnabled  TransitGatewayPeeringAttachmentMultipathResilienceStatus = "enabled"
+	TransitGatewayPeeringAttachmentMultipathResilienceStatusDisabled TransitGatewayPeeringAttachmentMultipathResilienceStatus = "disabled"
+)
+
+// Values returns all known values for
+// TransitGatewayPeeringAttachmentMultipathResilienceStatus. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (TransitGatewayPeeringAttachmentMultipathResilienceStatus) Values() []TransitGatewayPeeringAttachmentMultipathResilienceStatus {
+	return []TransitGatewayPeeringAttachmentMultipathResilienceStatus{
+		"pending",
+		"enabled",
+		"disabled",
 	}
 }
 
@@ -13498,6 +13933,44 @@ func (TransportProtocol) Values() []TransportProtocol {
 	}
 }
 
+type TrimOnAttach string
+
+// Enum values for TrimOnAttach
+const (
+	TrimOnAttachEnabled  TrimOnAttach = "enabled"
+	TrimOnAttachDisabled TrimOnAttach = "disabled"
+)
+
+// Values returns all known values for TrimOnAttach. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (TrimOnAttach) Values() []TrimOnAttach {
+	return []TrimOnAttach{
+		"enabled",
+		"disabled",
+	}
+}
+
+type TrimState string
+
+// Enum values for TrimState
+const (
+	TrimStateEnabled  TrimState = "enabled"
+	TrimStateDisabled TrimState = "disabled"
+)
+
+// Values returns all known values for TrimState. Note that this can be expanded
+// in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (TrimState) Values() []TrimState {
+	return []TrimState{
+		"enabled",
+		"disabled",
+	}
+}
+
 type TrustProviderType string
 
 // Enum values for TrustProviderType
@@ -13545,6 +14018,7 @@ const (
 	UnlimitedSupportedInstanceFamilyT3a UnlimitedSupportedInstanceFamily = "t3a"
 	UnlimitedSupportedInstanceFamilyT4g UnlimitedSupportedInstanceFamily = "t4g"
 	UnlimitedSupportedInstanceFamilyT8i UnlimitedSupportedInstanceFamily = "t8i"
+	UnlimitedSupportedInstanceFamilyT9g UnlimitedSupportedInstanceFamily = "t9g"
 )
 
 // Values returns all known values for UnlimitedSupportedInstanceFamily. Note that
@@ -13559,6 +14033,7 @@ func (UnlimitedSupportedInstanceFamily) Values() []UnlimitedSupportedInstanceFam
 		"t3a",
 		"t4g",
 		"t8i",
+		"t9g",
 	}
 }
 
@@ -13754,6 +14229,430 @@ func (VerifiedAccessLogDeliveryStatusCode) Values() []VerifiedAccessLogDeliveryS
 	}
 }
 
+type VirtualEdgeNetworkGatewayAllowedAdvertisementState string
+
+// Enum values for VirtualEdgeNetworkGatewayAllowedAdvertisementState
+const (
+	VirtualEdgeNetworkGatewayAllowedAdvertisementStateCreateInProgress VirtualEdgeNetworkGatewayAllowedAdvertisementState = "create-in-progress"
+	VirtualEdgeNetworkGatewayAllowedAdvertisementStateCreateComplete   VirtualEdgeNetworkGatewayAllowedAdvertisementState = "create-complete"
+	VirtualEdgeNetworkGatewayAllowedAdvertisementStateCreateFailed     VirtualEdgeNetworkGatewayAllowedAdvertisementState = "create-failed"
+	VirtualEdgeNetworkGatewayAllowedAdvertisementStateDeleteInProgress VirtualEdgeNetworkGatewayAllowedAdvertisementState = "delete-in-progress"
+	VirtualEdgeNetworkGatewayAllowedAdvertisementStateDeleteComplete   VirtualEdgeNetworkGatewayAllowedAdvertisementState = "delete-complete"
+	VirtualEdgeNetworkGatewayAllowedAdvertisementStateDeleteFailed     VirtualEdgeNetworkGatewayAllowedAdvertisementState = "delete-failed"
+)
+
+// Values returns all known values for
+// VirtualEdgeNetworkGatewayAllowedAdvertisementState. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (VirtualEdgeNetworkGatewayAllowedAdvertisementState) Values() []VirtualEdgeNetworkGatewayAllowedAdvertisementState {
+	return []VirtualEdgeNetworkGatewayAllowedAdvertisementState{
+		"create-in-progress",
+		"create-complete",
+		"create-failed",
+		"delete-in-progress",
+		"delete-complete",
+		"delete-failed",
+	}
+}
+
+type VirtualEdgeNetworkGatewayAllowedAdvertisementType string
+
+// Enum values for VirtualEdgeNetworkGatewayAllowedAdvertisementType
+const (
+	VirtualEdgeNetworkGatewayAllowedAdvertisementTypeInternet         VirtualEdgeNetworkGatewayAllowedAdvertisementType = "internet"
+	VirtualEdgeNetworkGatewayAllowedAdvertisementTypeAwsGlobalNetwork VirtualEdgeNetworkGatewayAllowedAdvertisementType = "aws-global-network"
+)
+
+// Values returns all known values for
+// VirtualEdgeNetworkGatewayAllowedAdvertisementType. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (VirtualEdgeNetworkGatewayAllowedAdvertisementType) Values() []VirtualEdgeNetworkGatewayAllowedAdvertisementType {
+	return []VirtualEdgeNetworkGatewayAllowedAdvertisementType{
+		"internet",
+		"aws-global-network",
+	}
+}
+
+type VirtualEdgeNetworkGatewayRouteAnnouncementTarget string
+
+// Enum values for VirtualEdgeNetworkGatewayRouteAnnouncementTarget
+const (
+	VirtualEdgeNetworkGatewayRouteAnnouncementTargetLocal            VirtualEdgeNetworkGatewayRouteAnnouncementTarget = "local"
+	VirtualEdgeNetworkGatewayRouteAnnouncementTargetAwsGlobalNetwork VirtualEdgeNetworkGatewayRouteAnnouncementTarget = "aws-global-network"
+	VirtualEdgeNetworkGatewayRouteAnnouncementTargetInternet         VirtualEdgeNetworkGatewayRouteAnnouncementTarget = "internet"
+)
+
+// Values returns all known values for
+// VirtualEdgeNetworkGatewayRouteAnnouncementTarget. Note that this can be expanded
+// in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (VirtualEdgeNetworkGatewayRouteAnnouncementTarget) Values() []VirtualEdgeNetworkGatewayRouteAnnouncementTarget {
+	return []VirtualEdgeNetworkGatewayRouteAnnouncementTarget{
+		"local",
+		"aws-global-network",
+		"internet",
+	}
+}
+
+type VirtualEdgeNetworkGatewayRouteBorderScope string
+
+// Enum values for VirtualEdgeNetworkGatewayRouteBorderScope
+const (
+	VirtualEdgeNetworkGatewayRouteBorderScopeRegion      VirtualEdgeNetworkGatewayRouteBorderScope = "region"
+	VirtualEdgeNetworkGatewayRouteBorderScopeContinental VirtualEdgeNetworkGatewayRouteBorderScope = "continental"
+	VirtualEdgeNetworkGatewayRouteBorderScopeGlobal      VirtualEdgeNetworkGatewayRouteBorderScope = "global"
+)
+
+// Values returns all known values for VirtualEdgeNetworkGatewayRouteBorderScope.
+// Note that this can be expanded in the future, and so it is only as up to date as
+// the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (VirtualEdgeNetworkGatewayRouteBorderScope) Values() []VirtualEdgeNetworkGatewayRouteBorderScope {
+	return []VirtualEdgeNetworkGatewayRouteBorderScope{
+		"region",
+		"continental",
+		"global",
+	}
+}
+
+type VirtualEdgeNetworkGatewayRouteFilteredReason string
+
+// Enum values for VirtualEdgeNetworkGatewayRouteFilteredReason
+const (
+	VirtualEdgeNetworkGatewayRouteFilteredReasonRoutePropagationDisabled       VirtualEdgeNetworkGatewayRouteFilteredReason = "route-propagation-disabled"
+	VirtualEdgeNetworkGatewayRouteFilteredReasonPrefixNotAllowed               VirtualEdgeNetworkGatewayRouteFilteredReason = "prefix-not-allowed"
+	VirtualEdgeNetworkGatewayRouteFilteredReasonBogonOrMartian                 VirtualEdgeNetworkGatewayRouteFilteredReason = "bogon-or-martian"
+	VirtualEdgeNetworkGatewayRouteFilteredReasonPrefixLengthExceeded           VirtualEdgeNetworkGatewayRouteFilteredReason = "prefix-length-exceeded"
+	VirtualEdgeNetworkGatewayRouteFilteredReasonPrefixLimitExceeded            VirtualEdgeNetworkGatewayRouteFilteredReason = "prefix-limit-exceeded"
+	VirtualEdgeNetworkGatewayRouteFilteredReasonTransitViolation               VirtualEdgeNetworkGatewayRouteFilteredReason = "transit-violation"
+	VirtualEdgeNetworkGatewayRouteFilteredReasonDampened                       VirtualEdgeNetworkGatewayRouteFilteredReason = "dampened"
+	VirtualEdgeNetworkGatewayRouteFilteredReasonAnotherRoutePreferred          VirtualEdgeNetworkGatewayRouteFilteredReason = "another-route-preferred"
+	VirtualEdgeNetworkGatewayRouteFilteredReasonPrivatePrefixRequiresCommunity VirtualEdgeNetworkGatewayRouteFilteredReason = "private-prefix-requires-community"
+	VirtualEdgeNetworkGatewayRouteFilteredReasonInvalidPrependValue            VirtualEdgeNetworkGatewayRouteFilteredReason = "invalid-prepend-value"
+	VirtualEdgeNetworkGatewayRouteFilteredReasonInvalidScopeCommunityValue     VirtualEdgeNetworkGatewayRouteFilteredReason = "invalid-scope-community-value"
+	VirtualEdgeNetworkGatewayRouteFilteredReasonInternalError                  VirtualEdgeNetworkGatewayRouteFilteredReason = "internal-error"
+)
+
+// Values returns all known values for
+// VirtualEdgeNetworkGatewayRouteFilteredReason. Note that this can be expanded in
+// the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (VirtualEdgeNetworkGatewayRouteFilteredReason) Values() []VirtualEdgeNetworkGatewayRouteFilteredReason {
+	return []VirtualEdgeNetworkGatewayRouteFilteredReason{
+		"route-propagation-disabled",
+		"prefix-not-allowed",
+		"bogon-or-martian",
+		"prefix-length-exceeded",
+		"prefix-limit-exceeded",
+		"transit-violation",
+		"dampened",
+		"another-route-preferred",
+		"private-prefix-requires-community",
+		"invalid-prepend-value",
+		"invalid-scope-community-value",
+		"internal-error",
+	}
+}
+
+type VirtualEdgeNetworkGatewayRouteInternetScope string
+
+// Enum values for VirtualEdgeNetworkGatewayRouteInternetScope
+const (
+	VirtualEdgeNetworkGatewayRouteInternetScopeCity VirtualEdgeNetworkGatewayRouteInternetScope = "city"
+)
+
+// Values returns all known values for
+// VirtualEdgeNetworkGatewayRouteInternetScope. Note that this can be expanded in
+// the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (VirtualEdgeNetworkGatewayRouteInternetScope) Values() []VirtualEdgeNetworkGatewayRouteInternetScope {
+	return []VirtualEdgeNetworkGatewayRouteInternetScope{
+		"city",
+	}
+}
+
+type VirtualEdgeNetworkGatewayRouteOrigin string
+
+// Enum values for VirtualEdgeNetworkGatewayRouteOrigin
+const (
+	VirtualEdgeNetworkGatewayRouteOriginCreateVirtualEdgeNetworkGatewayRoute VirtualEdgeNetworkGatewayRouteOrigin = "create-virtual-edge-network-gateway-route"
+	VirtualEdgeNetworkGatewayRouteOriginRouteServerPeerEndpoint1             VirtualEdgeNetworkGatewayRouteOrigin = "route-server-peer-endpoint-1"
+	VirtualEdgeNetworkGatewayRouteOriginRouteServerPeerEndpoint2             VirtualEdgeNetworkGatewayRouteOrigin = "route-server-peer-endpoint-2"
+)
+
+// Values returns all known values for VirtualEdgeNetworkGatewayRouteOrigin. Note
+// that this can be expanded in the future, and so it is only as up to date as the
+// client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (VirtualEdgeNetworkGatewayRouteOrigin) Values() []VirtualEdgeNetworkGatewayRouteOrigin {
+	return []VirtualEdgeNetworkGatewayRouteOrigin{
+		"create-virtual-edge-network-gateway-route",
+		"route-server-peer-endpoint-1",
+		"route-server-peer-endpoint-2",
+	}
+}
+
+type VirtualEdgeNetworkGatewayRouteReachabilityScope string
+
+// Enum values for VirtualEdgeNetworkGatewayRouteReachabilityScope
+const (
+	VirtualEdgeNetworkGatewayRouteReachabilityScopeInternet         VirtualEdgeNetworkGatewayRouteReachabilityScope = "internet"
+	VirtualEdgeNetworkGatewayRouteReachabilityScopeAwsGlobalNetwork VirtualEdgeNetworkGatewayRouteReachabilityScope = "aws-global-network"
+)
+
+// Values returns all known values for
+// VirtualEdgeNetworkGatewayRouteReachabilityScope. Note that this can be expanded
+// in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (VirtualEdgeNetworkGatewayRouteReachabilityScope) Values() []VirtualEdgeNetworkGatewayRouteReachabilityScope {
+	return []VirtualEdgeNetworkGatewayRouteReachabilityScope{
+		"internet",
+		"aws-global-network",
+	}
+}
+
+type VirtualEdgeNetworkGatewayRouteStatus string
+
+// Enum values for VirtualEdgeNetworkGatewayRouteStatus
+const (
+	VirtualEdgeNetworkGatewayRouteStatusActive   VirtualEdgeNetworkGatewayRouteStatus = "active"
+	VirtualEdgeNetworkGatewayRouteStatusMismatch VirtualEdgeNetworkGatewayRouteStatus = "mismatch"
+)
+
+// Values returns all known values for VirtualEdgeNetworkGatewayRouteStatus. Note
+// that this can be expanded in the future, and so it is only as up to date as the
+// client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (VirtualEdgeNetworkGatewayRouteStatus) Values() []VirtualEdgeNetworkGatewayRouteStatus {
+	return []VirtualEdgeNetworkGatewayRouteStatus{
+		"active",
+		"mismatch",
+	}
+}
+
+type VirtualEdgeNetworkGatewayRouteTableAddressType string
+
+// Enum values for VirtualEdgeNetworkGatewayRouteTableAddressType
+const (
+	VirtualEdgeNetworkGatewayRouteTableAddressTypeIpv4 VirtualEdgeNetworkGatewayRouteTableAddressType = "ipv4"
+	VirtualEdgeNetworkGatewayRouteTableAddressTypeIpv6 VirtualEdgeNetworkGatewayRouteTableAddressType = "ipv6"
+)
+
+// Values returns all known values for
+// VirtualEdgeNetworkGatewayRouteTableAddressType. Note that this can be expanded
+// in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (VirtualEdgeNetworkGatewayRouteTableAddressType) Values() []VirtualEdgeNetworkGatewayRouteTableAddressType {
+	return []VirtualEdgeNetworkGatewayRouteTableAddressType{
+		"ipv4",
+		"ipv6",
+	}
+}
+
+type VirtualEdgeNetworkGatewayRouteTableAssociationState string
+
+// Enum values for VirtualEdgeNetworkGatewayRouteTableAssociationState
+const (
+	VirtualEdgeNetworkGatewayRouteTableAssociationStateCreateInProgress VirtualEdgeNetworkGatewayRouteTableAssociationState = "create-in-progress"
+	VirtualEdgeNetworkGatewayRouteTableAssociationStateCreateComplete   VirtualEdgeNetworkGatewayRouteTableAssociationState = "create-complete"
+	VirtualEdgeNetworkGatewayRouteTableAssociationStateCreateFailed     VirtualEdgeNetworkGatewayRouteTableAssociationState = "create-failed"
+	VirtualEdgeNetworkGatewayRouteTableAssociationStateUpdateInProgress VirtualEdgeNetworkGatewayRouteTableAssociationState = "update-in-progress"
+	VirtualEdgeNetworkGatewayRouteTableAssociationStateUpdateComplete   VirtualEdgeNetworkGatewayRouteTableAssociationState = "update-complete"
+	VirtualEdgeNetworkGatewayRouteTableAssociationStateUpdateFailed     VirtualEdgeNetworkGatewayRouteTableAssociationState = "update-failed"
+	VirtualEdgeNetworkGatewayRouteTableAssociationStateDeleteInProgress VirtualEdgeNetworkGatewayRouteTableAssociationState = "delete-in-progress"
+	VirtualEdgeNetworkGatewayRouteTableAssociationStateDeleteComplete   VirtualEdgeNetworkGatewayRouteTableAssociationState = "delete-complete"
+	VirtualEdgeNetworkGatewayRouteTableAssociationStateDeleteFailed     VirtualEdgeNetworkGatewayRouteTableAssociationState = "delete-failed"
+)
+
+// Values returns all known values for
+// VirtualEdgeNetworkGatewayRouteTableAssociationState. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (VirtualEdgeNetworkGatewayRouteTableAssociationState) Values() []VirtualEdgeNetworkGatewayRouteTableAssociationState {
+	return []VirtualEdgeNetworkGatewayRouteTableAssociationState{
+		"create-in-progress",
+		"create-complete",
+		"create-failed",
+		"update-in-progress",
+		"update-complete",
+		"update-failed",
+		"delete-in-progress",
+		"delete-complete",
+		"delete-failed",
+	}
+}
+
+type VirtualEdgeNetworkGatewayRouteTableState string
+
+// Enum values for VirtualEdgeNetworkGatewayRouteTableState
+const (
+	VirtualEdgeNetworkGatewayRouteTableStateCreateInProgress VirtualEdgeNetworkGatewayRouteTableState = "create-in-progress"
+	VirtualEdgeNetworkGatewayRouteTableStateCreateComplete   VirtualEdgeNetworkGatewayRouteTableState = "create-complete"
+	VirtualEdgeNetworkGatewayRouteTableStateCreateFailed     VirtualEdgeNetworkGatewayRouteTableState = "create-failed"
+	VirtualEdgeNetworkGatewayRouteTableStateUpdateInProgress VirtualEdgeNetworkGatewayRouteTableState = "update-in-progress"
+	VirtualEdgeNetworkGatewayRouteTableStateUpdateComplete   VirtualEdgeNetworkGatewayRouteTableState = "update-complete"
+	VirtualEdgeNetworkGatewayRouteTableStateUpdateFailed     VirtualEdgeNetworkGatewayRouteTableState = "update-failed"
+	VirtualEdgeNetworkGatewayRouteTableStateDeleteInProgress VirtualEdgeNetworkGatewayRouteTableState = "delete-in-progress"
+	VirtualEdgeNetworkGatewayRouteTableStateDeleteComplete   VirtualEdgeNetworkGatewayRouteTableState = "delete-complete"
+	VirtualEdgeNetworkGatewayRouteTableStateDeleteFailed     VirtualEdgeNetworkGatewayRouteTableState = "delete-failed"
+)
+
+// Values returns all known values for VirtualEdgeNetworkGatewayRouteTableState.
+// Note that this can be expanded in the future, and so it is only as up to date as
+// the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (VirtualEdgeNetworkGatewayRouteTableState) Values() []VirtualEdgeNetworkGatewayRouteTableState {
+	return []VirtualEdgeNetworkGatewayRouteTableState{
+		"create-in-progress",
+		"create-complete",
+		"create-failed",
+		"update-in-progress",
+		"update-complete",
+		"update-failed",
+		"delete-in-progress",
+		"delete-complete",
+		"delete-failed",
+	}
+}
+
+type VirtualEdgeNetworkGatewayRouteTargetType string
+
+// Enum values for VirtualEdgeNetworkGatewayRouteTargetType
+const (
+	VirtualEdgeNetworkGatewayRouteTargetTypeBlackhole VirtualEdgeNetworkGatewayRouteTargetType = "blackhole"
+	VirtualEdgeNetworkGatewayRouteTargetTypeInternet  VirtualEdgeNetworkGatewayRouteTargetType = "internet"
+	VirtualEdgeNetworkGatewayRouteTargetTypeSubnet    VirtualEdgeNetworkGatewayRouteTargetType = "subnet"
+)
+
+// Values returns all known values for VirtualEdgeNetworkGatewayRouteTargetType.
+// Note that this can be expanded in the future, and so it is only as up to date as
+// the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (VirtualEdgeNetworkGatewayRouteTargetType) Values() []VirtualEdgeNetworkGatewayRouteTargetType {
+	return []VirtualEdgeNetworkGatewayRouteTargetType{
+		"blackhole",
+		"internet",
+		"subnet",
+	}
+}
+
+type VirtualEdgeNetworkGatewayState string
+
+// Enum values for VirtualEdgeNetworkGatewayState
+const (
+	VirtualEdgeNetworkGatewayStateCreateInProgress VirtualEdgeNetworkGatewayState = "create-in-progress"
+	VirtualEdgeNetworkGatewayStateCreateComplete   VirtualEdgeNetworkGatewayState = "create-complete"
+	VirtualEdgeNetworkGatewayStateCreateFailed     VirtualEdgeNetworkGatewayState = "create-failed"
+	VirtualEdgeNetworkGatewayStateUpdateInProgress VirtualEdgeNetworkGatewayState = "update-in-progress"
+	VirtualEdgeNetworkGatewayStateUpdateComplete   VirtualEdgeNetworkGatewayState = "update-complete"
+	VirtualEdgeNetworkGatewayStateUpdateFailed     VirtualEdgeNetworkGatewayState = "update-failed"
+	VirtualEdgeNetworkGatewayStateDeleteInProgress VirtualEdgeNetworkGatewayState = "delete-in-progress"
+	VirtualEdgeNetworkGatewayStateDeleteComplete   VirtualEdgeNetworkGatewayState = "delete-complete"
+	VirtualEdgeNetworkGatewayStateDeleteFailed     VirtualEdgeNetworkGatewayState = "delete-failed"
+)
+
+// Values returns all known values for VirtualEdgeNetworkGatewayState. Note that
+// this can be expanded in the future, and so it is only as up to date as the
+// client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (VirtualEdgeNetworkGatewayState) Values() []VirtualEdgeNetworkGatewayState {
+	return []VirtualEdgeNetworkGatewayState{
+		"create-in-progress",
+		"create-complete",
+		"create-failed",
+		"update-in-progress",
+		"update-complete",
+		"update-failed",
+		"delete-in-progress",
+		"delete-complete",
+		"delete-failed",
+	}
+}
+
+type VirtualEdgeNetworkRouteServerPeerEndpoint string
+
+// Enum values for VirtualEdgeNetworkRouteServerPeerEndpoint
+const (
+	VirtualEdgeNetworkRouteServerPeerEndpointEndpoint1 VirtualEdgeNetworkRouteServerPeerEndpoint = "endpoint-1"
+	VirtualEdgeNetworkRouteServerPeerEndpointEndpoint2 VirtualEdgeNetworkRouteServerPeerEndpoint = "endpoint-2"
+)
+
+// Values returns all known values for VirtualEdgeNetworkRouteServerPeerEndpoint.
+// Note that this can be expanded in the future, and so it is only as up to date as
+// the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (VirtualEdgeNetworkRouteServerPeerEndpoint) Values() []VirtualEdgeNetworkRouteServerPeerEndpoint {
+	return []VirtualEdgeNetworkRouteServerPeerEndpoint{
+		"endpoint-1",
+		"endpoint-2",
+	}
+}
+
+type VirtualEdgeNetworkRouteServerPeerLivenessDetection string
+
+// Enum values for VirtualEdgeNetworkRouteServerPeerLivenessDetection
+const (
+	VirtualEdgeNetworkRouteServerPeerLivenessDetectionBgpKeepalive VirtualEdgeNetworkRouteServerPeerLivenessDetection = "bgp-keepalive"
+	VirtualEdgeNetworkRouteServerPeerLivenessDetectionBfd          VirtualEdgeNetworkRouteServerPeerLivenessDetection = "bfd"
+)
+
+// Values returns all known values for
+// VirtualEdgeNetworkRouteServerPeerLivenessDetection. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (VirtualEdgeNetworkRouteServerPeerLivenessDetection) Values() []VirtualEdgeNetworkRouteServerPeerLivenessDetection {
+	return []VirtualEdgeNetworkRouteServerPeerLivenessDetection{
+		"bgp-keepalive",
+		"bfd",
+	}
+}
+
+type VirtualEdgeNetworkRouteServerPeerState string
+
+// Enum values for VirtualEdgeNetworkRouteServerPeerState
+const (
+	VirtualEdgeNetworkRouteServerPeerStateCreateInProgress VirtualEdgeNetworkRouteServerPeerState = "create-in-progress"
+	VirtualEdgeNetworkRouteServerPeerStateCreateComplete   VirtualEdgeNetworkRouteServerPeerState = "create-complete"
+	VirtualEdgeNetworkRouteServerPeerStateCreateFailed     VirtualEdgeNetworkRouteServerPeerState = "create-failed"
+	VirtualEdgeNetworkRouteServerPeerStateDeleteInProgress VirtualEdgeNetworkRouteServerPeerState = "delete-in-progress"
+	VirtualEdgeNetworkRouteServerPeerStateDeleteComplete   VirtualEdgeNetworkRouteServerPeerState = "delete-complete"
+	VirtualEdgeNetworkRouteServerPeerStateDeleteFailed     VirtualEdgeNetworkRouteServerPeerState = "delete-failed"
+)
+
+// Values returns all known values for VirtualEdgeNetworkRouteServerPeerState.
+// Note that this can be expanded in the future, and so it is only as up to date as
+// the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (VirtualEdgeNetworkRouteServerPeerState) Values() []VirtualEdgeNetworkRouteServerPeerState {
+	return []VirtualEdgeNetworkRouteServerPeerState{
+		"create-in-progress",
+		"create-complete",
+		"create-failed",
+		"delete-in-progress",
+		"delete-complete",
+		"delete-failed",
+	}
+}
+
 type VirtualizationType string
 
 // Enum values for VirtualizationType
@@ -13922,6 +14821,8 @@ const (
 	VolumeTypeSc1      VolumeType = "sc1"
 	VolumeTypeSt1      VolumeType = "st1"
 	VolumeTypeGp3      VolumeType = "gp3"
+	VolumeTypeGp3a     VolumeType = "gp3a"
+	VolumeTypeIo2a     VolumeType = "io2a"
 )
 
 // Values returns all known values for VolumeType. Note that this can be expanded
@@ -13937,6 +14838,8 @@ func (VolumeType) Values() []VolumeType {
 		"sc1",
 		"st1",
 		"gp3",
+		"gp3a",
+		"io2a",
 	}
 }
 

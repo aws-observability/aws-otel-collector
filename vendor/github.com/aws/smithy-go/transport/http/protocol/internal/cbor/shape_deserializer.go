@@ -372,6 +372,34 @@ func (d *ShapeDeserializer) ReadBlob(s *smithy.Schema, v *[]byte) error {
 	if d.peekMajor() != majorTypeSlice {
 		return fmt.Errorf("expected byte string, got major type %d", d.peekMajor())
 	}
+
+	if d.peekMinor() == minorIndefinite {
+		d.off++
+		b := []byte{}
+		for {
+			if d.eof() {
+				return errUnexpectedEOF
+			}
+			if d.p[d.off] == 0xff {
+				d.off++
+				*v = b
+				return nil
+			}
+			if d.peekMajor() != majorTypeSlice {
+				return fmt.Errorf("expected byte string chunk, got major type %d", d.peekMajor())
+			}
+			clen, err := d.readArg()
+			if err != nil {
+				return err
+			}
+			chunk, err := d.take(clen)
+			if err != nil {
+				return err
+			}
+			b = append(b, chunk...)
+		}
+	}
+
 	slen, err := d.readArg()
 	if err != nil {
 		return err

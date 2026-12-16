@@ -129,6 +129,10 @@ func (p *Protocol) DeserializeResponse(
 		return nil
 	}
 
+	if schema.Output == nil {
+		return nil
+	}
+
 	// NOTE: payload aliases the pooled buffer, so the deserializer must not
 	// retain references into it -- everything it yields to the caller is
 	// copied out today.
