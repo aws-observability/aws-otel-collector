@@ -5,9 +5,10 @@ package servicediscovery
 import (
 	"context"
 	"fmt"
+	"github.com/aws/aws-sdk-go-v2/service/servicediscovery/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/servicediscovery/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Creates a private namespace based on DNS, which is visible only inside a
@@ -69,6 +70,35 @@ type CreatePrivateDnsNamespaceInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CreatePrivateDnsNamespaceInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CreatePrivateDnsNamespaceRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CreatePrivateDnsNamespaceInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CreatorRequestId != nil {
+		s.WriteString(schemas.CreatePrivateDnsNamespaceRequest_CreatorRequestId, *v.CreatorRequestId)
+	}
+	if v.Description != nil {
+		s.WriteString(schemas.CreatePrivateDnsNamespaceRequest_Description, *v.Description)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.CreatePrivateDnsNamespaceRequest_Name, *v.Name)
+	}
+	if v.Properties != nil {
+		s.WriteStruct(schemas.CreatePrivateDnsNamespaceRequest_Properties)
+		v.Properties.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Tags != nil {
+		serializeTagList(s, schemas.CreatePrivateDnsNamespaceRequest_Tags, v.Tags)
+	}
+	if v.Vpc != nil {
+		s.WriteString(schemas.CreatePrivateDnsNamespaceRequest_Vpc, *v.Vpc)
+	}
+}
+
 type CreatePrivateDnsNamespaceOutput struct {
 
 	// A value that you can use to determine whether the request completed
@@ -83,22 +113,35 @@ type CreatePrivateDnsNamespaceOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CreatePrivateDnsNamespaceOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CreatePrivateDnsNamespaceResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CreatePrivateDnsNamespaceOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.OperationId != nil {
+		s.WriteString(schemas.CreatePrivateDnsNamespaceResponse_OperationId, *v.OperationId)
+	}
+}
+func (v *CreatePrivateDnsNamespaceOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CreatePrivateDnsNamespaceResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CreatePrivateDnsNamespaceResponse_OperationId:
+			v.OperationId = new(string)
+			return d.ReadString(schemas.CreatePrivateDnsNamespaceResponse_OperationId, v.OperationId)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationCreatePrivateDnsNamespaceMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	err = stack.Serialize.Add(&awsAwsjson11_serializeOpCreatePrivateDnsNamespace{}, middleware.After)
-	if err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CreatePrivateDnsNamespace, schemas.CreatePrivateDnsNamespaceRequest, schemas.CreatePrivateDnsNamespaceResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Deserialize.Add(&awsAwsjson11_deserializeOpCreatePrivateDnsNamespace{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CreatePrivateDnsNamespace, schemas.CreatePrivateDnsNamespaceRequest, schemas.CreatePrivateDnsNamespaceResponse), output: &CreatePrivateDnsNamespaceOutput{}}, middleware.After); err != nil {
 		return err
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
@@ -108,10 +151,7 @@ func (c *Client) addOperationCreatePrivateDnsNamespaceMiddlewares(stack *middlew
 	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
+	if err = addUserAgentFeatureProtocolRPCV2CBOR(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
@@ -121,9 +161,6 @@ func (c *Client) addOperationCreatePrivateDnsNamespaceMiddlewares(stack *middlew
 		return err
 	}
 	if err = addOpCreatePrivateDnsNamespaceValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware(options.Region, "CreatePrivateDnsNamespace"), middleware.Before); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {

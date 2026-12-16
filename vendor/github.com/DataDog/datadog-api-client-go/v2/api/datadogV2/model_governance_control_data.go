@@ -14,7 +14,7 @@ import (
 type GovernanceControlData struct {
 	// The attributes of a governance control.
 	Attributes GovernanceControlAttributes `json:"attributes"`
-	// The unique identifier of the control.
+	// The detection type that uniquely identifies the control.
 	Id string `json:"id"`
 	// JSON:API resource type for a governance control.
 	Type GovernanceControlResourceType `json:"type"`

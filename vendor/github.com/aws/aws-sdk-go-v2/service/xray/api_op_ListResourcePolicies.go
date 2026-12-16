@@ -5,9 +5,10 @@ package xray
 import (
 	"context"
 	"fmt"
+	"github.com/aws/aws-sdk-go-v2/service/xray/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/xray/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Returns the list of resource policies in the target Amazon Web Services account.
@@ -34,6 +35,18 @@ type ListResourcePoliciesInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ListResourcePoliciesInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ListResourcePoliciesRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ListResourcePoliciesInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.NextToken != nil {
+		s.WriteString(schemas.ListResourcePoliciesRequest_NextToken, *v.NextToken)
+	}
+}
+
 type ListResourcePoliciesOutput struct {
 
 	// Pagination token. Not currently supported.
@@ -48,22 +61,40 @@ type ListResourcePoliciesOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ListResourcePoliciesOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ListResourcePoliciesResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ListResourcePoliciesOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.NextToken != nil {
+		s.WriteString(schemas.ListResourcePoliciesResult_NextToken, *v.NextToken)
+	}
+	if v.ResourcePolicies != nil {
+		serializeResourcePolicyList(s, schemas.ListResourcePoliciesResult_ResourcePolicies, v.ResourcePolicies)
+	}
+}
+func (v *ListResourcePoliciesOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ListResourcePoliciesResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ListResourcePoliciesResult_NextToken:
+			v.NextToken = new(string)
+			return d.ReadString(schemas.ListResourcePoliciesResult_NextToken, v.NextToken)
+		case schemas.ListResourcePoliciesResult_ResourcePolicies:
+			return deserializeResourcePolicyList(d, schemas.ListResourcePoliciesResult_ResourcePolicies, &v.ResourcePolicies)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationListResourcePoliciesMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	err = stack.Serialize.Add(&awsRestjson1_serializeOpListResourcePolicies{}, middleware.After)
-	if err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ListResourcePolicies, schemas.ListResourcePoliciesRequest, schemas.ListResourcePoliciesResult)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Deserialize.Add(&awsRestjson1_deserializeOpListResourcePolicies{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ListResourcePolicies, schemas.ListResourcePoliciesRequest, schemas.ListResourcePoliciesResult), output: &ListResourcePoliciesOutput{}}, middleware.After); err != nil {
 		return err
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
@@ -73,16 +104,7 @@ func (c *Client) addOperationListResourcePoliciesMiddlewares(stack *middleware.S
 	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
 	if err = addCredentialSource(stack, options); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware(options.Region, "ListResourcePolicies"), middleware.Before); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {

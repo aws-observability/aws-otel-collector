@@ -42,8 +42,34 @@ func (o *Origin) Tags() []string {
 	return o.tagsToStringArray()
 }
 
+// TransportTags returns tags after filtering for intake encoders. Tags remains unfiltered.
+// The returned slice must not be modified by the caller.
+func (o *Origin) TransportTags() []string {
+	if o == nil || o.LogSource == nil {
+		return nil
+	}
+	f, _ := o.LogSource.TagFilter()
+	if f == nil {
+		return o.Tags()
+	}
+	return f.Keep(o.tagsToStringArray())
+}
+
 // TagsPayload returns the raw tag payload of the origin.
 func (o *Origin) TagsPayload(processingTags []string) []byte {
+	return o.tagsPayload(nil, processingTags)
+}
+
+// TransportTagsPayload filters ddtags and ddsourcecategory. It never filters ddsource.
+func (o *Origin) TransportTagsPayload(processingTags []string) []byte {
+	if o == nil || o.LogSource == nil {
+		return []byte{}
+	}
+	f, _ := o.LogSource.TagFilter()
+	return o.tagsPayload(f, processingTags)
+}
+
+func (o *Origin) tagsPayload(f sources.TagFilter, processingTags []string) []byte {
 	if o == nil || o.LogSource == nil {
 		return []byte{}
 	}
@@ -55,7 +81,7 @@ func (o *Origin) TagsPayload(processingTags []string) []byte {
 		tagsPayload = append(tagsPayload, []byte("[dd ddsource=\""+source+"\"]")...)
 	}
 	sourceCategory := o.LogSource.Config.SourceCategory
-	if sourceCategory != "" {
+	if sourceCategory != "" && (f == nil || f.RetainsTag("sourcecategory", sourceCategory)) {
 		tagsPayload = append(tagsPayload, []byte("[dd ddsourcecategory=\""+sourceCategory+"\"]")...)
 	}
 
@@ -63,6 +89,9 @@ func (o *Origin) TagsPayload(processingTags []string) []byte {
 	tags = append(tags, o.LogSource.Config.Tags...)
 	tags = append(tags, o.tags...)
 	tags = append(tags, processingTags...)
+	if f != nil {
+		tags = f.Keep(tags)
+	}
 
 	if len(tags) > 0 {
 		tagsPayload = append(tagsPayload, []byte("[dd ddtags=\""+strings.Join(tags, ",")+"\"]")...)
@@ -71,6 +100,36 @@ func (o *Origin) TagsPayload(processingTags []string) []byte {
 		tagsPayload = []byte{}
 	}
 	return tagsPayload
+}
+
+// TagMetadataBytes returns the byte length of comma-joined tag strings produced
+// from the provided tag groups.
+func TagMetadataBytes(tagGroups ...[]string) int {
+	totalBytes := 0
+	tagCount := 0
+	for _, tags := range tagGroups {
+		for _, tag := range tags {
+			totalBytes += len(tag)
+			tagCount++
+		}
+	}
+	if tagCount > 1 {
+		totalBytes += tagCount - 1
+	}
+	return totalBytes
+}
+
+// AppendTagMetadataBytes returns the tag metadata byte length after appending
+// tags to an existing comma-joined tag metadata value.
+func AppendTagMetadataBytes(baseBytes int, tags []string) int {
+	totalBytes := baseBytes
+	for _, tag := range tags {
+		if totalBytes > 0 {
+			totalBytes++
+		}
+		totalBytes += len(tag)
+	}
+	return totalBytes
 }
 
 // TagsToString encodes tags to a single string, in a comma separated format
