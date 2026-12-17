@@ -16,6 +16,8 @@
 package ecs
 
 import (
+	"errors"
+	"fmt"
 	"testing"
 	"time"
 
@@ -23,6 +25,52 @@ import (
 	"github.com/aws/aws-sdk-go-v2/service/ecs/types"
 	"github.com/stretchr/testify/assert"
 )
+
+func TestIsClusterNotYetDeletable(t *testing.T) {
+	tests := []struct {
+		name     string
+		err      error
+		expected bool
+	}{
+		{
+			name:     "tasks still active",
+			err:      &types.ClusterContainsTasksException{},
+			expected: true,
+		},
+		{
+			name:     "container instances still active or draining",
+			err:      &types.ClusterContainsContainerInstancesException{},
+			expected: true,
+		},
+		{
+			name:     "wrapped tasks exception",
+			err:      fmt.Errorf("delete failed: %w", &types.ClusterContainsTasksException{}),
+			expected: true,
+		},
+		{
+			name:     "cluster contains services is not treated as not-yet-deletable",
+			err:      &types.ClusterContainsServicesException{},
+			expected: false,
+		},
+		{
+			name:     "generic error is not not-yet-deletable",
+			err:      errors.New("some api error"),
+			expected: false,
+		},
+		{
+			name:     "nil error",
+			err:      nil,
+			expected: false,
+		},
+	}
+
+	for _, tc := range tests {
+		t.Run(tc.name, func(t *testing.T) {
+			result := isClusterNotYetDeletable(tc.err)
+			assert.Equal(t, tc.expected, result)
+		})
+	}
+}
 
 func TestShouldConsiderCluster(t *testing.T) {
 	tests := []struct {
