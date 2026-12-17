@@ -51,7 +51,7 @@ env:
   DDB_TABLE_NAME: BatchTestCache
   MAX_JOBS: 120
   BATCH_INCLUDED_SERVICES: EKS,ECS,EC2,EKS_ARM64,EKS_FARGATE
-  GO_VERSION: ~1.26.4
+  GO_VERSION: ~1.26.12
 
 
 concurrency:
@@ -906,6 +906,9 @@ jobs:
             && needs.run-collector-testbed.result == 'success'
             && (startsWith(github.ref_name, 'release/v') || github.ref_name == 'main') }}
     needs: [validate-all-tests-pass, run-collector-testbed]
+    permissions:
+      id-token: write # configure-aws-credentials
+      contents: write # repository_dispatch to trigger the perf workflow
     steps:
       - name: Configure AWS Credentials
         uses: aws-actions/configure-aws-credentials@v4
@@ -935,7 +938,7 @@ jobs:
       - name: Trigger performance test
         uses: peter-evans/repository-dispatch@v2
         with:
-          token: "${{ secrets.REPO_WRITE_ACCESS_TOKEN }}"
+          token: "${{ secrets.GITHUB_TOKEN }}"
           event-type: trigger-perf
           client-payload: '{"ref": "${{ github.ref }}", "sha": "${{ github.sha }}"}'
 

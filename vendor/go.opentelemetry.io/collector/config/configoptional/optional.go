@@ -6,13 +6,14 @@ package configoptional // import "go.opentelemetry.io/collector/config/configopt
 //go:generate mdatagen metadata.yaml
 
 import (
+	"encoding"
 	"errors"
 	"fmt"
+	"io"
 	"reflect"
 	"strings"
 
 	"go.opentelemetry.io/collector/confmap"
-	"go.opentelemetry.io/collector/confmap/xconfmap"
 )
 
 type flavor int
@@ -39,9 +40,29 @@ type Optional[T any] struct {
 	flavor flavor
 }
 
+var _ fmt.Formatter = Optional[any]{}
+
+// Format implements [fmt.Formatter]. This is required because the fmt package
+// does not call String, GoString or Format on values reached through the
+// private fields of [Optional], so the value would otherwise be printed by raw
+// reflection, revealing e.g. opaque fields that are normally masked. The value
+// is handed back to fmt as an argument so that its own methods are honored.
+// This method isn't meant to be called directly, and should generally only be
+// called by the fmt package.
+func (o Optional[T]) Format(s fmt.State, verb rune) {
+	switch o.flavor {
+	case someFlavor:
+		fmt.Fprintf(s, "Some("+fmt.FormatString(s, verb)+")", o.value)
+	case defaultFlavor:
+		fmt.Fprintf(s, "Default("+fmt.FormatString(s, verb)+")", o.value)
+	default:
+		_, _ = io.WriteString(s, "None")
+	}
+}
+
 // deref a reflect.Type to its underlying type.
 func deref(t reflect.Type) reflect.Type {
-	for t.Kind() == reflect.Ptr {
+	for t.Kind() == reflect.Pointer {
 		t = t.Elem()
 	}
 	return t
@@ -64,8 +85,7 @@ func assertNoEnabledField[T any]() error {
 	}
 
 	// Check if the struct has a field with the name "enabled".
-	for i := 0; i < t.NumField(); i++ {
-		field := t.Field(i)
+	for field := range t.Fields() {
 		mapstructureTags := strings.SplitN(field.Tag.Get("mapstructure"), ",", 2)
 		if len(mapstructureTags) > 0 && mapstructureTags[0] == "enabled" {
 			return errors.New("configoptional: underlying type cannot have a field with mapstructure tag 'enabled'")
@@ -104,7 +124,7 @@ func None[T any]() Optional[T] {
 	if err := assertNoEnabledField[T](); err != nil {
 		panic(err)
 	}
-	return Optional[T]{}
+	return Optional[T]{flavor: noneFlavor}
 }
 
 // HasValue checks if the Optional has a value.
@@ -161,11 +181,6 @@ var (
 //   - Default[T](val), equivalent to unmarshaling into a field of type T with base value val,
 //     using val without overrides from the configuration if the configuration is nil.
 //
-// (Under the `configoptional.AddEnabledField` feature gate)
-// If the configuration contains an 'enabled' field:
-//   - if enabled is true: the Optional becomes Some after unmarshaling.
-//   - if enabled is false: the Optional becomes None regardless of other configuration values.
-//
 // T must be dereferenceable to a type with struct kind and not have an 'enabled' field.
 // Scalar values are not supported, and will be handled by [UnmarshalScalar] instead.
 // We do not need to check this since the hook for [ScalarUnmarshaler] will be called
@@ -191,7 +206,7 @@ func (o *Optional[T]) Unmarshal(conf *confmap.Conf) error {
 		}
 	}
 
-	if err := conf.Unmarshal(&o.value, xconfmap.WithForceUnmarshaler()); err != nil {
+	if err := conf.Unmarshal(&o.value, confmap.WithForceUnmarshaler()); err != nil {
 		return err
 	}
 
@@ -215,8 +230,10 @@ func (o *Optional[T]) Unmarshal(conf *confmap.Conf) error {
 func (o *Optional[T]) UnmarshalScalar(scalarValue confmap.ScalarValue) error {
 	if scalarValue.GetRaw() == nil {
 		if deref(reflect.TypeOf(o.value)).Kind() == reflect.Struct {
-			// Defer to Unmarshal behavior
-			return confmap.ErrValueNotApplicable
+			if _, ok := any(&o.value).(encoding.TextUnmarshaler); !ok {
+				// Defer to Unmarshal behavior
+				return confmap.ErrValueNotApplicable
+			}
 		}
 		// For scalar types, a nil map represents `null` and clears to None.
 		var zero T
@@ -262,8 +279,10 @@ func (o Optional[T]) Marshal(conf *confmap.Conf) error {
 
 func (o Optional[T]) MarshalScalar(scalarValue confmap.ScalarValue) error {
 	if deref(reflect.TypeOf(o.value)).Kind() == reflect.Struct {
-		// Defer to Marshal behavior
-		return confmap.ErrValueNotApplicable
+		if _, ok := any(o.value).(encoding.TextMarshaler); !ok {
+			// Defer to Marshal behavior
+			return confmap.ErrValueNotApplicable
+		}
 	}
 
 	if o.flavor == noneFlavor || o.flavor == defaultFlavor {

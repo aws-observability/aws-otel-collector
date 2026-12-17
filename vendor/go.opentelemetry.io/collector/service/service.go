@@ -7,6 +7,7 @@ package service // import "go.opentelemetry.io/collector/service"
 
 import (
 	"context"
+	"crypto/fips140"
 	"errors"
 	"fmt"
 	"runtime"
@@ -17,7 +18,6 @@ import (
 	"go.uber.org/zap"
 
 	"go.opentelemetry.io/collector/component"
-	"go.opentelemetry.io/collector/confmap"
 	"go.opentelemetry.io/collector/connector"
 	"go.opentelemetry.io/collector/exporter"
 	"go.opentelemetry.io/collector/extension"
@@ -28,10 +28,12 @@ import (
 	"go.opentelemetry.io/collector/service/extensions"
 	"go.opentelemetry.io/collector/service/internal/builders"
 	"go.opentelemetry.io/collector/service/internal/graph"
+	"go.opentelemetry.io/collector/service/internal/metadata"
 	"go.opentelemetry.io/collector/service/internal/metricviews"
 	"go.opentelemetry.io/collector/service/internal/moduleinfo"
 	"go.opentelemetry.io/collector/service/internal/proctelemetry"
 	"go.opentelemetry.io/collector/service/internal/status"
+	"go.opentelemetry.io/collector/service/pipelines"
 	"go.opentelemetry.io/collector/service/telemetry"
 )
 
@@ -50,13 +52,6 @@ type Settings struct {
 	// representations. It is passed to extensions implementing
 	// extensioncapabilities.ConfigSnapshotWatcher.
 	ConfigSnapshot extensioncapabilities.ConfigSnapshot
-
-	// CollectorConf contains the Collector's current effective configuration.
-	// It is passed to extensions implementing extensioncapabilities.ConfigWatcher
-	// via NotifyConfig.
-	//
-	// Deprecated [v0.155.0]: use ConfigSnapshot instead.
-	CollectorConf *confmap.Conf
 
 	// Receivers configuration to its builder.
 	ReceiversConfigs   map[component.ID]component.Config
@@ -87,14 +82,6 @@ type Settings struct {
 	// AsyncErrorChannel is the channel that is used to report fatal errors.
 	AsyncErrorChannel chan error
 
-	// LoggingOptions provides a way to change behavior of zap logging.
-	//
-	// These options will be appended to any options passed to BuildZapLogger.
-	//
-	// Deprecated [v0.142.0]: use BuildZapLogger instead. This field will be
-	// removed in the future, and options must be injected through BuildZapLogger.
-	LoggingOptions []zap.Option
-
 	// BuildZapLogger holds an optional function for creating a Zap logger from
 	// a zap.Config and options. If this is unspecified, zap.Config.Build will
 	// be used.
@@ -115,15 +102,11 @@ type Service struct {
 	loggerShutdownFunc component.ShutdownFunc
 	meterProvider      telemetry.MeterProvider
 	tracerProvider     telemetry.TracerProvider
+	graphSettings      graph.Settings
 }
 
 // New creates a new Service, its telemetry, and Components.
 func New(ctx context.Context, set Settings, cfg Config) (_ *Service, resultErr error) {
-	configSnapshot := set.ConfigSnapshot
-	if configSnapshot == nil && set.CollectorConf != nil {
-		configSnapshot = extensioncapabilities.NewConfigSnapshot(set.CollectorConf, nil)
-	}
-
 	srv := &Service{
 		buildInfo: set.BuildInfo,
 		host: &graph.Host{
@@ -137,7 +120,7 @@ func New(ctx context.Context, set Settings, cfg Config) (_ *Service, resultErr e
 			BuildInfo:         set.BuildInfo,
 			AsyncErrorChannel: set.AsyncErrorChannel,
 		},
-		configSnapshot: configSnapshot,
+		configSnapshot: set.ConfigSnapshot,
 	}
 
 	if set.TelemetryFactory == nil {
@@ -147,24 +130,18 @@ func New(ctx context.Context, set Settings, cfg Config) (_ *Service, resultErr e
 	// Create the resource first. This ensures all telemetry providers
 	// (logger, meter, tracer) use the same resource with a consistent service.instance.id.
 	telemetrySettings := telemetry.Settings{BuildInfo: set.BuildInfo}
-	resource, err := set.TelemetryFactory.CreateResource(ctx, telemetrySettings, cfg.Telemetry)
+	resource, schemaURL, err := set.TelemetryFactory.CreateResource(ctx, telemetrySettings, cfg.Telemetry)
 	if err != nil {
 		return nil, fmt.Errorf("failed to create resource: %w", err)
 	}
 	telemetrySettings.Resource = &resource
+	telemetrySettings.SchemaURL = schemaURL
 
 	// Create a function for telemetry providers to build the Zap logger.
 	// This injects any LoggingOptions specified in the Settings.
 	buildZapLogger := set.BuildZapLogger
 	if buildZapLogger == nil {
 		buildZapLogger = zap.Config.Build
-	}
-	if len(set.LoggingOptions) > 0 {
-		origBuildZapLogger := buildZapLogger
-		buildZapLogger = func(cfg zap.Config, opts ...zap.Option) (*zap.Logger, error) {
-			opts = append(opts, set.LoggingOptions...)
-			return origBuildZapLogger(cfg, opts...)
-		}
 	}
 
 	loggerSettings := telemetry.LoggerSettings{
@@ -215,10 +192,11 @@ func New(ctx context.Context, set Settings, cfg Config) (_ *Service, resultErr e
 	srv.tracerProvider = tracerProvider
 
 	srv.telemetrySettings = component.TelemetrySettings{
-		Logger:         logger,
-		MeterProvider:  meterProvider,
-		TracerProvider: tracerProvider,
-		Resource:       resource,
+		Logger:            logger,
+		MeterProvider:     meterProvider,
+		TracerProvider:    tracerProvider,
+		Resource:          resource,
+		ResourceSchemaURL: schemaURL,
 	}
 	srv.host.Reporter = status.NewReporter(srv.host.NotifyComponentStatusChange, func(err error) {
 		if errors.Is(err, status.ErrStatusNotReady) {
@@ -256,6 +234,7 @@ func (srv *Service) Start(ctx context.Context) error {
 	srv.telemetrySettings.Logger.Info("Starting "+srv.buildInfo.Command+"...",
 		zap.String("Version", srv.buildInfo.Version),
 		zap.Int("NumCPU", runtime.NumCPU()),
+		zap.Bool("FIPS140", fips140.Enabled()),
 	)
 
 	if err := srv.host.ServiceExtensions.Start(ctx, srv.host); err != nil {
@@ -278,6 +257,47 @@ func (srv *Service) Start(ctx context.Context) error {
 
 	srv.telemetrySettings.Logger.Info("Everything is ready. Begin running and processing data.")
 	return nil
+}
+
+// ReceiverPartialReloadEnabled reports whether receiver partial reload is
+// active. It requires both the master partial reload gate
+// (service.partialReload, Alpha) and the receiver phase gate
+// (service.partialReloadReceivers, Beta) to be enabled.
+func ReceiverPartialReloadEnabled() bool {
+	return metadata.ServicePartialReloadFeatureGate.IsEnabled() &&
+		metadata.ServicePartialReloadReceiversFeatureGate.IsEnabled()
+}
+
+// ProcessorPartialReloadEnabled reports whether processor partial reload is
+// active: both service.partialReload and service.partialReloadProcessors must
+// be enabled.
+func ProcessorPartialReloadEnabled() bool {
+	return metadata.ServicePartialReloadFeatureGate.IsEnabled() &&
+		metadata.ServicePartialReloadProcessorsFeatureGate.IsEnabled()
+}
+
+// Update partially reloads receivers and processors in one pass, restarting
+// only the affected components. It returns false without making changes if a
+// full reload is required.
+func (srv *Service) Update(ctx context.Context,
+	changedReceivers map[component.ID]bool,
+	newReceiverConfigs map[component.ID]component.Config,
+	receiverFactories map[component.Type]receiver.Factory,
+	changedProcessors map[component.ID]bool,
+	newProcessorConfigs map[component.ID]component.Config,
+	processorFactories map[component.Type]processor.Factory,
+	pipelineConfigs pipelines.Config,
+) (bool, error) {
+	srv.telemetrySettings.Logger.Info("Performing partial reload")
+	srv.graphSettings.PipelineConfigs = pipelineConfigs
+	return srv.host.Pipelines.Update(ctx, srv.graphSettings, graph.UpdateRequest{
+		ChangedReceivers:   changedReceivers,
+		NewReceiverCfgs:    newReceiverConfigs,
+		ReceiverFactories:  receiverFactories,
+		ChangedProcessors:  changedProcessors,
+		NewProcessorCfgs:   newProcessorConfigs,
+		ProcessorFactories: processorFactories,
+	}, srv.host)
 }
 
 // Shutdown the service. Shutdown will do the following steps in order:
@@ -337,8 +357,7 @@ func (srv *Service) initExtensions(ctx context.Context, cfg extensions.Config) e
 
 // Creates the pipeline graph.
 func (srv *Service) initGraph(ctx context.Context, cfg Config) error {
-	var err error
-	if srv.host.Pipelines, err = graph.Build(ctx, graph.Settings{
+	srv.graphSettings = graph.Settings{
 		Telemetry:        srv.telemetrySettings,
 		BuildInfo:        srv.buildInfo,
 		ReceiverBuilder:  srv.host.Receivers,
@@ -347,7 +366,9 @@ func (srv *Service) initGraph(ctx context.Context, cfg Config) error {
 		ConnectorBuilder: srv.host.Connectors,
 		PipelineConfigs:  cfg.Pipelines,
 		ReportStatus:     srv.host.Reporter.ReportStatus,
-	}); err != nil {
+	}
+	var err error
+	if srv.host.Pipelines, err = graph.Build(ctx, srv.graphSettings); err != nil {
 		return fmt.Errorf("failed to build pipelines: %w", err)
 	}
 	return nil

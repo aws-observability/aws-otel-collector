@@ -5,6 +5,7 @@ package fileexporter // import "github.com/open-telemetry/opentelemetry-collecto
 
 import (
 	"context"
+	"errors"
 	"io"
 	"os"
 	"time"
@@ -40,6 +41,9 @@ const (
 	defaultMaxOpenFiles = 100
 
 	defaultResourceAttribute = "fileexporter.path_segment"
+
+	// Permissions used when creating new export files.
+	defaultFilePermissions = 0o644
 )
 
 type FileExporter interface {
@@ -58,7 +62,8 @@ func NewFactory() exporter.Factory {
 		xexporter.WithTraces(createTracesExporter, metadata.TracesStability),
 		xexporter.WithMetrics(createMetricsExporter, metadata.MetricsStability),
 		xexporter.WithLogs(createLogsExporter, metadata.LogsStability),
-		xexporter.WithProfiles(createProfilesExporter, metadata.ProfilesStability))
+		xexporter.WithProfiles(createProfilesExporter, metadata.ProfilesStability),
+	)
 }
 
 func createDefaultConfig() component.Config {
@@ -157,7 +162,8 @@ func getOrCreateFileExporter(cfg component.Config, logger *zap.Logger) FileExpor
 func newFileExporter(conf *Config, logger *zap.Logger) FileExporter {
 	if conf.GroupBy == nil || !conf.GroupBy.Enabled {
 		return &fileExporter{
-			conf: conf,
+			conf:   conf,
+			logger: logger,
 		}
 	}
 
@@ -167,18 +173,19 @@ func newFileExporter(conf *Config, logger *zap.Logger) FileExporter {
 	}
 }
 
-func newFileWriter(path string, shouldAppend bool, rotation *Rotation, flushInterval time.Duration, export exportFunc, compression string, compressionLevel int) (*fileWriter, error) {
+func newFileWriter(path string, shouldAppend bool, rotation *Rotation, flushInterval time.Duration, export exportFunc, compression string, compressionLevel int, logger *zap.Logger) (*fileWriter, error) {
 	var baseWriter io.WriteCloser
 	var wc io.WriteCloser
 
 	if rotation == nil {
-		fileFlags := os.O_RDWR | os.O_CREATE
-		if shouldAppend {
-			fileFlags |= os.O_APPEND
-		} else {
-			fileFlags |= os.O_TRUNC
+		if !shouldAppend {
+			if err := truncateRegularFile(path); err != nil {
+				return nil, err
+			}
 		}
-		f, err := os.OpenFile(path, fileFlags, 0o644)
+		// Always append so a writer that still holds the file open never
+		// overwrites data written by another writer.
+		f, err := os.OpenFile(path, os.O_RDWR|os.O_CREATE|os.O_APPEND, defaultFilePermissions)
 		if err != nil {
 			return nil, err
 		}
@@ -190,6 +197,7 @@ func newFileWriter(path string, shouldAppend bool, rotation *Rotation, flushInte
 			MaxAge:      rotation.MaxDays,
 			MaxBackups:  rotation.MaxBackups,
 			LocalTime:   rotation.LocalTime,
+			FileMode:    defaultFilePermissions,
 			Compression: "none", // ensure compression is handled by the collector
 		}
 	}
@@ -211,9 +219,29 @@ func newFileWriter(path string, shouldAppend bool, rotation *Rotation, flushInte
 	return &fileWriter{
 		path:          path,
 		file:          wc,
+		logger:        logger,
 		exporter:      export,
 		flushInterval: flushInterval,
 	}, nil
+}
+
+// truncateRegularFile empties path if it is an existing regular file.
+// It is done separately from opening the file because on Windows,
+// O_TRUNC|O_APPEND opens the file with write access that does not force
+// writes to the end. Other files, such as /dev/stdout or a FIFO, are left
+// alone, as O_TRUNC would ignore them.
+func truncateRegularFile(path string) error {
+	info, err := os.Stat(path)
+	if errors.Is(err, os.ErrNotExist) {
+		return nil
+	}
+	if err != nil {
+		return err
+	}
+	if !info.Mode().IsRegular() {
+		return nil
+	}
+	return os.Truncate(path, 0)
 }
 
 // This is the map of already created File exporters for particular configurations.

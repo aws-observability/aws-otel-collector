@@ -86,7 +86,8 @@ func (rs *retrySender) Send(ctx context.Context, req request.Request) error {
 	for {
 		span.AddEvent(
 			"Sending request.",
-			trace.WithAttributes(attribute.Int64("retry_num", retryNum)))
+			trace.WithAttributes(attribute.Int64("retry_num", retryNum)),
+		)
 
 		err := rs.next.Send(ctx, req)
 		if err == nil {
@@ -109,7 +110,9 @@ func (rs *retrySender) Send(ctx context.Context, req request.Request) error {
 
 		throttleErr := throttleRetry{}
 		if errors.As(err, &throttleErr) {
-			backoffDelay = max(backoffDelay, throttleErr.delay)
+			// The delay is chosen by the backend, so keep it within the configured
+			// upper bound on backoff rather than sleeping for whatever it asks.
+			backoffDelay = max(backoffDelay, min(throttleErr.delay, rs.cfg.MaxInterval))
 		}
 
 		nextRetryTime := time.Now().Add(backoffDelay)
@@ -129,7 +132,9 @@ func (rs *retrySender) Send(ctx context.Context, req request.Request) error {
 			"Exporting failed. Will retry the request after interval.",
 			trace.WithAttributes(
 				attribute.String("interval", backoffDelayStr),
-				attribute.String("error", err.Error())))
+				attribute.String("error", err.Error()),
+			),
+		)
 		rs.logger.Info(
 			"Exporting failed. Will retry the request after interval.",
 			zap.Error(err),

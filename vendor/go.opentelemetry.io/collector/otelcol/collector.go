@@ -119,6 +119,10 @@ type Collector struct {
 	asyncErrorChannel          chan error
 	bc                         *bufferedCore
 	updateConfigProviderLogger func(core zapcore.Core)
+
+	// currentFingerprint holds a fingerprint of the last successfully applied
+	// configuration, derived from the raw (pre-decode) configuration map.
+	currentFingerprint *configFingerprint
 }
 
 // NewCollector creates and returns a new instance of Collector.
@@ -184,13 +188,24 @@ func (col *Collector) setupConfigurationComponents(ctx context.Context) error {
 		return fmt.Errorf("failed to initialize factories: %w", err)
 	}
 
-	cfg, err := col.configProvider.Get(ctx, factories)
+	cfg, rawConf, err := col.configProvider.getWithConf(ctx, factories)
 	if err != nil {
 		return fmt.Errorf("failed to get config: %w", err)
 	}
 
 	if err = confmap.Validate(cfg); err != nil {
 		return fmt.Errorf("invalid configuration: %w", err)
+	}
+
+	// Fingerprint the configuration to compare configuration changes. This
+	// must happen here before any component can mutate the configuration.
+	var fingerprint *configFingerprint
+	if partialReloadEnabled() {
+		fp, fpErr := fingerprintForPartialReload(rawConf, cfg)
+		if fpErr != nil {
+			return fpErr
+		}
+		fingerprint = &fp
 	}
 
 	conf := confmap.New()
@@ -217,7 +232,6 @@ func (col *Collector) setupConfigurationComponents(ctx context.Context) error {
 	col.service, err = service.New(ctx, service.Settings{
 		BuildInfo:      col.set.BuildInfo,
 		ConfigSnapshot: extensioncapabilities.NewConfigSnapshot(conf, unexpandedConf),
-		CollectorConf:  conf,
 
 		ReceiversConfigs:    cfg.Receivers,
 		ReceiversFactories:  factories.Receivers,
@@ -264,12 +278,35 @@ func (col *Collector) setupConfigurationComponents(ctx context.Context) error {
 	if err = col.service.Start(ctx); err != nil {
 		return multierr.Combine(err, col.service.Shutdown(ctx))
 	}
+	if partialReloadEnabled() {
+		col.currentFingerprint = fingerprint
+	}
 	col.setCollectorState(StateRunning)
 
 	return nil
 }
 
 func (col *Collector) reloadConfiguration(ctx context.Context) error {
+	if partialReloadEnabled() && col.currentFingerprint != nil {
+		reloaded, err := col.tryPartialReload(ctx)
+		if reloaded && err == nil {
+			// Partial reload succeeded; the service keeps running.
+			return nil
+		}
+		if reloaded {
+			// Partial reload was attempted but failed mid-way. The graph may
+			// be in a partially modified state (some receivers shut down,
+			// nodes removed, new nodes without components), so it cannot be
+			// resumed or repaired incrementally. Fall back to a full reload
+			// below, which discards the existing service and graph entirely
+			// and rebuilds from scratch, consistent with how a non-receiver
+			// config change is handled.
+			col.service.Logger().Warn("Partial reload failed, falling back to full reload", zap.Error(err))
+		}
+		// Otherwise the change is not eligible for a partial reload; fall through to
+		// a full reload.
+	}
+
 	col.service.Logger().Warn("Config updated, restart service")
 	col.setCollectorState(StateClosing)
 
@@ -282,6 +319,62 @@ func (col *Collector) reloadConfiguration(ctx context.Context) error {
 	}
 
 	return nil
+}
+
+// partialReloadEnabled reports whether any partial reload phase is enabled.
+func partialReloadEnabled() bool {
+	return service.ReceiverPartialReloadEnabled() || service.ProcessorPartialReloadEnabled()
+}
+
+// tryPartialReload reloads only what changed when the change is limited to
+// receivers and processors. It returns false if a full reload is needed, and
+// true if a partial reload was attempted, with an error if it failed.
+func (col *Collector) tryPartialReload(ctx context.Context) (bool, error) {
+	factories, err := col.set.Factories()
+	if err != nil {
+		return false, err
+	}
+
+	newCfg, rawConf, err := col.configProvider.getWithConf(ctx, factories)
+	if err != nil {
+		return false, err
+	}
+
+	if validateErr := confmap.Validate(newCfg); validateErr != nil {
+		return false, validateErr
+	}
+
+	newFingerprint, err := fingerprintForPartialReload(rawConf, newCfg)
+	if err != nil {
+		return false, err
+	}
+	oldFingerprint := *col.currentFingerprint
+
+	if !partialReloadSupported(oldFingerprint, newFingerprint, isConnectorID(newCfg.Connectors),
+		service.ReceiverPartialReloadEnabled(), service.ProcessorPartialReloadEnabled()) {
+		return false, nil
+	}
+
+	col.service.Logger().Info("Config updated, performing partial reload")
+	applied, err := col.service.Update(ctx,
+		changedReceivers(oldFingerprint, newFingerprint),
+		newCfg.Receivers,
+		factories.Receivers,
+		changedProcessors(oldFingerprint, newFingerprint),
+		newCfg.Processors,
+		factories.Processors,
+		newCfg.Service.Pipelines,
+	)
+	if err != nil {
+		return true, fmt.Errorf("partial reload failed: %w", err)
+	}
+	if !applied {
+		// No change was made.
+		return false, nil
+	}
+
+	col.currentFingerprint = &newFingerprint
+	return true, nil
 }
 
 func (col *Collector) DryRun(ctx context.Context) error {

@@ -11,7 +11,7 @@ import (
 	"strings"
 
 	"github.com/spf13/cobra"
-	"go.yaml.in/yaml/v3"
+	"go.yaml.in/yaml/v4"
 
 	"go.opentelemetry.io/collector/confmap"
 	"go.opentelemetry.io/collector/confmap/xconfmap"
@@ -35,9 +35,7 @@ func newConfigPrintSubCommand(set CollectorSettings, flagSet *flag.FlagSet) *cob
 The output prints in YAML by default. To print JSON use --format=json,
 however this is considered unstable.
 
-Validation is enabled by default, as a safety measure.
-
-All modes are experimental, requiring the otelcol.printInitialConfig feature gate.`,
+Validation is enabled by default, as a safety measure.`,
 		Args: cobra.ExactArgs(0),
 		RunE: func(cmd *cobra.Command, _ []string) error {
 			pc := printContext{

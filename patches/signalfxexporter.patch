@@ -1,8 +1,8 @@
 diff --git a/vendor/github.com/open-telemetry/opentelemetry-collector-contrib/exporter/signalfxexporter/config.go b/vendor/github.com/open-telemetry/opentelemetry-collector-contrib/exporter/signalfxexporter/config.go
-index 45be5c586..07406d341 100644
+index aa12ff5c9..1f960b697 100644
 --- a/vendor/github.com/open-telemetry/opentelemetry-collector-contrib/exporter/signalfxexporter/config.go
 +++ b/vendor/github.com/open-telemetry/opentelemetry-collector-contrib/exporter/signalfxexporter/config.go
-@@ -148,10 +148,6 @@ type Config struct {
+@@ -144,10 +144,6 @@ type Config struct {
  	// Whether to drop histogram bucket metrics dispatched to Splunk Observability.
  	// Default value is set to false.
  	DropHistogramBuckets bool `mapstructure:"drop_histogram_buckets"`
@@ -216,10 +216,10 @@ index 0c097c9ec..34273174f 100644
 -	return s.getReader(body)
 -}
 diff --git a/vendor/github.com/open-telemetry/opentelemetry-collector-contrib/exporter/signalfxexporter/exporter.go b/vendor/github.com/open-telemetry/opentelemetry-collector-contrib/exporter/signalfxexporter/exporter.go
-index 90f38a3a4..03cf7fa4b 100644
+index d3f4b3938..2a6c843cf 100644
 --- a/vendor/github.com/open-telemetry/opentelemetry-collector-contrib/exporter/signalfxexporter/exporter.go
 +++ b/vendor/github.com/open-telemetry/opentelemetry-collector-contrib/exporter/signalfxexporter/exporter.go
-@@ -85,7 +85,6 @@ func newSignalFxExporter(
+@@ -108,7 +108,6 @@ func newSignalFxExporter(
  		config.IncludeMetrics,
  		config.NonAlphanumericDimensionChars,
  		config.DropHistogramBuckets,
@@ -227,9 +227,9 @@ index 90f38a3a4..03cf7fa4b 100644
  	)
  	if err != nil {
  		return nil, fmt.Errorf("failed to create metric converter: %w", err)
-@@ -126,7 +125,6 @@ func (se *signalfxExporter) start(ctx context.Context, host component.Host) (err
+@@ -149,7 +148,6 @@ func (se *signalfxExporter) start(ctx context.Context, host component.Host) (err
  		logger:                 se.logger,
- 		accessTokenPassthrough: se.config.AccessTokenPassthrough,
+ 		accessTokenPassthrough: se.config.AccessTokenPassthroughConfig.AccessTokenPassthrough,
  		converter:              se.converter,
 -		sendOTLPHistograms:     se.config.SendOTLPHistograms,
  	}
@@ -384,7 +384,7 @@ index ab4151cdf..000000000
 -	return dest, metricCount
 -}
 diff --git a/vendor/github.com/open-telemetry/opentelemetry-collector-contrib/exporter/signalfxexporter/internal/translation/converter.go b/vendor/github.com/open-telemetry/opentelemetry-collector-contrib/exporter/signalfxexporter/internal/translation/converter.go
-index 6dbfcaed6..85759ff36 100644
+index 255f7f56e..e683189b8 100644
 --- a/vendor/github.com/open-telemetry/opentelemetry-collector-contrib/exporter/signalfxexporter/internal/translation/converter.go
 +++ b/vendor/github.com/open-telemetry/opentelemetry-collector-contrib/exporter/signalfxexporter/internal/translation/converter.go
 @@ -35,7 +35,6 @@ type MetricsConverter struct {
@@ -431,7 +431,7 @@ index 6dbfcaed6..85759ff36 100644
  			}
  
 diff --git a/vendor/github.com/open-telemetry/opentelemetry-collector-contrib/pkg/translator/signalfx/from_metrics.go b/vendor/github.com/open-telemetry/opentelemetry-collector-contrib/pkg/translator/signalfx/from_metrics.go
-index 664fa2dc7..16e50aeef 100644
+index 4cca17d02..9a9c58375 100644
 --- a/vendor/github.com/open-telemetry/opentelemetry-collector-contrib/pkg/translator/signalfx/from_metrics.go
 +++ b/vendor/github.com/open-telemetry/opentelemetry-collector-contrib/pkg/translator/signalfx/from_metrics.go
 @@ -36,7 +36,7 @@ const (

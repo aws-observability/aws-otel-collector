@@ -27,7 +27,7 @@ type Attributes struct {
 func newAttributes(attrs ...attribute.KeyValue) Attributes {
 	h := fnv.New64a()
 	for _, kv := range attrs {
-		h.Write([]byte("(" + string(kv.Key) + "|" + kv.Value.AsString() + ")"))
+		_, _ = h.Write([]byte("(" + string(kv.Key) + "|" + kv.Value.AsString() + ")"))
 	}
 	return Attributes{
 		set: attribute.NewSet(attrs...),
@@ -35,7 +35,7 @@ func newAttributes(attrs ...attribute.KeyValue) Attributes {
 		// The graph identifies nodes by an int64 ID, but fnv gives us a uint64.
 		// It is safe to cast because the meaning of the number is irrelevant.
 		// We only care that each node has a unique 64 bit ID, which is unaltered by this cast.
-		id: int64(h.Sum64()), // #nosec G115
+		id: int64(h.Sum64()),
 	}
 }
 

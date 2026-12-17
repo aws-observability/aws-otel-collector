@@ -7,7 +7,6 @@ import (
 	"fmt"
 	"github.com/aws/aws-sdk-go-v2/service/ec2/types"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Describes one or more of your secondary interfaces.
@@ -34,46 +33,55 @@ type DescribeSecondaryInterfacesInput struct {
 	// UnauthorizedOperation .
 	DryRun *bool
 
-	// The filters.
+	// The filters. The following are the possible values:
 	//
-	//   - attachment.attachment-id - The ID of the secondary interface attachment.
+	//   - attachment.attachment-id – The ID of the secondary interface attachment.
 	//
-	//   - attachment.instance-id - The ID of the instance to which the secondary
-	//   interface is attached.
-	//
-	//   - attachment.instance-owner-id - The ID of the Amazon Web Services account
-	//   that owns the instance to which the secondary interface is attached.
-	//
-	//   - attachment.status - The attachment status ( attaching | attached | detaching
-	//   | detached ).
-	//
-	//   - private-ipv4-addresses.private-ip-address - The private IPv4 address
-	//   associated with the secondary interface.
-	//
-	//   - owner-id - The ID of the Amazon Web Services account that owns the secondary
+	//   - attachment.ena-queue-count – The number of ENA queues for the secondary
 	//   interface.
 	//
-	//   - secondary-interface-arn - The ARN of the secondary interface.
+	//   - attachment.instance-id – The ID of the instance to which the secondary
+	//   interface is attached.
 	//
-	//   - secondary-interface-id - The ID of the secondary interface.
+	//   - attachment.instance-owner-id – The ID of the Amazon Web Services account
+	//   that owns the instance to which the secondary interface is attached.
 	//
-	//   - secondary-interface-type - The type of secondary interface ( secondary ).
+	//   - attachment.status – The attachment status ( attaching | attached | detaching
+	//   | detached ).
 	//
-	//   - secondary-network-id - The ID of the secondary network.
+	//   - ipv6-addresses.ipv6-address – An IPv6 address associated with the secondary
+	//   interface.
 	//
-	//   - secondary-network-type - The type of the secondary network ( rdma ).
+	//   - private-ipv4-addresses.private-ip-address – The private IPv4 address
+	//   associated with the secondary interface.
 	//
-	//   - secondary-subnet-id - The ID of the secondary subnet.
+	//   - owner-id – The ID of the Amazon Web Services account that owns the secondary
+	//   interface.
 	//
-	//   - status - The status of the secondary interface ( available | in-use ).
+	//   - secondary-interface-arn – The ARN of the secondary interface.
+	//
+	//   - secondary-interface-id – The ID of the secondary interface.
+	//
+	//   - secondary-interface-type – The type of secondary interface ( secondary ).
+	//
+	//   - secondary-network-id – The ID of the secondary network.
+	//
+	//   - secondary-network-type – The type of the secondary network ( rdma |
+	//   virtual-edge ).
+	//
+	//   - secondary-subnet-id – The ID of the secondary subnet.
+	//
+	//   - status – The status of the secondary interface ( available | in-use ).
 	//
 	//   - tag : - The key/value combination of a tag assigned to the resource. Use the
 	//   tag key in the filter name and the tag value as the filter value. For example,
 	//   to find all resources that have a tag with the key Owner and the value TeamA ,
 	//   specify tag:Owner for the filter name and TeamA for the filter value.
 	//
-	//   - tag-key - The key of a tag assigned to the resource. Use this filter to find
+	//   - tag-key – The key of a tag assigned to the resource. Use this filter to find
 	//   all resources assigned a tag with a specific key, regardless of the tag value.
+	//
+	//   - vlan-mode – The VLAN mode of the secondary interface ( access ).
 	Filters []types.Filter
 
 	// The maximum number of results to return with a single call. To retrieve the
@@ -114,31 +122,16 @@ func (c *Client) addOperationDescribeSecondaryInterfacesMiddlewares(stack *middl
 		return err
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware(options.Region, "DescribeSecondaryInterfaces"), middleware.Before); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {

@@ -1,5 +1,275 @@
 # CHANGELOG
 
+## 2.67.0/2026-10-13
+
+### Added
+* Clarify JavaScript source map listing and pagination [#4733](https://github.com/DataDog/datadog-api-client-go/pull/4733)
+* Document public Deployment Gate and rule evaluation endpoints [#4732](https://github.com/DataDog/datadog-api-client-go/pull/4732)
+* Add Heatgrid dashboard widget support [#4729](https://github.com/DataDog/datadog-api-client-go/pull/4729)
+* Mark Bits Investigation endpoints as stable [#4728](https://github.com/DataDog/datadog-api-client-go/pull/4728)
+* Add endpoint to override the severity of security findings [#4725](https://github.com/DataDog/datadog-api-client-go/pull/4725)
+* Include the matched shard in the SPA v2 response [#4724](https://github.com/DataDog/datadog-api-client-go/pull/4724)
+* Add reroute_to_team action to On-Call team routing rules [#4723](https://github.com/DataDog/datadog-api-client-go/pull/4723)
+* Add aggregate event-time configuration to Observability Pipelines [#4715](https://github.com/DataDog/datadog-api-client-go/pull/4715)
+* Publish Cloud Cost Management cloud account listing [#4714](https://github.com/DataDog/datadog-api-client-go/pull/4714)
+* Add AI Impact user activity endpoint [#4703](https://github.com/DataDog/datadog-api-client-go/pull/4703)
+* Promote Mark a deployment as failed by version endpoint to GA [#4702](https://github.com/DataDog/datadog-api-client-go/pull/4702)
+* Rename Patch a deployment event to Mark a deployment as failed by ID [#4701](https://github.com/DataDog/datadog-api-client-go/pull/4701)
+* Document Supply Chain Firewall reports API [#4700](https://github.com/DataDog/datadog-api-client-go/pull/4700)
+* Add compatibleVersion to security monitoring rule responses [#4697](https://github.com/DataDog/datadog-api-client-go/pull/4697)
+* Add CI job logs intake API [#4695](https://github.com/DataDog/datadog-api-client-go/pull/4695)
+* Add Archive Search endpoints to the public API [#4692](https://github.com/DataDog/datadog-api-client-go/pull/4692)
+* Add SPA recommendations v2 endpoint [#4691](https://github.com/DataDog/datadog-api-client-go/pull/4691)
+* Add dashboard experience type to API responses [#4690](https://github.com/DataDog/datadog-api-client-go/pull/4690)
+* Extend Cloud Auth Config endpoints to support new GitHub provider [#4689](https://github.com/DataDog/datadog-api-client-go/pull/4689)
+* Add case_stream to dashboard list stream sources [#4683](https://github.com/DataDog/datadog-api-client-go/pull/4683)
+* Add metrics enrichment table processor to Observability Pipelines [#4682](https://github.com/DataDog/datadog-api-client-go/pull/4682)
+* Add bits_ai_auto_investigate to synthetics test options [#4679](https://github.com/DataDog/datadog-api-client-go/pull/4679)
+* Document `source` field in DataDeletionResponseItemAttributes [#4677](https://github.com/DataDog/datadog-api-client-go/pull/4677)
+* Document Flink as a Confluent Cloud resource type [#4672](https://github.com/DataDog/datadog-api-client-go/pull/4672)
+* Document recently updated entities endpoint and entity_type parameter [#4671](https://github.com/DataDog/datadog-api-client-go/pull/4671)
+* Publish stable Experiments v2 APIs [#4668](https://github.com/DataDog/datadog-api-client-go/pull/4668)
+* Document leak information on personal and service access tokens [#4665](https://github.com/DataDog/datadog-api-client-go/pull/4665)
+* Increase Reference Tables Upsert/DeleteRows payload limit to 1 MiB [#4655](https://github.com/DataDog/datadog-api-client-go/pull/4655)
+* add recipient_email and servicenow to team notification rule [#4652](https://github.com/DataDog/datadog-api-client-go/pull/4652)
+* Document the meta object returned by Reference Tables Get rows by id [#4634](https://github.com/DataDog/datadog-api-client-go/pull/4634)
+* Add support for general investigations to Bits Investigations trigger API [#4624](https://github.com/DataDog/datadog-api-client-go/pull/4624)
+* Document managed prompt message placeholders [#4598](https://github.com/DataDog/datadog-api-client-go/pull/4598)
+
+### Changed
+* Document AI Impact user activity endpoint under DORA Metrics [#4727](https://github.com/DataDog/datadog-api-client-go/pull/4727)
+* Document dashboard quality scores in usage APIs [#4712](https://github.com/DataDog/datadog-api-client-go/pull/4712)
+* Update signalsDetected description to reflect risk-contributing signals [#4618](https://github.com/DataDog/datadog-api-client-go/pull/4618)
+
+### Fixed
+* Allow null default_value in governance control parameter definitions [#4726](https://github.com/DataDog/datadog-api-client-go/pull/4726)
+* Remove bearer token auth from the CreateEvent intake endpoint [#4722](https://github.com/DataDog/datadog-api-client-go/pull/4722)
+* Clarify the Archive Search tag description [#4704](https://github.com/DataDog/datadog-api-client-go/pull/4704)
+* Fix Workload Protection policy creation success response to 201 Created [#4696](https://github.com/DataDog/datadog-api-client-go/pull/4696)
+* Document DDSQL query permissions and OAuth scope [#4670](https://github.com/DataDog/datadog-api-client-go/pull/4670)
+* Specify UUID format for Databricks Private Action Runner connection fields [#4657](https://github.com/DataDog/datadog-api-client-go/pull/4657)
+* CCM Recommendations API - Re-add filter request attribute and fix sort examples [#4640](https://github.com/DataDog/datadog-api-client-go/pull/4640)
+* Automation pipelines require ID in updates and use different request/response schemas [#4566](https://github.com/DataDog/datadog-api-client-go/pull/4566)
+* RUM Rename feature to journey strong link to link in comments and desc [#4531](https://github.com/DataDog/datadog-api-client-go/pull/4531)
+* Document missing limitations and 409 response for org disable endpoint [#4365](https://github.com/DataDog/datadog-api-client-go/pull/4365)
+
+### Deprecated
+* Deprecate Salesforce Incidents API endpoints [#4718](https://github.com/DataDog/datadog-api-client-go/pull/4718)
+
+### Removed
+* Retire the RUM aggregated signals and problems endpoint [#4673](https://github.com/DataDog/datadog-api-client-go/pull/4673)
+
+## 2.66.0/2026-09-24
+
+### Added
+* Document Deployment Gate evaluation APIs [#4643](https://github.com/DataDog/datadog-api-client-go/pull/4643)
+* Update GCP V2 API spec to support is_org_folder_resource_collection_enabled  [#4636](https://github.com/DataDog/datadog-api-client-go/pull/4636)
+* allow billing read for ListQuotas GET endpoint [#4626](https://github.com/DataDog/datadog-api-client-go/pull/4626)
+* Document run_as attribute and with_run_as param for downtime v2 API [#4619](https://github.com/DataDog/datadog-api-client-go/pull/4619)
+* Add draft monitor permissions definition [#4613](https://github.com/DataDog/datadog-api-client-go/pull/4613)
+* Add sensitivePrivileges field to Workflow Automation spec [#4612](https://github.com/DataDog/datadog-api-client-go/pull/4612)
+* Document NDM device tag sources [#4605](https://github.com/DataDog/datadog-api-client-go/pull/4605)
+* Document GetBudget response metadata [#4602](https://github.com/DataDog/datadog-api-client-go/pull/4602)
+* LLMObs Document version-pinned prompt composition [#4597](https://github.com/DataDog/datadog-api-client-go/pull/4597)
+* Add versioned prompt configuration [#4596](https://github.com/DataDog/datadog-api-client-go/pull/4596)
+* Document OAuth v2 OIDC discovery endpoint [#4595](https://github.com/DataDog/datadog-api-client-go/pull/4595)
+* Add prometheus remote write source and sink to obs-pipelines public api spec [#4589](https://github.com/DataDog/datadog-api-client-go/pull/4589)
+* Allow up to three timeseries anomaly investigation results [#4588](https://github.com/DataDog/datadog-api-client-go/pull/4588)
+* Security findings default and regular inbox rules API spec [#4586](https://github.com/DataDog/datadog-api-client-go/pull/4586)
+* Add Integration Accounts v2 API for Snowflake [#4585](https://github.com/DataDog/datadog-api-client-go/pull/4585)
+* Add downtime duration policy to Monitor Config Policy API spec [#4582](https://github.com/DataDog/datadog-api-client-go/pull/4582)
+* Add overflow and metrics destinations, deprecate generate_datadog_metrics, add custom auth for http_client [#4581](https://github.com/DataDog/datadog-api-client-go/pull/4581)
+* promote GET `/api/v2/on-call/schedules` to a public ListOnCallSchedules operation [#4580](https://github.com/DataDog/datadog-api-client-go/pull/4580)
+* Add documentation for name filter query parameter in ListStatusPages [#4579](https://github.com/DataDog/datadog-api-client-go/pull/4579)
+* Add embedded app widgets to the Dashboard API [#4572](https://github.com/DataDog/datadog-api-client-go/pull/4572)
+* Support frontend annotation display blocks [#4571](https://github.com/DataDog/datadog-api-client-go/pull/4571)
+* Accept the linear ticket creation target in security pipelines automation [#4570](https://github.com/DataDog/datadog-api-client-go/pull/4570)
+* Add timeseries anomaly investigations API [#4560](https://github.com/DataDog/datadog-api-client-go/pull/4560)
+* Add monitor IDs to deployment rules [#4558](https://github.com/DataDog/datadog-api-client-go/pull/4558)
+* Change usage quotas public APIs to only required billing_edit [#4557](https://github.com/DataDog/datadog-api-client-go/pull/4557)
+* Add `sensitive_data` and `serverless_function_code_vulnerability` to security finding notification API spec [#4556](https://github.com/DataDog/datadog-api-client-go/pull/4556)
+* Add Integration Accounts v2 API for Databricks [#4551](https://github.com/DataDog/datadog-api-client-go/pull/4551)
+* Add source to target and model configuration options to data quality monitors [#4548](https://github.com/DataDog/datadog-api-client-go/pull/4548)
+* Publish product catalog SKUs and pricing API in preview [#4547](https://github.com/DataDog/datadog-api-client-go/pull/4547)
+* Add unit cost ROI endpoints to Cloud Cost Management [#4546](https://github.com/DataDog/datadog-api-client-go/pull/4546)
+* Update Observability Pipelines Splunk TCP source in OpenAPI spec [#4545](https://github.com/DataDog/datadog-api-client-go/pull/4545)
+* Add annotated interaction details endpoint [#4538](https://github.com/DataDog/datadog-api-client-go/pull/4538)
+* [DEM-68] - Publish DEM Journey APIs [#4536](https://github.com/DataDog/datadog-api-client-go/pull/4536)
+* Add canceled_description to maintenance response attributes [#4533](https://github.com/DataDog/datadog-api-client-go/pull/4533)
+* Improve Go client retry timing [#4530](https://github.com/DataDog/datadog-api-client-go/pull/4530)
+* Add Feature Flag creation options [#4526](https://github.com/DataDog/datadog-api-client-go/pull/4526)
+* Add workflow run as configuration [#4506](https://github.com/DataDog/datadog-api-client-go/pull/4506)
+* Document NDM device tag sources [#4486](https://github.com/DataDog/datadog-api-client-go/pull/4486)
+* Promote Code Coverage v2 endpoints to stable [#4455](https://github.com/DataDog/datadog-api-client-go/pull/4455)
+* Document include_scopes query param on GET /api/v2/permissions [#4415](https://github.com/DataDog/datadog-api-client-go/pull/4415)
+
+### Removed
+* Remove deprecated queried_tags_window_seconds and related_asset_tags fields [#4639](https://github.com/DataDog/datadog-api-client-go/pull/4639)
+* Deprecate POST incidents /cases/page endpoint [#4627](https://github.com/DataDog/datadog-api-client-go/pull/4627)
+* Remove actor_handle and actor_type from the CSM ownership feedback request [#4552](https://github.com/DataDog/datadog-api-client-go/pull/4552)
+
+### Fixed
+* Fix static analysis OpenAPI drift [#4638](https://github.com/DataDog/datadog-api-client-go/pull/4638)
+* Allow SDS configuration metadata extensions [#4635](https://github.com/DataDog/datadog-api-client-go/pull/4635)
+* Fix cost recommendations JSON API request schema [#4620](https://github.com/DataDog/datadog-api-client-go/pull/4620)
+* Add Private Action Runner flag to API key schemas [#4617](https://github.com/DataDog/datadog-api-client-go/pull/4617)
+* Document monitor scope for investigations [#4592](https://github.com/DataDog/datadog-api-client-go/pull/4592)
+* Fix static-analysis-api spec drift [#4574](https://github.com/DataDog/datadog-api-client-go/pull/4574)
+
+### Changed
+* Normalize Twilio and Elastic Cloud integration account specs [#4610](https://github.com/DataDog/datadog-api-client-go/pull/4610)
+* Use JSONAPI error schema for cost tag endpoints [#4607](https://github.com/DataDog/datadog-api-client-go/pull/4607)
+* Fix GetBudget costs_unit.id type to integer [#4604](https://github.com/DataDog/datadog-api-client-go/pull/4604)
+* Add role policy type to org group policies [#4549](https://github.com/DataDog/datadog-api-client-go/pull/4549)
+* Improve Go client retry timing [#4530](https://github.com/DataDog/datadog-api-client-go/pull/4530)
+
+### Deprecated
+* Deprecate OCI config listing endpoint [#4527](https://github.com/DataDog/datadog-api-client-go/pull/4527)
+
+## 2.65.0/2026-09-02
+
+### Added
+* Add opentelemetry metrics destination to observability pipelines public api spec [#4514](https://github.com/DataDog/datadog-api-client-go/pull/4514)
+* Add incident and Slack reaction triggers to Workflow Automation [#4513](https://github.com/DataDog/datadog-api-client-go/pull/4513)
+* Publish unstable STIX ingestion API [#4512](https://github.com/DataDog/datadog-api-client-go/pull/4512)
+* [AGV-1599] Add is_iac support to send X-Datadog-Managed-By header [#4503](https://github.com/DataDog/datadog-api-client-go/pull/4503)
+* Add warmup, fail_on_no_groups_found, and fail_on_no_data to Deployment Gates monitor rule options [#4502](https://github.com/DataDog/datadog-api-client-go/pull/4502)
+* Add server.response.body.raw WAF address [#4487](https://github.com/DataDog/datadog-api-client-go/pull/4487)
+* Fix estimate endpoint query params to match live schema [#4482](https://github.com/DataDog/datadog-api-client-go/pull/4482)
+* Add zstd/compression to archive destinations [#4480](https://github.com/DataDog/datadog-api-client-go/pull/4480)
+* Sync LLM Obs annotation access docs [#4475](https://github.com/DataDog/datadog-api-client-go/pull/4475)
+* RUM - Make exclusion filter operations public [#4473](https://github.com/DataDog/datadog-api-client-go/pull/4473)
+* Add OpenAPI docs for usage quotas admin [#4472](https://github.com/DataDog/datadog-api-client-go/pull/4472)
+* API spec for severity modifiers automation pipelines [#4463](https://github.com/DataDog/datadog-api-client-go/pull/4463)
+* Add bundle_config to Monitor Notification Rule [#4462](https://github.com/DataDog/datadog-api-client-go/pull/4462)
+* Document RUM retention quota config API [#4461](https://github.com/DataDog/datadog-api-client-go/pull/4461)
+* Add Integration Accounts v2 API for Twilio and Elastic Cloud [#4454](https://github.com/DataDog/datadog-api-client-go/pull/4454)
+* Add endpoint_target field to Splunk HEC destination [#4453](https://github.com/DataDog/datadog-api-client-go/pull/4453)
+* Add public Execution Policies endpoints [#4450](https://github.com/DataDog/datadog-api-client-go/pull/4450)
+* Add OpenAPI spec for RUM Teams Ownership public API [#4445](https://github.com/DataDog/datadog-api-client-go/pull/4445)
+* Add tags to Action Connection API spec [#4444](https://github.com/DataDog/datadog-api-client-go/pull/4444)
+* Add Work Management note to Case Management API tag description [#4442](https://github.com/DataDog/datadog-api-client-go/pull/4442)
+* Add OAuth support for v2 Logs queries [#4440](https://github.com/DataDog/datadog-api-client-go/pull/4440)
+* Declare OAuth support for Events Search [#4438](https://github.com/DataDog/datadog-api-client-go/pull/4438)
+
+### Changed
+* Promote usage quotas admin endpoints to public unstable [#4508](https://github.com/DataDog/datadog-api-client-go/pull/4508)
+* AI Gateway - Fully type private beta control plane API [#4498](https://github.com/DataDog/datadog-api-client-go/pull/4498)
+* Fix SCA OpenAPI drift [#4492](https://github.com/DataDog/datadog-api-client-go/pull/4492)
+* Mark Data Deletion API as GA and update documentation [#4478](https://github.com/DataDog/datadog-api-client-go/pull/4478)
+* Update CODEOWNERS to IDP pack [#4460](https://github.com/DataDog/datadog-api-client-go/pull/4460)
+* Remove status_pages_settings_write as an accepted permission from Status Pages publishing APIs [#4452](https://github.com/DataDog/datadog-api-client-go/pull/4452)
+* Rename Tag Policies to Tag Rules and move to /api/v2/governance/tag_rules [#4421](https://github.com/DataDog/datadog-api-client-go/pull/4421)
+
+### Fixed
+* Fix CreateTeamConnections example missing required type fields [#4497](https://github.com/DataDog/datadog-api-client-go/pull/4497)
+* Fix ARM API security spec drift [#4485](https://github.com/DataDog/datadog-api-client-go/pull/4485)
+
+### Removed
+* Rename spec to RUM Retention Quotas and remove unsupported mode [#4481](https://github.com/DataDog/datadog-api-client-go/pull/4481)
+* Make LLM Observability data deletion endpoint private [#4449](https://github.com/DataDog/datadog-api-client-go/pull/4449)
+
+### Deprecated
+* Mark unused AWS logs v1 endpoints as deprecated [#4267](https://github.com/DataDog/datadog-api-client-go/pull/4267)
+
+## 2.64.0/2026-08-12
+
+### Changed
+* 200 col lim explicit in api docs [#4437](https://github.com/DataDog/datadog-api-client-go/pull/4437)
+* Add GET/PATCH /api/v2/ci/github/accounts to CI Visibility spec [#4423](https://github.com/DataDog/datadog-api-client-go/pull/4423)
+* Mark supported_values as nullable and remove unused detection_frequency in Governance Console API [#4420](https://github.com/DataDog/datadog-api-client-go/pull/4420)
+
+### Added
+* Add llm-observability alert monitor type [#4436](https://github.com/DataDog/datadog-api-client-go/pull/4436)
+* Add allowed_resources to Deployment Gates FDD rule options [#4435](https://github.com/DataDog/datadog-api-client-go/pull/4435)
+* Document meta.idempotency_key in CreateDegradation and UpdateDegradation [#4426](https://github.com/DataDog/datadog-api-client-go/pull/4426)
+*  Add spec for maintenance update edit endpoint [#4417](https://github.com/DataDog/datadog-api-client-go/pull/4417)
+* Document PATCH /api/v2/dora/deployments [#4412](https://github.com/DataDog/datadog-api-client-go/pull/4412)
+
+### Removed
+* Update Status Pages UpdateStatusPage documentation to reflect enabled attribute deprecation [#4433](https://github.com/DataDog/datadog-api-client-go/pull/4433)
+* Make RUM rate limit config API private pending rename [#4424](https://github.com/DataDog/datadog-api-client-go/pull/4424)
+
+### Fixed
+* Parse topology_map and funnel widgets [#4431](https://github.com/DataDog/datadog-api-client-go/pull/4431)
+* Remove redundant otel fields from Fleet Automation v2 agent detail endpoint [#4422](https://github.com/DataDog/datadog-api-client-go/pull/4422)
+
+## 2.63.0/2026-08-06
+
+### Fixed
+* Fleet Automation v2 remove deprecated or redundant agent detail fields [#4410](https://github.com/DataDog/datadog-api-client-go/pull/4410)
+* Uppercase automation rule trigger and action type enum values [#4401](https://github.com/DataDog/datadog-api-client-go/pull/4401)
+* Fix broken JSON API shape for security monitoring rules bulk delete [#4377](https://github.com/DataDog/datadog-api-client-go/pull/4377)
+* Document CNM API authorization requirements [#4374](https://github.com/DataDog/datadog-api-client-go/pull/4374)
+* Fix incident user-defined role policy not required on create [#4360](https://github.com/DataDog/datadog-api-client-go/pull/4360)
+* Document 409 and 412 error codes for UpsertRows/DeleteRows [#4341](https://github.com/DataDog/datadog-api-client-go/pull/4341)
+* Add `template_variables` to Notebooks v1 API spec [#4311](https://github.com/DataDog/datadog-api-client-go/pull/4311)
+
+### Added
+* data quality monitor sensitivity definition [#4403](https://github.com/DataDog/datadog-api-client-go/pull/4403)
+* Add SSE-KMS encryption fields to ObservabilityPipelineAmazonS3Destination for datadog_archives [#4392](https://github.com/DataDog/datadog-api-client-go/pull/4392)
+* Adds documentation for historical metrics endpoints [#4390](https://github.com/DataDog/datadog-api-client-go/pull/4390)
+* Remove unit conversion notes from usage metering descriptions [#4385](https://github.com/DataDog/datadog-api-client-go/pull/4385)
+* Add impact_score and impact_level to Flaky Test Management API spec [#4381](https://github.com/DataDog/datadog-api-client-go/pull/4381)
+* Add list custom LLM Obs evaluator configs endpoint [#4379](https://github.com/DataDog/datadog-api-client-go/pull/4379)
+* Promote RUM Operations endpoints from private to public [#4373](https://github.com/DataDog/datadog-api-client-go/pull/4373)
+* Add TLS support and server_name SNI option to Observability Pipelines client components [#4372](https://github.com/DataDog/datadog-api-client-go/pull/4372)
+* Add workflow schedule overlap behavior [#4371](https://github.com/DataDog/datadog-api-client-go/pull/4371)
+* Add notice templates to the Status Pages API spec [#4369](https://github.com/DataDog/datadog-api-client-go/pull/4369)
+* Add `key-value` type in Logs Array processor [#4368](https://github.com/DataDog/datadog-api-client-go/pull/4368)
+* Expand incidents postmortem-templates spec to full CRUD contract [#4362](https://github.com/DataDog/datadog-api-client-go/pull/4362)
+* Remove unstable tags from Case Management APIs [#4361](https://github.com/DataDog/datadog-api-client-go/pull/4361)
+* Add CSM Ownership settings endpoints [#4358](https://github.com/DataDog/datadog-api-client-go/pull/4358)
+* Add DD_ENV filter to Feature Flags environments API [#4357](https://github.com/DataDog/datadog-api-client-go/pull/4357)
+* Add Exclude-mode tag usage fields to tag indexing rules [#4349](https://github.com/DataDog/datadog-api-client-go/pull/4349)
+* Add feature-flag type to restriction policies [#4348](https://github.com/DataDog/datadog-api-client-go/pull/4348)
+* Add public API spec for LLM Observability prompt registry CRUD endpoints [#4347](https://github.com/DataDog/datadog-api-client-go/pull/4347)
+* Add public DDSQL tabular query endpoints [#4346](https://github.com/DataDog/datadog-api-client-go/pull/4346)
+* Add function and cloud_function fields to Azure and GCP scan options [#4344](https://github.com/DataDog/datadog-api-client-go/pull/4344)
+* Add WAF custom rule file addresses [#4343](https://github.com/DataDog/datadog-api-client-go/pull/4343)
+* Make incident user-defined-roles API public but keep it unstable [#4340](https://github.com/DataDog/datadog-api-client-go/pull/4340)
+* Add OpenAPI spec for GET /api/v2/org_group_policy_suggestions [#4339](https://github.com/DataDog/datadog-api-client-go/pull/4339)
+* Add cloud-agnostic account filters endpoints to Cloud Cost Management [#4338](https://github.com/DataDog/datadog-api-client-go/pull/4338)
+* Add GET endpoint for custom forecast [#4334](https://github.com/DataDog/datadog-api-client-go/pull/4334)
+* Add OpenAPI specs for ListDatasetReportSchedules and PrintReport [#4332](https://github.com/DataDog/datadog-api-client-go/pull/4332)
+* Add editable field to critical assets attributes [#4331](https://github.com/DataDog/datadog-api-client-go/pull/4331)
+* Add GET /api/v2/on-call/schedules/schedule_id/responders spec [#4329](https://github.com/DataDog/datadog-api-client-go/pull/4329)
+* Add OpenAPI spec for hostmap widgwet DDSQL request shape, deprecate legacy metric shape [#4321](https://github.com/DataDog/datadog-api-client-go/pull/4321)
+* Document secmon-public-api Entra ID integration endpoints [#4319](https://github.com/DataDog/datadog-api-client-go/pull/4319)
+* Add AWS integration metric name filters and preview endpoints [#4315](https://github.com/DataDog/datadog-api-client-go/pull/4315)
+* Add public unstable spec for Security Findings Linear endpoints [#4310](https://github.com/DataDog/datadog-api-client-go/pull/4310)
+* Add workload activity rule type to notification rules [#4309](https://github.com/DataDog/datadog-api-client-go/pull/4309)
+* Add configuration attribute to incident type schema [#4308](https://github.com/DataDog/datadog-api-client-go/pull/4308)
+* Add OpenAPI spec for POST /api/v2/snapshot [#4307](https://github.com/DataDog/datadog-api-client-go/pull/4307)
+* Add SSE-KMS encryption fields to ObservabilityPipelineAmazonS3GenericDestination [#4306](https://github.com/DataDog/datadog-api-client-go/pull/4306)
+* Add included rows to batchrowsquery and pagination meta to listrows for reference tables responses [#4302](https://github.com/DataDog/datadog-api-client-go/pull/4302)
+* security-monitoring - add description field to critical assets API spec [#4301](https://github.com/DataDog/datadog-api-client-go/pull/4301)
+* Mark ServiceNow triage endpoints as stable [#4299](https://github.com/DataDog/datadog-api-client-go/pull/4299)
+* Add OpenAPI spec `version` attribute for Logs Transactions V2 Preview [#4296](https://github.com/DataDog/datadog-api-client-go/pull/4296)
+* Page related updates to synthetics  [#4295](https://github.com/DataDog/datadog-api-client-go/pull/4295)
+* Add Obs Pipeline Grok processor updates to OpenAPI Spec [#4293](https://github.com/DataDog/datadog-api-client-go/pull/4293)
+* Add UK1 [#4280](https://github.com/DataDog/datadog-api-client-go/pull/4280)
+* Add OpenAPI spec for identity providers and Authorized client apis [#4241](https://github.com/DataDog/datadog-api-client-go/pull/4241)
+* Add DashboardDefaultTimeframe schema and default_timeframe to Dashboard [#4199](https://github.com/DataDog/datadog-api-client-go/pull/4199)
+* Add OpenAPI spec for api v2 rum config [#4197](https://github.com/DataDog/datadog-api-client-go/pull/4197)
+* Add OpenAPI specifications for incidents-rapid-api endpoints [#4171](https://github.com/DataDog/datadog-api-client-go/pull/4171)
+
+### Changed
+* Fleet Automation promote ready v2 endpoints to public [#4396](https://github.com/DataDog/datadog-api-client-go/pull/4396)
+* Migrate tag-policies routes to snake_case [#4380](https://github.com/DataDog/datadog-api-client-go/pull/4380)
+* Deprecate report-related endpoints from SLO documentation [#4378](https://github.com/DataDog/datadog-api-client-go/pull/4378)
+* Update documentation according to new content pack states endpoint response shape [#4359](https://github.com/DataDog/datadog-api-client-go/pull/4359)
+* Mark Linear security findings endpoints as stable [#4351](https://github.com/DataDog/datadog-api-client-go/pull/4351)
+* Mark custom forecast endpoints as generally available [#4350](https://github.com/DataDog/datadog-api-client-go/pull/4350)
+* Change TopologyMapWidgetDefinition to oneOf with TopologyMapServiceMapDefinitionServiceMap [#4322](https://github.com/DataDog/datadog-api-client-go/pull/4322)
+* Update ListAssetsSBOMs spec - require asset_type on first page, add ServerlessFunction asset type [#4313](https://github.com/DataDog/datadog-api-client-go/pull/4313)
+* Fix DORA deployment and incident read responses to use date-time timestamps [#4312](https://github.com/DataDog/datadog-api-client-go/pull/4312)
+* Allow using access key to specify AWS s3 integration in create / update logs archives [#4248](https://github.com/DataDog/datadog-api-client-go/pull/4248)
+* Add saved filters endpoints to the Feature Flags API [#4227](https://github.com/DataDog/datadog-api-client-go/pull/4227)
+
+### Removed
+* Remove prerequisite, table_id, and attached_to fields from incident user-defined field API [#4318](https://github.com/DataDog/datadog-api-client-go/pull/4318)
+
 ## 2.62.0/2026-06-30
 
 ### Added

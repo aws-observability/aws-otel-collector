@@ -1,9 +1,9 @@
 // Copyright The OpenTelemetry Authors
 // SPDX-License-Identifier: Apache-2.0
 
-package observ // import "go.opentelemetry.io/otel/exporters/otlp/otlpmetric/otlpmetrichttp/internal/observ"
+package observ
 
-import metricpb "go.opentelemetry.io/proto/otlp/metrics/v1"
+import metricpb "go.opentelemetry.io/proto/slim/otlp/metrics/v1"
 
 // countDataPoints counts the total number of data points in a ResourceMetrics.
 func countDataPoints(rm *metricpb.ResourceMetrics) int64 {

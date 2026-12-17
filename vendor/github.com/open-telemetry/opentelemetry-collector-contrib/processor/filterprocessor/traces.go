@@ -17,7 +17,6 @@ import (
 
 	"github.com/open-telemetry/opentelemetry-collector-contrib/internal/filter/expr"
 	"github.com/open-telemetry/opentelemetry-collector-contrib/internal/filter/filterottl"
-	"github.com/open-telemetry/opentelemetry-collector-contrib/internal/filter/filterspan"
 	"github.com/open-telemetry/opentelemetry-collector-contrib/pkg/ottl/contexts/ottlresource"
 	"github.com/open-telemetry/opentelemetry-collector-contrib/pkg/ottl/contexts/ottlspan"
 	"github.com/open-telemetry/opentelemetry-collector-contrib/pkg/ottl/contexts/ottlspanevent"
@@ -85,26 +84,6 @@ func newFilterSpansProcessor(set processor.Settings, cfg *Config) (*filterSpanPr
 		return fsp, nil
 	}
 
-	fsp.skipSpanExpr, err = filterspan.NewSkipExpr(&cfg.Spans)
-	if err != nil {
-		return nil, err
-	}
-
-	includeMatchType, excludeMatchType := "[None]", "[None]"
-	if cfg.Spans.Include != nil {
-		includeMatchType = string(cfg.Spans.Include.MatchType)
-	}
-
-	if cfg.Spans.Exclude != nil {
-		excludeMatchType = string(cfg.Spans.Exclude.MatchType)
-	}
-
-	set.Logger.Info(
-		"Span filter configured",
-		zap.String("[Include] match_type", includeMatchType),
-		zap.String("[Exclude] match_type", excludeMatchType),
-	)
-
 	return fsp, nil
 }
 
@@ -143,7 +122,7 @@ func (fsp *filterSpanProcessor) processSkipExpression(ctx context.Context, td pt
 	td.ResourceSpans().RemoveIf(func(rs ptrace.ResourceSpans) bool {
 		resource := rs.Resource()
 		if fsp.skipResourceExpr != nil {
-			tCtx := ottlresource.NewTransformContextPtr(resource, rs)
+			tCtx := ottlresource.NewTransformContext(resource, rs)
 			skip, err := fsp.skipResourceExpr.Eval(ctx, tCtx)
 			tCtx.Close()
 			if err != nil {
@@ -160,7 +139,7 @@ func (fsp *filterSpanProcessor) processSkipExpression(ctx context.Context, td pt
 		rs.ScopeSpans().RemoveIf(func(ss ptrace.ScopeSpans) bool {
 			ss.Spans().RemoveIf(func(span ptrace.Span) bool {
 				if fsp.skipSpanExpr != nil {
-					tCtx := ottlspan.NewTransformContextPtr(rs, ss, span)
+					tCtx := ottlspan.NewTransformContext(rs, ss, span)
 					skip, err := fsp.skipSpanExpr.Eval(ctx, tCtx)
 					tCtx.Close()
 					if err != nil {
@@ -173,7 +152,7 @@ func (fsp *filterSpanProcessor) processSkipExpression(ctx context.Context, td pt
 				}
 				if fsp.skipSpanEventExpr != nil {
 					span.Events().RemoveIf(func(spanEvent ptrace.SpanEvent) bool {
-						tCtx := ottlspanevent.NewTransformContextPtr(rs, ss, span, spanEvent)
+						tCtx := ottlspanevent.NewTransformContext(rs, ss, span, spanEvent)
 						skip, err := fsp.skipSpanEventExpr.Eval(ctx, tCtx)
 						tCtx.Close()
 						if err != nil {

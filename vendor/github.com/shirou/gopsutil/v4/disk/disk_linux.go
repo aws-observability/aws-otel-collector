@@ -293,7 +293,7 @@ func PartitionsWithContext(ctx context.Context, all bool) ([]PartitionStat, erro
 	}
 
 	// use mountinfo
-	ret, err = parseFieldsOnMountinfo(ctx, lines, all, filename)
+	ret, err = parseFieldsOnMountinfo(ctx, lines, all, fs, filename)
 	if err != nil {
 		return nil, fmt.Errorf("error parsing mountinfo file %s: %w", filename, err)
 	}
@@ -304,7 +304,10 @@ func PartitionsWithContext(ctx context.Context, all bool) ([]PartitionStat, erro
 func parseFieldsOnMounts(lines []string, all bool, fs []string) []PartitionStat {
 	ret := make([]PartitionStat, 0, len(lines))
 	for _, line := range lines {
-		fields := strings.Fields(line)
+		fields := common.FieldsSpaceTab(line)
+		if len(fields) < 4 {
+			continue
+		}
 
 		d := PartitionStat{
 			Device:     fields[0],
@@ -324,7 +327,7 @@ func parseFieldsOnMounts(lines []string, all bool, fs []string) []PartitionStat 
 	return ret
 }
 
-func parseFieldsOnMountinfo(ctx context.Context, lines []string, all bool, filename string) ([]PartitionStat, error) {
+func parseFieldsOnMountinfo(ctx context.Context, lines []string, all bool, fs []string, filename string) ([]PartitionStat, error) {
 	ret := make([]PartitionStat, 0, len(lines))
 	seenDevIDs := make(map[string]string)
 
@@ -343,7 +346,7 @@ func parseFieldsOnMountinfo(ctx context.Context, lines []string, all bool, filen
 			return nil, fmt.Errorf("found invalid mountinfo line in file %s (bad parts len): %s ", filename, line)
 		}
 
-		fields := strings.Fields(parts[0])
+		fields := common.FieldsSpaceTab(parts[0])
 		if len(fields) < 5 { // field (7) is optional, field (6) may(?) be optional
 			return nil, fmt.Errorf("found invalid mountinfo line in file %s (bad fields(1) len): %s ", filename, line)
 		}
@@ -354,7 +357,7 @@ func parseFieldsOnMountinfo(ctx context.Context, lines []string, all bool, filen
 		if len(fields) >= 6 {
 			mountOpts = strings.Split(fields[5], ",")
 		}
-		fields = strings.Fields(parts[1])
+		fields = common.FieldsSpaceTab(parts[1])
 		if len(fields) < 2 {
 			return nil, fmt.Errorf("found invalid mountinfo line in file %s (bad fields(2) len): %s ", filename, line)
 		}
@@ -369,8 +372,9 @@ func parseFieldsOnMountinfo(ctx context.Context, lines []string, all bool, filen
 		// only when both option sets are read-write.
 		mountOpts = effectiveMountOpts(mountOpts, superOpts)
 		isBind := false
-		// Per fstab(5), the device can be any string for non-storage-backed filesystems.
-		if !all && !strings.HasPrefix(mntSrc, "/") {
+		// When !all, keep only real filesystems (non-"nodev" entries of
+		// /proc/filesystems plus zfs), as parseFieldsOnMounts() does.
+		if !all && !common.StringsHas(fs, fsType) {
 			continue
 		}
 		// Some virtual/non-storage filesystems do still have real sources (e.g. nsfs binds),
@@ -391,7 +395,16 @@ func parseFieldsOnMountinfo(ctx context.Context, lines []string, all bool, filen
 			// Same block device seen before - use the original device path.
 			device = firstDev
 		}
-		if strings.HasPrefix(mntSrc, "/") && rootDir != "/" {
+		// A btrfs subvolume mount has rootDir == its subvol= value and is not a
+		// bind; a bind of a subdirectory has a deeper rootDir than subvol=.
+		isSubvol := false
+		for _, o := range superOpts {
+			if v, ok := strings.CutPrefix(o, "subvol="); ok {
+				isSubvol = rootDir == v
+				break
+			}
+		}
+		if strings.HasPrefix(mntSrc, "/") && rootDir != "/" && !isSubvol {
 			isBind = true
 			mountOpts = append(mountOpts, "bind")
 		}
@@ -513,47 +526,47 @@ func IOCountersWithContext(ctx context.Context, names ...string) (map[string]IOC
 			continue
 		}
 
-		reads, err := strconv.ParseUint((fields[3]), 10, 64)
+		reads, err := strconv.ParseUint(fields[3], 10, 64)
 		if err != nil {
 			return ret, err
 		}
-		mergedReads, err := strconv.ParseUint((fields[4]), 10, 64)
+		mergedReads, err := strconv.ParseUint(fields[4], 10, 64)
 		if err != nil {
 			return ret, err
 		}
-		rbytes, err := strconv.ParseUint((fields[5]), 10, 64)
+		rbytes, err := strconv.ParseUint(fields[5], 10, 64)
 		if err != nil {
 			return ret, err
 		}
-		rtime, err := strconv.ParseUint((fields[6]), 10, 64)
+		rtime, err := strconv.ParseUint(fields[6], 10, 64)
 		if err != nil {
 			return ret, err
 		}
-		writes, err := strconv.ParseUint((fields[7]), 10, 64)
+		writes, err := strconv.ParseUint(fields[7], 10, 64)
 		if err != nil {
 			return ret, err
 		}
-		mergedWrites, err := strconv.ParseUint((fields[8]), 10, 64)
+		mergedWrites, err := strconv.ParseUint(fields[8], 10, 64)
 		if err != nil {
 			return ret, err
 		}
-		wbytes, err := strconv.ParseUint((fields[9]), 10, 64)
+		wbytes, err := strconv.ParseUint(fields[9], 10, 64)
 		if err != nil {
 			return ret, err
 		}
-		wtime, err := strconv.ParseUint((fields[10]), 10, 64)
+		wtime, err := strconv.ParseUint(fields[10], 10, 64)
 		if err != nil {
 			return ret, err
 		}
-		iopsInProgress, err := strconv.ParseUint((fields[11]), 10, 64)
+		iopsInProgress, err := strconv.ParseUint(fields[11], 10, 64)
 		if err != nil {
 			return ret, err
 		}
-		iotime, err := strconv.ParseUint((fields[12]), 10, 64)
+		iotime, err := strconv.ParseUint(fields[12], 10, 64)
 		if err != nil {
 			return ret, err
 		}
-		weightedIO, err := strconv.ParseUint((fields[13]), 10, 64)
+		weightedIO, err := strconv.ParseUint(fields[13], 10, 64)
 		if err != nil {
 			return ret, err
 		}
@@ -575,13 +588,25 @@ func IOCountersWithContext(ctx context.Context, names ...string) (map[string]IOC
 		}
 		d.Name = name
 
-		// Names passed in can be full paths (/dev/sda) or just device names (sda).
-		// Since `name` here is already a basename, re-add the /dev path.
-		// This is not ideal, but we may break the API by changing how SerialNumberWithContext
-		// works.
+		// The major and minor numbers are the first two fields, so the udev
+		// lookups do not need to stat the device node, which a confined
+		// container may not be allowed to do (#2182). When getDeviceName
+		// renames an NVMe controller path (nvmeXcYnZ, #1878), the numbers
+		// belong to the hidden path, so look up the renamed device instead.
 		deviceName := getDeviceName(name)
-		d.SerialNumber, _ = SerialNumberWithContext(ctx, common.HostDevWithContext(ctx, deviceName))
-		d.Label, _ = LabelWithContext(ctx, deviceName)
+		major, majorErr := strconv.ParseUint(fields[0], 10, 32)
+		minor, minorErr := strconv.ParseUint(fields[1], 10, 32)
+		if majorErr == nil && minorErr == nil && deviceName == name {
+			d.SerialNumber, _ = serialNumberFromDevNum(ctx, uint32(major), uint32(minor))
+			d.Label, _ = labelFromDevNum(ctx, deviceName, uint32(major), uint32(minor))
+		} else {
+			// Names passed in can be full paths (/dev/sda) or just device names (sda).
+			// Since `name` here is already a basename, re-add the /dev path.
+			// This is not ideal, but we may break the API by changing how SerialNumberWithContext
+			// works.
+			d.SerialNumber, _ = SerialNumberWithContext(ctx, common.HostDevWithContext(ctx, deviceName))
+			d.Label, _ = LabelWithContext(ctx, deviceName)
+		}
 
 		ret[name] = d
 	}
@@ -611,17 +636,28 @@ func SerialNumberWithContext(ctx context.Context, name string) (string, error) {
 	if err := unix.Stat(name, &stat); err != nil {
 		return "", err
 	}
-	major := unix.Major(uint64(stat.Rdev))
-	minor := unix.Minor(uint64(stat.Rdev))
+	return serialNumberFromDevNum(ctx, unix.Major(uint64(stat.Rdev)), unix.Minor(uint64(stat.Rdev)))
+}
 
+// serialNumberFromDevNum is SerialNumberWithContext for a device whose major
+// and minor numbers are already known, so the device node is not stat'ed.
+func serialNumberFromDevNum(ctx context.Context, major, minor uint32) (string, error) {
 	sserial, _ := udevData(ctx, major, minor, "E:ID_SERIAL")
 	if sserial != "" {
 		return sserial, nil
 	}
 
-	// Try to get the serial from sysfs, look at the disk device (minor 0) directly
-	// because if it is a partition it is not going to contain any device information
-	devicePath := common.HostSysWithContext(ctx, fmt.Sprintf("dev/block/%d:0/device", major))
+	// Resolve the requested device, not minor 0: different disks can share
+	// the same major number. A partition's model and serial belong to its
+	// containing disk, found through the resolved sysfs hierarchy.
+	devicePath := common.HostSysWithContext(ctx, fmt.Sprintf("dev/block/%d:%d", major, minor))
+	if target, err := os.Readlink(devicePath); err == nil && !filepath.IsAbs(target) {
+		devicePath = filepath.Join(filepath.Dir(devicePath), target)
+	}
+	if common.PathExists(filepath.Join(devicePath, "partition")) {
+		devicePath = filepath.Dir(devicePath)
+	}
+	devicePath = filepath.Join(devicePath, "device")
 	model, _ := os.ReadFile(filepath.Join(devicePath, "model"))
 	serial, _ := os.ReadFile(filepath.Join(devicePath, "serial"))
 	if len(model) > 0 && len(serial) > 0 {
@@ -631,28 +667,37 @@ func SerialNumberWithContext(ctx context.Context, name string) (string, error) {
 }
 
 func LabelWithContext(ctx context.Context, name string) (string, error) {
-	// Try label based on devicemapper name
-	dmnameFilename := common.HostSysWithContext(ctx, fmt.Sprintf("block/%s/dm/name", name))
-	// Could errors.Join errs with Go >= 1.20
-	if common.PathExists(dmnameFilename) {
-		dmname, err := os.ReadFile(dmnameFilename)
-		if err == nil {
-			return strings.TrimSpace(string(dmname)), nil
-		}
+	if label, ok := dmLabel(ctx, name); ok {
+		return label, nil
 	}
 	// Try udev data
 	var stat unix.Stat_t
 	if err := unix.Stat(common.HostDevWithContext(ctx, name), &stat); err != nil {
 		return "", err
 	}
-	major := unix.Major(uint64(stat.Rdev))
-	minor := unix.Minor(uint64(stat.Rdev))
+	return udevData(ctx, unix.Major(uint64(stat.Rdev)), unix.Minor(uint64(stat.Rdev)), "E:ID_FS_LABEL")
+}
 
-	label, err := udevData(ctx, major, minor, "E:ID_FS_LABEL")
-	if err != nil {
-		return "", err
+// labelFromDevNum is LabelWithContext for a device whose major and minor
+// numbers are already known, so the device node is not stat'ed.
+func labelFromDevNum(ctx context.Context, name string, major, minor uint32) (string, error) {
+	if label, ok := dmLabel(ctx, name); ok {
+		return label, nil
 	}
-	return label, nil
+	return udevData(ctx, major, minor, "E:ID_FS_LABEL")
+}
+
+// dmLabel returns the device-mapper name of name, if it has one.
+func dmLabel(ctx context.Context, name string) (string, bool) {
+	dmnameFilename := common.HostSysWithContext(ctx, fmt.Sprintf("block/%s/dm/name", name))
+	// Could errors.Join errs with Go >= 1.20
+	if common.PathExists(dmnameFilename) {
+		dmname, err := os.ReadFile(dmnameFilename)
+		if err == nil {
+			return strings.TrimSpace(string(dmname)), true
+		}
+	}
+	return "", false
 }
 
 func getFsType(stat unix.Statfs_t) string {

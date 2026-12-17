@@ -17,7 +17,6 @@ const (
 type ecrManager struct {
 	client       *ecrpublic.Client
 	repositories map[string]bool
-	registryAuth string
 }
 
 func (e *ecrManager) exists(name string) bool {
@@ -92,14 +91,4 @@ func (e *ecrManager) buildCacheBackoff(ctx context.Context) backoff.Operation {
 	return func() error {
 		return e.buildCache(ctx, nil)
 	}
-}
-
-func (e *ecrManager) getAuthToken(ctx context.Context) (string, error) {
-	input := &ecrpublic.GetAuthorizationTokenInput{}
-	output, err := e.client.GetAuthorizationToken(ctx, input)
-	if err != nil {
-		return "", err
-	}
-
-	return *output.AuthorizationData.AuthorizationToken, nil
 }

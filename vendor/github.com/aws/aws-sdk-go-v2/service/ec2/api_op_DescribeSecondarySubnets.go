@@ -10,7 +10,6 @@ import (
 	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 	smithytime "github.com/aws/smithy-go/time"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 	smithywaiter "github.com/aws/smithy-go/waiter"
 	"time"
 )
@@ -39,29 +38,39 @@ type DescribeSecondarySubnetsInput struct {
 	// UnauthorizedOperation .
 	DryRun *bool
 
-	// The filters.
+	// The filters. The following are the possible values:
 	//
-	//   - ipv4-cidr-block-association.association-id - The association ID for an IPv4
+	//   - ipv4-cidr-block-association.association-id – The association ID for an IPv4
 	//   CIDR block associated with the secondary subnet.
 	//
-	//   - ipv4-cidr-block-association.cidr-block - An IPv4 CIDR block associated with
+	//   - ipv4-cidr-block-association.cidr-block – An IPv4 CIDR block associated with
 	//   the secondary subnet.
 	//
-	//   - ipv4-cidr-block-association.state - The state of an IPv4 CIDR block
+	//   - ipv4-cidr-block-association.state – The state of an IPv4 CIDR block
 	//   associated with the secondary subnet.
 	//
-	//   - owner-id - The ID of the Amazon Web Services account that owns the secondary
+	//   - ipv6-cidr-block-association.association-id – The association ID for an IPv6
+	//   CIDR block associated with the secondary subnet.
+	//
+	//   - ipv6-cidr-block-association.ipv6-cidr-block – An IPv6 CIDR block associated
+	//   with the secondary subnet.
+	//
+	//   - ipv6-cidr-block-association.state – The state of an IPv6 CIDR block
+	//   associated with the secondary subnet.
+	//
+	//   - owner-id – The ID of the Amazon Web Services account that owns the secondary
 	//   subnet.
 	//
-	//   - secondary-network-id - The ID of the secondary network.
+	//   - secondary-network-id – The ID of the secondary network.
 	//
-	//   - secondary-network-type - The type of the secondary network ( rdma ).
+	//   - secondary-network-type – The type of the secondary network ( rdma |
+	//   virtual-edge ).
 	//
-	//   - secondary-subnet-id - The ID of the secondary subnet.
+	//   - secondary-subnet-id – The ID of the secondary subnet.
 	//
-	//   - secondary-subnet-arn - The ARN of the secondary subnet.
+	//   - secondary-subnet-arn – The ARN of the secondary subnet.
 	//
-	//   - state - The state of the secondary subnet ( create-in-progress |
+	//   - state – The state of the secondary subnet ( create-in-progress |
 	//   create-complete | create-failed | delete-in-progress | delete-complete |
 	//   delete-failed ).
 	//
@@ -70,7 +79,7 @@ type DescribeSecondarySubnetsInput struct {
 	//   to find all resources that have a tag with the key Owner and the value TeamA ,
 	//   specify tag:Owner for the filter name and TeamA for the filter value.
 	//
-	//   - tag-key - The key of a tag assigned to the resource. Use this filter to find
+	//   - tag-key – The key of a tag assigned to the resource. Use this filter to find
 	//   all resources assigned a tag with a specific key, regardless of the tag value.
 	Filters []types.Filter
 
@@ -112,31 +121,16 @@ func (c *Client) addOperationDescribeSecondarySubnetsMiddlewares(stack *middlewa
 		return err
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware(options.Region, "DescribeSecondarySubnets"), middleware.Before); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -339,6 +333,27 @@ func secondarySubnetCreateCompleteStateRetryable(ctx context.Context, input *Des
 
 		if match {
 			return false, nil
+		}
+	}
+
+	if err == nil {
+		v1 := output.SecondarySubnets
+		var v2 []types.SecondarySubnetState
+		for _, v := range v1 {
+			v3 := v.State
+			v2 = append(v2, v3)
+		}
+		expectedValue := "create-failed"
+		var match bool
+		for _, v := range v2 {
+			if string(v) == expectedValue {
+				match = true
+				break
+			}
+		}
+
+		if match {
+			return false, fmt.Errorf("waiter state transitioned to Failure")
 		}
 	}
 
