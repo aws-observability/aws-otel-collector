@@ -207,8 +207,14 @@ var Builtins = []*Function{
 		},
 	},
 	{
-		Name:  "string",
-		Fast:  String,
+		Name: "string",
+		Safe: func(limit uint, args ...any) (any, uint, error) {
+			if err := checkSize(args[0], limit, sizePrint); err != nil {
+				return nil, 0, err
+			}
+			out := String(args[0])
+			return out, budget.StringGrowth(len(out.(string)), args[0]), nil
+		},
 		Types: types(new(func(any any) string)),
 	},
 	{
@@ -443,6 +449,9 @@ var Builtins = []*Function{
 	{
 		Name: "max",
 		Func: func(args ...any) (any, error) {
+			if len(args) == 0 {
+				return nil, fmt.Errorf("invalid number of arguments for max (expected at least 1, got 0)")
+			}
 			return minMax("max", runtime.Less, 0, args...)
 		},
 		Validate: func(args []reflect.Type) (reflect.Type, error) {
@@ -452,6 +461,9 @@ var Builtins = []*Function{
 	{
 		Name: "min",
 		Func: func(args ...any) (any, error) {
+			if len(args) == 0 {
+				return nil, fmt.Errorf("invalid number of arguments for min (expected at least 1, got 0)")
+			}
 			return minMax("min", runtime.More, 0, args...)
 		},
 		Validate: func(args []reflect.Type) (reflect.Type, error) {
@@ -461,6 +473,9 @@ var Builtins = []*Function{
 	{
 		Name: "mean",
 		Func: func(args ...any) (any, error) {
+			if len(args) == 0 {
+				return nil, fmt.Errorf("invalid number of arguments for mean (expected at least 1, got 0)")
+			}
 			count, sum, err := mean(0, args...)
 			if err != nil {
 				return nil, err
@@ -477,6 +492,9 @@ var Builtins = []*Function{
 	{
 		Name: "median",
 		Func: func(args ...any) (any, error) {
+			if len(args) == 0 {
+				return nil, fmt.Errorf("invalid number of arguments for median (expected at least 1, got 0)")
+			}
 			values, err := median(0, args...)
 			if err != nil {
 				return nil, err
@@ -496,7 +514,10 @@ var Builtins = []*Function{
 	},
 	{
 		Name: "toJSON",
-		Safe: func(_ uint, args ...any) (any, uint, error) {
+		Safe: func(limit uint, args ...any) (any, uint, error) {
+			if err := checkSize(args[0], limit, sizeJSON); err != nil {
+				return nil, 0, err
+			}
 			b, err := json.MarshalIndent(args[0], "", "  ")
 			if err != nil {
 				return nil, 0, err
@@ -574,9 +595,15 @@ var Builtins = []*Function{
 	{
 		Name: "date",
 		Func: func(args ...any) (any, error) {
+			if len(args) == 0 {
+				return nil, fmt.Errorf("invalid number of arguments for date (expected at least 1, got 0)")
+			}
 			tz, ok := args[0].(*time.Location)
 			if ok {
 				args = args[1:]
+				if len(args) == 0 {
+					return nil, fmt.Errorf("invalid number of arguments for date (expected at least 2, got 1)")
+				}
 			}
 
 			date := args[0].(string)
@@ -631,6 +658,9 @@ var Builtins = []*Function{
 			}
 			if args[0] != nil && args[0].AssignableTo(locationType) {
 				args = args[1:]
+				if len(args) == 0 {
+					return anyType, fmt.Errorf("invalid number of arguments (expected at least 2, got 1)")
+				}
 			}
 			if len(args) > 3 {
 				return anyType, fmt.Errorf("invalid number of arguments (expected at most 3, got %d)", len(args))
@@ -658,6 +688,9 @@ var Builtins = []*Function{
 	{
 		Name: "first",
 		Func: func(args ...any) (any, error) {
+			if len(args) == 0 {
+				return nil, fmt.Errorf("invalid number of arguments for first (expected 1, got 0)")
+			}
 			defer func() {
 				if r := recover(); r != nil {
 					return
@@ -681,6 +714,9 @@ var Builtins = []*Function{
 	{
 		Name: "last",
 		Func: func(args ...any) (any, error) {
+			if len(args) == 0 {
+				return nil, fmt.Errorf("invalid number of arguments for last (expected 1, got 0)")
+			}
 			defer func() {
 				if r := recover(); r != nil {
 					return
@@ -966,36 +1002,20 @@ var Builtins = []*Function{
 
 			size := v.Len()
 			ret := []any{}
-			var seenStrings map[string]struct{}
-
-			eq := func(value any) bool {
-				for _, r := range ret {
-					if runtime.Equal(value, r) {
-						return true
-					}
-				}
-
-				return false
-			}
+			// Scan small sets linearly and index them once they grow.
+			var index *uniqIndex
 
 			for i := 0; i < size; i += 1 {
 				value := v.Index(i).Interface()
-				// Strings can only equal other strings in runtime.Equal.
-				// Index them once the scan grows, keeping small sets cheap.
-				if str, ok := value.(string); ok && len(ret) >= 16 {
-					if seenStrings == nil {
-						seenStrings = make(map[string]struct{})
-						for _, r := range ret {
-							if s, ok := r.(string); ok {
-								seenStrings[s] = struct{}{}
-							}
-						}
-					}
-					if _, exists := seenStrings[str]; exists {
+				if index == nil && len(ret) >= 16 {
+					index = newUniqIndex(ret)
+				}
+				if index != nil {
+					if index.has(value) {
 						continue
 					}
-					seenStrings[str] = struct{}{}
-				} else if eq(value) {
+					index.add(value)
+				} else if containsEqual(ret, value) {
 					continue
 				}
 
@@ -1064,21 +1084,19 @@ var Builtins = []*Function{
 	},
 	{
 		Name: "flatten",
-		Safe: func(_ uint, args ...any) (any, uint, error) {
-			var size uint
+		Safe: func(limit uint, args ...any) (any, uint, error) {
 			if len(args) != 1 {
 				return nil, 0, fmt.Errorf("invalid number of arguments (expected 1, got %d)", len(args))
 			}
 			v := reflect.ValueOf(args[0])
 			if v.Kind() != reflect.Array && v.Kind() != reflect.Slice {
-				return nil, size, fmt.Errorf("cannot flatten %s", v.Kind())
+				return nil, 0, fmt.Errorf("cannot flatten %s", v.Kind())
 			}
-			ret, err := flatten(v, 0)
+			size, err := flattenSize(v, limit)
 			if err != nil {
 				return nil, 0, err
 			}
-			size = uint(len(ret))
-			return ret, size, nil
+			return flatten(v, make([]any, 0, size)), size, nil
 		},
 		Validate: func(args []reflect.Type) (reflect.Type, error) {
 			if len(args) != 1 {
