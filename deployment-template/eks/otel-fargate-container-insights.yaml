@@ -312,14 +312,12 @@ data:
             match_type: regexp
             experimental_match_labels: {"pod": "\\S", "LaunchType": "fargate"}
 
-      # filter out only renamed metrics which we care about
       filter:
-        metrics:
-          # keep only the listed metrics; drop everything else
-          metric:
-            - >-
-              not IsMatch(name, "new_container_.*") and
-              not IsMatch(name, "pod_.*")
+        # keep only the listed metrics; drop everything else
+        metric_conditions:
+          - >-
+            not IsMatch(metric.name, "new_container_.*") and
+            not IsMatch(metric.name, "pod_.*")
 
       # convert cumulative sum datapoints to delta
       cumulativetodelta:
