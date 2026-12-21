@@ -10,8 +10,6 @@ import (
 	"io"
 	"math"
 	"strconv"
-
-	"github.com/go-openapi/swag/conv"
 )
 
 type token struct {
@@ -37,8 +35,6 @@ func (t token) Kind() tokenKind {
 		return tokenDelim
 	case bool:
 		return tokenBool
-	case float64:
-		return tokenFloat
 	case stdjson.Number:
 		return tokenNumber
 	case string:
@@ -54,7 +50,7 @@ func (t token) Delim() byte {
 		return 0
 	}
 
-	return byte(r)
+	return byte(r) //nolint:gosec // delimiter runes are single byte
 }
 
 type tokenKind uint8
@@ -63,7 +59,6 @@ const (
 	tokenUndef tokenKind = iota
 	tokenString
 	tokenNumber
-	tokenFloat
 	tokenBool
 	tokenNull
 	tokenDelim
@@ -91,6 +86,13 @@ type jlexer struct {
 	// current token
 	next token
 	// started bool
+
+	// depth tracks the current JSON container nesting level, and maxDepth caps it
+	// to guard against stack-overflow on adversarially deep documents. The standard
+	// library's streaming [encoding/json.Decoder.Token] API (used here) does not
+	// enforce the max-depth guard that [encoding/json.Unmarshal] provides, so we do.
+	depth    int
+	maxDepth int
 }
 
 type bytesReader struct {
@@ -130,12 +132,14 @@ var _ io.Reader = &bytesReader{}
 func newLexer(data []byte) *jlexer {
 	l := &jlexer{
 		// current: undefToken,
-		next: undefToken,
+		next:     undefToken,
+		maxDepth: defaultMaxNestingDepth,
 	}
 	l.buf = &bytesReader{
 		buf: data,
 	}
 	l.dec = stdjson.NewDecoder(l.buf) // unfortunately, cannot pool this
+	l.dec.UseNumber()                 // keep the literal: a float64 loses digits above 2^53
 
 	return l
 }
@@ -143,7 +147,11 @@ func newLexer(data []byte) *jlexer {
 func (l *jlexer) Reset() {
 	l.err = nil
 	l.next = undefToken
-	// leave l.dec and l.buf alone, since they are replaced at every Borrow
+	l.depth = 0
+	l.maxDepth = defaultMaxNestingDepth
+	l.dec = nil
+	// leave l.buf alone, since they are replaced at every Borrow
+	l.buf = nil
 }
 
 func (l *jlexer) Error() error {
@@ -228,6 +236,21 @@ func (l *jlexer) Delim(c byte) {
 
 	if tok.Delim() != c {
 		l.err = fmt.Errorf("expected delimiter '%q' but got '%q': %w", c, tok.Delim(), ErrStdlib)
+
+		return
+	}
+
+	// Track container nesting depth centrally: every '{' or '[' opens a level and
+	// every '}' or ']' closes one. This guards the mutually-recursive unmarshal
+	// routines (unmarshalObject/unmarshalArray/asInterface) against stack overflow.
+	switch c {
+	case '{', '[':
+		l.depth++
+		if l.maxDepth > 0 && l.depth > l.maxDepth {
+			l.err = fmt.Errorf("maximum nesting depth of %d exceeded: %w", l.maxDepth, ErrStdlib)
+		}
+	case '}', ']':
+		l.depth--
 	}
 }
 
@@ -251,21 +274,14 @@ func (l *jlexer) Number() any {
 
 	switch tok.Kind() { //nolint:exhaustive
 	case tokenNumber:
-		n := tok.Token.(stdjson.Number).String()
-		f, _ := strconv.ParseFloat(n, 64)
-		if conv.IsFloat64AJSONInteger(f) {
-			return int64(math.Trunc(f))
+		n, err := parseNumber(tok.Token.(stdjson.Number).String())
+		if err != nil {
+			l.err = fmt.Errorf("invalid number: %w: %w", err, ErrStdlib)
+
+			return 0
 		}
 
-		return f
-
-	case tokenFloat:
-		f := tok.Token.(float64)
-		if conv.IsFloat64AJSONInteger(f) {
-			return int64(math.Trunc(f))
-		}
-
-		return f
+		return n
 
 	default:
 		l.err = fmt.Errorf("expected a number token but got '%v': %w", tok, ErrStdlib)
@@ -317,4 +333,43 @@ func (l *jlexer) fetchToken() token {
 	}
 
 	return token{Token: jtok}
+}
+
+func (l *jlexer) setBuf(data []byte) func() {
+	rdr, redeemBuf := poolOfReaders.BorrowWithRedeem()
+	l.buf = rdr
+	l.buf.buf = data
+	l.dec = stdjson.NewDecoder(l.buf) // cannot pool, not exposed by the encoding/json API
+	l.dec.UseNumber()                 // keep the literal: a float64 loses digits above 2^53
+
+	return redeemBuf
+}
+
+// parseNumber converts a JSON number literal to an int64 or a float64.
+//
+// A literal which denotes an integer, such as 12, 1.0 or 1e3, yields an int64.
+// Any other number yields a float64.
+//
+// The int64 is exact when the literal is made of digits only.
+// With a decimal point or an exponent, the literal goes through a float64,
+// so it yields an int64 only up to 2^53-1 in absolute value.
+//
+// A number that overflows a float64 is an error.
+func parseNumber(literal string) (any, error) {
+	const maxSafeInteger = 1<<53 - 1
+
+	if i, err := strconv.ParseInt(literal, 10, 64); err == nil {
+		return i, nil
+	}
+
+	f, err := strconv.ParseFloat(literal, 64)
+	if err != nil {
+		return nil, err
+	}
+
+	if f == math.Trunc(f) && math.Abs(f) <= maxSafeInteger {
+		return int64(f), nil
+	}
+
+	return f, nil
 }

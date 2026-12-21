@@ -25,19 +25,18 @@ processors:
       - ecs
       - ec2
   filter:
-    metrics:
-      include:
-        match_type: strict
-        metric_names:
-          - ecs.task.memory.reserved
-          - ecs.task.memory.utilized
-          - ecs.task.cpu.reserved
-          - ecs.task.cpu.utilized
-          - ecs.task.network.rate.rx
-          - ecs.task.network.rate.tx
-          - ecs.task.storage.read_bytes
-          - ecs.task.storage.write_bytes
-          - container.duration
+    # keep only the listed metrics; drop everything else
+    metric_conditions:
+      - >-
+        metric.name != "ecs.task.memory.reserved" and
+        metric.name != "ecs.task.memory.utilized" and
+        metric.name != "ecs.task.cpu.reserved" and
+        metric.name != "ecs.task.cpu.utilized" and
+        metric.name != "ecs.task.network.rate.rx" and
+        metric.name != "ecs.task.network.rate.tx" and
+        metric.name != "ecs.task.storage.read_bytes" and
+        metric.name != "ecs.task.storage.write_bytes" and
+        metric.name != "container.duration"
 
 exporters:
   prometheusremotewrite:

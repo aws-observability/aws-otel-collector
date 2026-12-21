@@ -9,6 +9,7 @@ import (
 	"context"
 
 	"go.opentelemetry.io/collector/component"
+	"go.opentelemetry.io/collector/component/componentstatus"
 	"go.opentelemetry.io/collector/confmap"
 	"go.opentelemetry.io/collector/extension"
 )
@@ -36,18 +37,6 @@ type PipelineWatcher interface {
 	// This is sent before receivers are stopped, so the Extension can take any
 	// appropriate actions before that happens.
 	NotReady() error
-}
-
-// ConfigWatcher is an interface that should be implemented by an extension that
-// wishes to be notified of the Collector's effective configuration.
-//
-// Deprecated [v0.155.0]: use ConfigSnapshotWatcher instead.
-type ConfigWatcher interface {
-	// NotifyConfig notifies the extension of the Collector's current effective configuration.
-	// The extension owns the `confmap.Conf`. Callers must ensure that it's safe for
-	// extensions to store the `conf` pointer and use it concurrently with any other
-	// instances of `conf`.
-	NotifyConfig(ctx context.Context, conf *confmap.Conf) error
 }
 
 // ConfigSnapshot provides access to different representations of the Collector's
@@ -103,4 +92,15 @@ type ConfigSnapshotWatcher interface {
 	// configuration. The provided ConfigSnapshot returns configuration instances
 	// owned by the extension.
 	NotifyConfigSnapshot(ctx context.Context, configSnapshot ConfigSnapshot) error
+}
+
+// ComponentStatusWatcher is an extra interface for Extension hosted by the OpenTelemetry
+// Collector that is to be implemented by extensions interested in changes to component
+// status.
+type ComponentStatusWatcher interface {
+	// Changed notifies about a change in the source component status.
+	// Extensions that implement this interface must be ready that Changed
+	// may be called before, after or concurrently with calls to Component.Start() and Component.Shutdown().
+	// The function may be called concurrently with itself.
+	Changed(source *componentstatus.InstanceID, event *componentstatus.Event)
 }

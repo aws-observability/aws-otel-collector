@@ -7,7 +7,6 @@ import (
 	"fmt"
 	"github.com/aws/aws-sdk-go-v2/service/ec2/types"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // Describes the most recent volume modification request for the specified EBS
@@ -49,7 +48,7 @@ type DescribeVolumesModificationsInput struct {
 	//   - original-size - The original size of the volume, in GiB.
 	//
 	//   - original-volume-type - The original volume type of the volume (standard |
-	//   io1 | io2 | gp2 | sc1 | st1).
+	//   io1 | io2 | io2a | gp2 | gp3 | gp3a | sc1 | st1).
 	//
 	//   - originalMultiAttachEnabled - Indicates whether Multi-Attach support was
 	//   enabled (true | false).
@@ -61,7 +60,7 @@ type DescribeVolumesModificationsInput struct {
 	//   - target-size - The target size of the volume, in GiB.
 	//
 	//   - target-volume-type - The target volume type of the volume (standard | io1 |
-	//   io2 | gp2 | sc1 | st1).
+	//   io2 | io2a | gp2 | gp3 | gp3a | sc1 | st1).
 	//
 	//   - targetMultiAttachEnabled - Indicates whether Multi-Attach support is to be
 	//   enabled (true | false).
@@ -115,31 +114,16 @@ func (c *Client) addOperationDescribeVolumesModificationsMiddlewares(stack *midd
 		return err
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware(options.Region, "DescribeVolumesModifications"), middleware.Before); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {

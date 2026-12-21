@@ -1,7 +1,7 @@
 // Copyright The OpenTelemetry Authors
 // SPDX-License-Identifier: Apache-2.0
 
-package stdoutlog // import "go.opentelemetry.io/otel/exporters/stdout/stdoutlog"
+package stdoutlog
 
 import (
 	"context"
@@ -20,6 +20,7 @@ var _ log.Exporter = &Exporter{}
 // Exporter must be created with [New].
 type Exporter struct {
 	encoder    atomic.Pointer[json.Encoder]
+	stopped    atomic.Bool
 	timestamps bool
 	inst       *observ.Instrumentation
 }
@@ -43,9 +44,17 @@ func New(options ...Option) (*Exporter, error) {
 	return e, err
 }
 
-// Export exports log records to writer.
+// Export exports log records to the writer. It returns [log.ErrExporterShutdown]
+// if called after Shutdown.
+//
+// Export must not be called concurrently with another Export call on the same
+// Exporter. It may be called concurrently with Shutdown and ForceFlush.
 func (e *Exporter) Export(ctx context.Context, records []log.Record) (err error) {
 	enc := e.encoder.Load()
+	if e.stopped.Load() {
+		return log.ErrExporterShutdown
+	}
+
 	if enc == nil {
 		return nil
 	}
@@ -74,14 +83,24 @@ func (e *Exporter) Export(ctx context.Context, records []log.Record) (err error)
 	return nil
 }
 
-// Shutdown shuts down the Exporter.
-// Calls to Export will perform no operation after this is called.
+// Shutdown shuts down the Exporter. Calls to Export after Shutdown return
+// [log.ErrExporterShutdown].
+//
+// Calling Shutdown more than once is safe: subsequent calls do nothing and
+// return nil.
+//
+// This method is safe to call concurrently.
 func (e *Exporter) Shutdown(context.Context) error {
+	// Store stopped first so Export cannot observe a cleared encoder while the
+	// Exporter still appears active.
+	e.stopped.Store(true)
 	e.encoder.Store(nil)
 	return nil
 }
 
 // ForceFlush performs no action.
+//
+// This method is safe to call concurrently.
 func (*Exporter) ForceFlush(context.Context) error {
 	return nil
 }

@@ -3,7 +3,7 @@
 
 // Package otelhttptrace provides instrumentation for the [net/http/httptrace]
 // package.
-package otelhttptrace // import "go.opentelemetry.io/contrib/instrumentation/net/http/httptrace/otelhttptrace"
+package otelhttptrace
 
 import (
 	"context"
@@ -56,7 +56,7 @@ func Extract(ctx context.Context, req *http.Request, opts ...Option) ([]attribut
 	c := newConfig(opts)
 	ctx = c.propagators.Extract(ctx, propagation.HeaderCarrier(req.Header))
 
-	semconvSrv := semconv.NewHTTPServer(nil)
+	semconvSrv := semconv.NewHTTPServer(nil, semconv.HTTPServerOptions{})
 
 	attrs := append(semconvSrv.RequestTraceAttrs("", req, semconv.RequestTraceAttrsOpts{}), semconvSrv.NetworkTransportAttr("tcp")...)
 	attrs = append(attrs, semconvSrv.ResponseTraceAttrs(semconv.ResponseTelemetry{

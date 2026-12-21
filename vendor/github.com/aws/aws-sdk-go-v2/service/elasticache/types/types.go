@@ -1432,16 +1432,14 @@ type ReplicationGroup struct {
 	// The ARN (Amazon Resource Name) of the replication group.
 	ARN *string
 
-	// A flag that enables encryption at-rest when set to true .
+	// A flag that enables encryption at-rest on the cluster when set to true . In some
+	// cases, encryption at-rest may be enabled even when this value is false. Use
+	// StorageEncryptionType to view the effective encryption state of a cluster.
 	//
 	// You cannot modify the value of AtRestEncryptionEnabled after the cluster is
-	// created. To enable encryption at-rest on a cluster you must set
-	// AtRestEncryptionEnabled to true when you create a cluster.
+	// created.
 	//
-	// Required: Only available when creating a replication group in an Amazon VPC
-	// using Redis OSS version 3.2.6 , 4.x or later.
-	//
-	// Default: false
+	// Default: true when using Valkey, false when using Redis OSS
 	AtRestEncryptionEnabled *bool
 
 	// A flag that enables using an AuthToken (password) when issuing Valkey or Redis
@@ -1494,6 +1492,19 @@ type ReplicationGroup struct {
 
 	// The user supplied description of the replication group.
 	Description *string
+
+	// The durability setting of the replication group. For more information, see [Durability].
+	//
+	// [Durability]: https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/durability.html
+	Durability Durability
+
+	// The effective durability of the replication group. When Durability is set to
+	// default , the service resolves the actual durability based on the engine
+	// version, cluster mode, and other parameters. This field reflects the resolved
+	// value. For more information, see [Configuring Durability].
+	//
+	// [Configuring Durability]: https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/Durability.Configuring.html
+	EffectiveDurability EffectiveDurability
 
 	// The engine used in a replication group. The options are valkey, memcached or
 	// redis.
@@ -1578,6 +1589,12 @@ type ReplicationGroup struct {
 	// The current state of this replication group - creating , available , modifying ,
 	// deleting , create-failed , snapshotting .
 	Status *string
+
+	// Indicates the type of encryption for data stored at rest in the replication
+	// group. The value is none if at-rest encryption is not enabled, sse-elasticache
+	// if an ElastiCache service-managed key is used, or sse-kms if a customer-managed
+	// KMS key is used.
+	StorageEncryptionType StorageEncryptionType
 
 	// A flag that enables in-transit encryption when set to true .
 	//
@@ -1972,6 +1989,10 @@ type ServerlessCache struct {
 	// The cache usage limit for the serverless cache.
 	CacheUsageLimits *CacheUsageLimits
 
+	// The connection type for the serverless cache. Must be either vpc | public . If
+	// not specified, defaults to vpc .
+	ConnectionType ConnectionType
+
 	// When the serverless cache was created.
 	CreateTime *time.Time
 
@@ -2025,6 +2046,12 @@ type ServerlessCache struct {
 	// The current status of the serverless cache. The allowed values are CREATING,
 	// AVAILABLE, DELETING, CREATE-FAILED and MODIFYING.
 	Status *string
+
+	// Indicates the type of encryption for data stored at rest in the serverless
+	// cache. Serverless caches are always encrypted at rest. The value is
+	// sse-elasticache if an ElastiCache service-managed key is used, or sse-kms if a
+	// customer-managed KMS key is used.
+	StorageEncryptionType StorageEncryptionType
 
 	// If no subnet IDs are given and your VPC is in us-west-1, then ElastiCache will
 	// select 2 default subnets across AZs in your VPC. For all other Regions, if no
@@ -2291,6 +2318,13 @@ type Snapshot struct {
 	// [Data tiering]: https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/data-tiering.html
 	DataTiering DataTieringStatus
 
+	// The durability setting of the cluster when the snapshot was taken. When
+	// restoring from this snapshot, the cluster uses this durability setting unless
+	// overridden in the restore request. For more information, see [Durability].
+	//
+	// [Durability]: https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/durability.html
+	Durability Durability
+
 	// The name of the cache engine ( memcached or redis ) used by the source cluster.
 	Engine *string
 
@@ -2426,9 +2460,9 @@ type SubnetOutpost struct {
 
 // A tag that can be added to an ElastiCache cluster or replication group. Tags
 // are composed of a Key/Value pair. You can use tags to categorize and track all
-// your ElastiCache resources, with the exception of global replication group. When
-// you add or remove tags on replication groups, those actions will be replicated
-// to all nodes in the replication group. A tag with a null Value is permitted.
+// your ElastiCache resources. When you add or remove tags on replication groups,
+// those actions will be replicated to all nodes in the replication group. A tag
+// with a null Value is permitted.
 type Tag struct {
 
 	// The key for the tag. May not be null.

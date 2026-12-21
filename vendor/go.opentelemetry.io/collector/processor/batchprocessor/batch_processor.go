@@ -169,6 +169,7 @@ func (bp *batchProcessor[T]) Capabilities() consumer.Capabilities {
 
 // Start is invoked during service startup.
 func (bp *batchProcessor[T]) Start(ctx context.Context, _ component.Host) error {
+	bp.logger.Warn("The batch processor is deprecated. Use exporter-level batching or the queue_batch processor. See https://opentelemetry.io/blog/2026/collector-batching-migration/")
 	return bp.batcher.start(ctx)
 }
 
@@ -462,7 +463,7 @@ func (bt *batchTraces) split(sendBatchMaxSize int) (int, ptrace.Traces) {
 	var td ptrace.Traces
 	var sent int
 	if sendBatchMaxSize > 0 && bt.itemCount() > sendBatchMaxSize {
-		td = splitTraces(sendBatchMaxSize, bt.traceData)
+		td = splitTraces(sendBatchMaxSize, bt.traceData, bt.spanCount)
 		bt.spanCount -= sendBatchMaxSize
 		sent = sendBatchMaxSize
 	} else {
@@ -501,7 +502,7 @@ func (bm *batchMetrics) split(sendBatchMaxSize int) (int, pmetric.Metrics) {
 	var md pmetric.Metrics
 	var sent int
 	if sendBatchMaxSize > 0 && bm.dataPointCount > sendBatchMaxSize {
-		md = splitMetrics(sendBatchMaxSize, bm.metricData)
+		md = splitMetrics(sendBatchMaxSize, bm.metricData, bm.dataPointCount)
 		bm.dataPointCount -= sendBatchMaxSize
 		sent = sendBatchMaxSize
 	} else {
@@ -552,7 +553,7 @@ func (bl *batchLogs) split(sendBatchMaxSize int) (int, plog.Logs) {
 	var sent int
 
 	if sendBatchMaxSize > 0 && bl.logCount > sendBatchMaxSize {
-		ld = splitLogs(sendBatchMaxSize, bl.logData)
+		ld = splitLogs(sendBatchMaxSize, bl.logData, bl.logCount)
 		bl.logCount -= sendBatchMaxSize
 		sent = sendBatchMaxSize
 	} else {

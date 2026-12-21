@@ -6,6 +6,8 @@
 // exporters to add authentication on outgoing requests.
 package configauth // import "go.opentelemetry.io/collector/config/configauth"
 
+//go:generate mdatagen metadata.yaml
+
 import (
 	"context"
 	"errors"
@@ -22,14 +24,6 @@ var (
 	errNotServer             = errors.New("requested authenticator is not a server authenticator")
 )
 
-// Config defines the auth settings for the receiver.
-type Config struct {
-	// AuthenticatorID specifies the name of the extension to use in order to authenticate the incoming data point.
-	AuthenticatorID component.ID `mapstructure:"authenticator,omitempty"`
-	// prevent unkeyed literal initialization
-	_ struct{}
-}
-
 // GetServerAuthenticator attempts to select the appropriate extensionauth.Server from the list of extensions,
 // based on the requested extension name. If an authenticator is not found, an error is returned.
 func (a Config) GetServerAuthenticator(_ context.Context, extensions map[component.ID]component.Component) (extensionauth.Server, error) {
@@ -43,7 +37,7 @@ func (a Config) GetServerAuthenticator(_ context.Context, extensions map[compone
 	return nil, fmt.Errorf("failed to resolve authenticator %q: %w", a.AuthenticatorID, errAuthenticatorNotFound)
 }
 
-// GetHTTPClientAuthenticator attempts to select the appropriate extensionauth.Client from the list of extensions,
+// GetHTTPClientAuthenticator attempts to select the appropriate extensionauth.HTTPClient from the list of extensions,
 // based on the component id of the extension. If an authenticator is not found, an error is returned.
 // This should be only used by HTTP clients.
 func (a Config) GetHTTPClientAuthenticator(_ context.Context, extensions map[component.ID]component.Component) (extensionauth.HTTPClient, error) {
@@ -56,7 +50,7 @@ func (a Config) GetHTTPClientAuthenticator(_ context.Context, extensions map[com
 	return nil, fmt.Errorf("failed to resolve authenticator %q: %w", a.AuthenticatorID, errAuthenticatorNotFound)
 }
 
-// GetGRPCClientAuthenticator attempts to select the appropriate extensionauth.Client from the list of extensions,
+// GetGRPCClientAuthenticator attempts to select the appropriate extensionauth.GRPCClient from the list of extensions,
 // based on the component id of the extension. If an authenticator is not found, an error is returned.
 // This should be only used by gRPC clients.
 func (a Config) GetGRPCClientAuthenticator(_ context.Context, extensions map[component.ID]component.Component) (extensionauth.GRPCClient, error) {

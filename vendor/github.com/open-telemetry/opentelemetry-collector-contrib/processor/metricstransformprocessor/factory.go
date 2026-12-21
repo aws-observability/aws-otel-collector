@@ -27,7 +27,8 @@ func NewFactory() processor.Factory {
 		metadata.Type,
 		createDefaultConfig,
 		xprocessor.WithMetrics(createMetricsProcessor, metadata.MetricsStability),
-		xprocessor.WithDeprecatedTypeAlias(metadata.DeprecatedType))
+		xprocessor.WithDeprecatedTypeAlias(metadata.DeprecatedType),
+	)
 }
 
 func createDefaultConfig() component.Config {
@@ -57,7 +58,8 @@ func createMetricsProcessor(
 		cfg,
 		nextConsumer,
 		metricsProcessor.processMetrics,
-		processorhelper.WithCapabilities(consumerCapabilities))
+		processorhelper.WithCapabilities(consumerCapabilities),
+	)
 }
 
 // validateConfiguration validates the input configuration has all of the required fields for the processor
@@ -130,6 +132,18 @@ func validateConfiguration(config *Config) error {
 			if op.AggregationType != "" && !op.AggregationType.IsValid() {
 				return fmt.Errorf("operation %v: %q must be in %q", i+1, aggregationTypeFieldName, aggregateutil.AggregationTypes)
 			}
+
+			if op.Action != aggregateLabels && op.KeepLabels {
+				return fmt.Errorf("operation %v: %q is only valid while %q is %v", i+1, keepLabelsFieldName, actionFieldName, aggregateLabels)
+			}
+
+			if op.LabelSet != nil && op.KeepLabels {
+				return fmt.Errorf("operation %v: %q and %q cannot be used together, use one or the other", i+1, labelSetFieldName, keepLabelsFieldName)
+			}
+
+			if op.KeepLabels && op.AggregationType == "" {
+				return fmt.Errorf("operation %v: missing required field %q while %q is true", i+1, aggregationTypeFieldName, keepLabelsFieldName)
+			}
 		}
 	}
 	return nil
@@ -155,6 +169,7 @@ func buildHelperConfig(config *Config, version string) ([]internalTransform, err
 			NewName:             t.NewName,
 			GroupResourceLabels: t.GroupResourceLabels,
 			AggregationType:     t.AggregationType,
+			SubmatchCase:        t.SubmatchCase,
 			Operations:          make([]internalOperation, len(t.Operations)),
 		}
 

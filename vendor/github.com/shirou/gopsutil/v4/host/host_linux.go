@@ -4,14 +4,14 @@
 package host
 
 import (
-	"bytes"
 	"context"
-	"encoding/binary"
 	"fmt"
 	"io"
 	"os"
 	"regexp"
 	"strings"
+	"time"
+	"unsafe"
 
 	"golang.org/x/sys/unix"
 
@@ -83,6 +83,16 @@ func UsersWithContext(ctx context.Context) ([]UserStat, error) {
 
 	file, err := os.Open(utmpfile)
 	if err != nil {
+		if os.IsNotExist(err) {
+			// utmp is no longer populated on some newer distributions
+			// (e.g. Debian 13), which track sessions via systemd-logind
+			// instead. Fall back to loginctl in that case. If it fails too,
+			// return the original utmp error so callers can still rely on
+			// os.IsNotExist.
+			if users, lerr := usersFromLoginctlWithContext(ctx); lerr == nil {
+				return users, nil
+			}
+		}
 		return nil, err
 	}
 	defer file.Close()
@@ -100,11 +110,7 @@ func UsersWithContext(ctx context.Context) ([]UserStat, error) {
 		b := buf[i*sizeOfUtmp : (i+1)*sizeOfUtmp]
 
 		var u utmp
-		br := bytes.NewReader(b)
-		err := binary.Read(br, binary.LittleEndian, &u)
-		if err != nil {
-			continue
-		}
+		copy(unsafe.Slice((*byte)(unsafe.Pointer(&u)), sizeOfUtmp), b)
 		if u.Type != user_PROCESS {
 			continue
 		}
@@ -118,6 +124,123 @@ func UsersWithContext(ctx context.Context) ([]UserStat, error) {
 	}
 
 	return ret, nil
+}
+
+// usersFromLoginctlWithContext lists logged-in users through systemd-logind.
+// It is used when utmp is not available. The plain column output of
+// list-sessions is parsed on purpose: -o json is ignored since systemd 256 and
+// --json only exists from 256 on, while the first column has been the session
+// id in every version. loginctl always queries the local systemd-logind, so
+// HOST_VAR / HOST_ROOT are ignored here.
+func usersFromLoginctlWithContext(ctx context.Context) ([]UserStat, error) {
+	ctx, cancel := context.WithTimeout(ctx, common.Timeout)
+	defer cancel()
+
+	out, err := invoke.CommandWithContext(ctx, "loginctl", "list-sessions", "--no-legend", "--no-pager")
+	if err != nil {
+		return nil, err
+	}
+
+	var ids []string
+	for _, line := range strings.Split(string(out), "\n") {
+		// The session column is right-aligned, so use Fields to drop padding.
+		fields := strings.Fields(line)
+		if len(fields) == 0 {
+			continue
+		}
+		ids = append(ids, fields[0])
+	}
+
+	ret := make([]UserStat, 0, len(ids))
+	var lastErr error
+	failed := 0
+	for _, id := range ids {
+		stat, ok, err := loginctlShowSessionWithContext(ctx, id)
+		if err != nil {
+			// Sessions can close between list-sessions and show-session.
+			lastErr = err
+			failed++
+			continue
+		}
+		if ok {
+			ret = append(ret, stat)
+		}
+	}
+	if len(ids) > 0 && failed == len(ids) {
+		return nil, lastErr
+	}
+
+	return ret, nil
+}
+
+// loginctlShowSessionWithContext returns the session as a UserStat. The bool is
+// false for sessions that who (gnulib read_utmp_from_systemd) would not list as
+// USER_PROCESS: those whose class does not start with "user" (e.g. "manager",
+// "greeter"), and those that have neither a seat nor a tty, unless their type is
+// "tty" or "web" and they have a service. The latter covers SSH logins: since
+// systemd 256, pam_systemd turns PAM_TTY=ssh, which sshd passes, into an empty
+// tty, so logind does not know the pty of any SSH session.
+func loginctlShowSessionWithContext(ctx context.Context, id string) (UserStat, bool, error) {
+	out, err := invoke.CommandWithContext(ctx, "loginctl", "show-session", id,
+		"-p", "Name", "-p", "TTY", "-p", "RemoteHost", "-p", "Timestamp", "-p", "Class", "-p", "Seat",
+		"-p", "Type", "-p", "Service")
+	if err != nil {
+		return UserStat{}, false, err
+	}
+
+	var stat UserStat
+	var class, seat, sessionType, service string
+	for _, line := range strings.Split(strings.TrimSpace(string(out)), "\n") {
+		key, value, found := strings.Cut(line, "=")
+		if !found {
+			continue
+		}
+		switch key {
+		case "Name":
+			stat.User = value
+		case "TTY":
+			stat.Terminal = value
+		case "RemoteHost":
+			stat.Host = value
+		case "Class":
+			class = value
+		case "Seat":
+			seat = value
+		case "Type":
+			sessionType = value
+		case "Service":
+			service = value
+		case "Timestamp":
+			// Format: "Mon 2026-01-22 14:51:57 CET". The zone abbreviation can be
+			// numeric (e.g. +0330), which time.Parse rejects, so only read the wall
+			// clock and interpret it in the local zone.
+			if f := strings.Fields(value); len(f) >= 3 {
+				if t, err := time.ParseInLocation("2006-01-02 15:04:05", f[1]+" "+f[2], time.Local); err == nil {
+					stat.Started = int(t.Unix())
+				}
+			}
+		}
+	}
+
+	if !strings.HasPrefix(class, "user") {
+		return UserStat{}, false, nil
+	}
+
+	switch {
+	case stat.Terminal != "":
+	case seat != "":
+		// Graphical logins have no tty; utmp-based tools such as who show the seat.
+		stat.Terminal = seat
+	case (sessionType == "tty" || sessionType == "web") && service != "":
+		// Logins without a known tty, e.g. over SSH; who shows the service
+		// (e.g. "sshd"). For "tty" it also appends a pty guessed from /dev/pts,
+		// which is not done here.
+		stat.Terminal = service
+	default:
+		return UserStat{}, false, nil
+	}
+
+	return stat, true, nil
 }
 
 func getlsbStruct(ctx context.Context) (*lsbStruct, error) {
@@ -319,6 +442,8 @@ func PlatformInformationWithContext(ctx context.Context) (platform, family, vers
 		family = "neokylin"
 	case "anolis":
 		family = "anolis"
+	case "nixos":
+		family = "nixos"
 	}
 
 	return platform, family, version, nil

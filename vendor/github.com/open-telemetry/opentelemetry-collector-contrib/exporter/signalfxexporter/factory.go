@@ -5,8 +5,6 @@ package signalfxexporter // import "github.com/open-telemetry/opentelemetry-coll
 
 import (
 	"context"
-	"errors"
-	"fmt"
 	"time"
 
 	"go.opentelemetry.io/collector/component"
@@ -15,9 +13,7 @@ import (
 	"go.opentelemetry.io/collector/config/configretry"
 	"go.opentelemetry.io/collector/exporter"
 	"go.opentelemetry.io/collector/exporter/exporterhelper"
-	"go.uber.org/zap"
 
-	"github.com/open-telemetry/opentelemetry-collector-contrib/exporter/signalfxexporter/internal/correlation"
 	"github.com/open-telemetry/opentelemetry-collector-contrib/exporter/signalfxexporter/internal/metadata"
 	"github.com/open-telemetry/opentelemetry-collector-contrib/internal/splunk"
 	"github.com/open-telemetry/opentelemetry-collector-contrib/pkg/batchperresourceattr"
@@ -43,7 +39,6 @@ func NewFactory() exporter.Factory {
 		createDefaultConfig,
 		exporter.WithMetrics(createMetricsExporter, metadata.MetricsStability),
 		exporter.WithLogs(createLogsExporter, metadata.LogsStability),
-		exporter.WithTraces(createTracesExporter, metadata.TracesStability),
 	)
 }
 
@@ -53,9 +48,11 @@ func createDefaultConfig() component.Config {
 	timeout := 10 * time.Second
 	clientConfig := confighttp.NewDefaultClientConfig()
 	clientConfig.Timeout = defaultHTTPTimeout
-	clientConfig.MaxIdleConns = maxConnCount
-	clientConfig.MaxIdleConnsPerHost = maxConnCount
-	clientConfig.IdleConnTimeout = idleConnTimeout
+	clientConfig.Keepalive = configoptional.Some(confighttp.KeepaliveClientConfig{
+		MaxIdleConns:        maxConnCount,
+		MaxIdleConnsPerHost: maxConnCount,
+		IdleConnTimeout:     idleConnTimeout,
+	})
 	clientConfig.HTTP2ReadIdleTimeout = defaultHTTP2ReadIdleTimeout
 	clientConfig.HTTP2PingTimeout = defaultHTTP2PingTimeout
 
@@ -67,7 +64,6 @@ func createDefaultConfig() component.Config {
 			AccessTokenPassthrough: true,
 		},
 		DeltaTranslationTTL:           3600,
-		Correlation:                   correlation.DefaultConfig(),
 		NonAlphanumericDimensionChars: "_-.",
 		DimensionClient: DimensionClientConfig{
 			SendDelay:           defaultDimSendDelay,
@@ -80,36 +76,6 @@ func createDefaultConfig() component.Config {
 			StripK8sLabelPrefix: true,
 		},
 	}
-}
-
-func createTracesExporter(
-	ctx context.Context,
-	set exporter.Settings,
-	eCfg component.Config,
-) (exporter.Traces, error) {
-	cfg := eCfg.(*Config)
-	corrCfg := cfg.Correlation
-
-	if corrCfg.Endpoint == "" {
-		apiURL, err := cfg.getAPIURL()
-		if err != nil {
-			return nil, fmt.Errorf("unable to create API URL: %w", err)
-		}
-		corrCfg.Endpoint = apiURL.String()
-	}
-	if cfg.AccessToken == "" {
-		return nil, errors.New("access_token is required")
-	}
-	set.Logger.Info("Correlation tracking enabled", zap.String("endpoint", corrCfg.Endpoint))
-	tracker := correlation.NewTracker(corrCfg, cfg.AccessToken, set)
-
-	return exporterhelper.NewTraces(
-		ctx,
-		set,
-		cfg,
-		tracker.ProcessTraces,
-		exporterhelper.WithStart(tracker.Start),
-		exporterhelper.WithShutdown(tracker.Shutdown))
 }
 
 func createMetricsExporter(
@@ -134,19 +100,22 @@ func createMetricsExporter(
 		exporterhelper.WithRetry(cfg.BackOffConfig),
 		exporterhelper.WithQueue(cfg.QueueSettings),
 		exporterhelper.WithStart(exp.start),
-		exporterhelper.WithShutdown(exp.shutdown))
+		exporterhelper.WithShutdown(exp.shutdown),
+	)
 	if err != nil {
 		return nil, err
 	}
 
 	// If AccessTokenPassthrough enabled, split the incoming Metrics data by splunk.SFxAccessTokenLabel,
 	// this ensures that we get batches of data for the same token when pushing to the backend.
-	if cfg.AccessTokenPassthrough {
+	if cfg.AccessTokenPassthroughConfig.AccessTokenPassthrough {
 		me = &baseMetricsExporter{
 			Component: me,
 			Metrics:   batchperresourceattr.NewBatchPerResourceMetrics(splunk.SFxAccessTokenLabel, me),
 		}
 	}
+
+	exp.logDeprecatedMetricsWarnings()
 
 	return &signalfMetadataExporter{
 		Metrics:  me,
@@ -176,14 +145,15 @@ func createLogsExporter(
 		exporterhelper.WithRetry(expCfg.BackOffConfig),
 		exporterhelper.WithQueue(expCfg.QueueSettings),
 		exporterhelper.WithStart(exp.startLogs),
-		exporterhelper.WithShutdown(exp.shutdown))
+		exporterhelper.WithShutdown(exp.shutdown),
+	)
 	if err != nil {
 		return nil, err
 	}
 
 	// If AccessTokenPassthrough enabled, split the incoming Metrics data by splunk.SFxAccessTokenLabel,
 	// this ensures that we get batches of data for the same token when pushing to the backend.
-	if expCfg.AccessTokenPassthrough {
+	if expCfg.AccessTokenPassthroughConfig.AccessTokenPassthrough {
 		le = &baseLogsExporter{
 			Component: le,
 			Logs:      batchperresourceattr.NewBatchPerResourceLogs(splunk.SFxAccessTokenLabel, le),
